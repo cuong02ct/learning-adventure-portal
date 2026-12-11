@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Mathematics — Foxy Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+JP:wght@700;900&family=Noto+Sans+SC:wght@700;900&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#17324f;--mut:#5b748c;--card:#fff;--shadow:0 10px 28px rgba(23,50,79,.16);--acc:#ff8a3d}
+html,body{height:100%}
+body{margin:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--ink);
+font-family:"Nunito","Noto Sans JP","Noto Sans SC","Noto Sans KR",system-ui,sans-serif;
+background:radial-gradient(rgba(255,255,255,.45) 2.2px,transparent 2.6px),linear-gradient(180deg,#8fd8ff 0,#d8f3ff 48%,#fff3cf 100%);background-size:34px 34px,auto}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.phone{width:min(432px,100vw);height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;
+background:radial-gradient(rgba(255,255,255,.5) 2.2px,transparent 2.6px),linear-gradient(180deg,#a5e3ff 0,#e6f7ff 42%,#fff3cf 100%);background-size:34px 34px,auto}
+@media(min-width:560px){.phone{height:min(932px,97dvh);border-radius:44px;border:7px solid #16283f;box-shadow:0 30px 70px rgba(23,48,79,.4)}}
+@media(min-width:820px){.phone{width:min(780px,96vw)}}
+@media(min-width:1180px){.phone{width:min(1180px,97vw);height:min(900px,96dvh)}}
+#app{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:6px 14px 8px}
+#portalbar{flex:0 0 auto;display:flex;align-items:center;padding:9px 14px 2px}
+#portallink{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.88);color:var(--ink);text-decoration:none;font-weight:900;font-size:12.5px;line-height:1;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(23,50,79,.14);white-space:nowrap}
+#portallink:active{transform:translateY(1px)}
+#portallink:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:0 2px 8px;min-width:0}
+.top .mascot{width:50px;height:50px;flex:0 0 auto;background:rgba(255,255,255,.9);border:3.5px solid #fff;border-radius:50%;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.top .mascot svg{width:100%;height:100%}
+.top>div:nth-child(2){min-width:0}
+.top h1{font-size:20px;line-height:1.15;margin:0;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top p{margin:2px 0 0;color:var(--mut);font-size:12px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.starpill{margin-left:auto;flex:0 0 auto;background:#fff;border-radius:999px;padding:7px 12px;font-weight:900;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
+.hero{flex:.75 1 0;min-height:76px;max-height:290px;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(23,50,79,.22);margin:0 0 10px;border:4px solid #fff;position:relative}
+.hero svg,.scene svg{width:100%;height:100%;display:block}
+.islands{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.island{border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow);text-align:left;padding:0;border:3.5px solid #fff;min-width:0;display:flex;align-items:stretch}
+.island .art{width:38%;max-width:300px;flex:0 0 auto}
+.island .art svg{width:100%;height:100%;display:block}
+.island .meta{padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.island b{font-size:19px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.island span{font-size:13px;color:var(--mut);font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;background:#e3eef7;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb03a,#ff7a59);border-radius:99px}
+.homebtns{flex:0 0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.bigbtn{border-radius:20px;padding:13px 8px;font-weight:900;font-size:15px;color:#fff;box-shadow:0 8px 0 rgba(23,50,79,.18),var(--shadow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:52px}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 4px 0 rgba(23,50,79,.18)}
+.b-go{background:linear-gradient(135deg,#ff9a3d,#ff6b6b)}
+.b-test{background:linear-gradient(135deg,#7c5cff,#38b6ff)}
+.b-road{background:linear-gradient(135deg,#22b573,#0e9bb5)}
+.testbanner{flex:0 0 auto;margin-top:10px;background:#fff;border:3px solid #d9ccff;border-radius:20px;padding:9px 12px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);text-align:left;width:100%}
+.testbanner b{font-size:14px;display:block}
+.testbanner span{font-size:11.5px;color:var(--mut);font-weight:700;display:block;line-height:1.35}
+.testbanner .go{margin-left:auto;background:#7c5cff;color:#fff;font-weight:900;border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:13px}
+#bottomnav{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(255,255,255,.92);border-top:2px solid rgba(23,50,79,.07)}
+#bottomnav button{border-radius:16px;padding:8px 2px;font-weight:900;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px}
+#bottomnav button.on{background:#ffe9d6;color:#c2540a}
+#bottomnav button.testnav{background:#ece5ff;color:#5b3df0}
+.backrow{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin-bottom:8px;min-width:0}
+.pillbtn{background:#fff;border-radius:999px;padding:8px 15px;font-weight:900;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;min-height:40px}
+.backrow h2{margin:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbtn{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fff;font-weight:900;font-size:18px;box-shadow:var(--shadow);flex:0 0 auto}
+.tabs{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.tab{border-radius:16px;padding:10px 4px;font-weight:900;font-size:13.5px;background:#fff;color:var(--mut);box-shadow:var(--shadow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:46px;border:3px solid #fff}
+.tab.on{color:#fff;border-color:#fff}
+.tab.on.t0{background:linear-gradient(135deg,#ffb03a,#ff7a59)}.tab.on.t1{background:linear-gradient(135deg,#22b573,#0e9bb5)}.tab.on.t2{background:linear-gradient(135deg,#7c5cff,#38b6ff)}
+.nodes{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:8px;padding:2px}
+@media(min-width:820px){.nodes{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}.homewrap{display:grid;grid-template-columns:300px 1fr;gap:14px;flex:1;min-height:0}.lesson{flex-direction:row}.lesson .scene{flex:1;max-height:none}.lesson .side{flex:1}}
+.node{background:#fff;border-radius:18px;padding:5px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;min-height:0;box-shadow:var(--shadow);text-align:center;border:3px solid #fff;min-width:0}
+.node .art{flex:1;min-height:0;border-radius:14px;overflow:hidden}
+.node .art svg{width:100%;height:100%}
+.node b{font-size:10.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;flex:0 0 auto}
+.node .st{font-size:11px;letter-spacing:1px;flex:0 0 auto;line-height:1.2}
+.node.locked{opacity:.55;filter:grayscale(.5)}
+.node.done{border-color:#ffd166}
+.lesson{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.scene{flex:.55 1 0;min-height:80px;max-height:240px;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px rgba(23,50,79,.2);position:relative}
+.speech{position:absolute;left:12px;bottom:12px;max-width:78%;background:#fff;border-radius:14px;padding:8px 12px;font-weight:900;font-size:15px;box-shadow:var(--shadow);line-height:1.3}
+.card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:14px 16px}
+.formula{font-size:21px;font-weight:900;text-align:center;background:#fff7e8;border:2.5px dashed #ffb03a;border-radius:18px;padding:11px 8px;margin:8px 0;overflow-wrap:anywhere}
+.card p{margin:6px 0;font-size:15px;line-height:1.5;font-weight:700}
+.card .mut{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#e8f4ff;color:#1663a6;font-weight:900;font-size:12px;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.steps{flex:0 0 auto;display:flex;gap:8px;align-items:center}
+.stepdot{flex:1;height:9px;border-radius:99px;background:#d7e6f2}
+.stepdot.on{background:linear-gradient(90deg,#ffb03a,#ff6b6b)}
+.nextbtn{flex:0 0 auto;width:100%;border-radius:20px;padding:15px;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(135deg,#ff9a3d,#ff6b6b);box-shadow:0 8px 0 rgba(23,50,79,.16);white-space:nowrap;min-height:56px}
+.nextbtn:disabled{opacity:.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{background:#f2f8ff;border:3px solid #d7e9fa;border-radius:18px;padding:13px 8px;font-weight:900;font-size:16px;min-height:54px;overflow-wrap:anywhere}
+.opt.sel{border-color:#ff9a3d;background:#fff3e2}
+.opt.right{border-color:#22b573;background:#e2f8ec}
+.opt.wrong{border-color:#ff6b6b;background:#ffe7e7}
+.feedback{margin-top:10px;border-radius:16px;padding:10px 13px;font-weight:800;font-size:14px;line-height:1.45;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#e2f8ec;color:#0c6b3f}
+.feedback.no{background:#ffe7e7;color:#9c2323}
+input[type=range]{width:100%;height:38px;accent-color:#ff8a3d}
+.readout{text-align:center;font-size:19px;font-weight:900;background:#eef7ff;border-radius:16px;padding:10px;margin-top:6px;overflow-wrap:anywhere}
+.exploreart{height:170px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#dff3ff,#fff7e0);border:3px solid #fff;box-shadow:var(--shadow)}
+.exploreart svg{width:100%;height:100%}
+@media(min-width:1180px){.hero{max-height:300px}.island .art{height:96px}.lesson,.nodes{max-width:860px;margin:0 auto;width:100%}}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}.lesson .side>.card{flex:1;display:flex;flex-direction:column;justify-content:center}
+.overlay{position:fixed;inset:0;background:rgba(18,38,63,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:min(760px,100vw);max-height:92dvh;border-radius:28px 28px 0 0;padding:18px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+@media(min-width:820px){.overlay{align-items:center}.sheet{border-radius:28px;max-height:90dvh}}
+.sheet h2{margin:0 0 6px;font-size:21px}
+.sheet h3{margin:16px 0 6px;font-size:16px}
+.sheet p{font-weight:700;line-height:1.55;font-size:14.5px}
+.sheet .mut{color:var(--mut);font-size:13px}
+.rowitem{display:flex;align-items:center;gap:10px;background:#f4f9ff;border-radius:18px;padding:11px 13px;margin:8px 0;text-align:left;width:100%;font-weight:800}
+.rowitem b{display:block;font-size:15px}
+.rowitem span{font-size:12.5px;color:var(--mut);font-weight:700;display:block;line-height:1.4}
+.rowitem .end{margin-left:auto;font-weight:900;white-space:nowrap}
+.dombar{display:grid;grid-template-columns:118px 1fr 44px;gap:8px;align-items:center;margin:7px 0;font-weight:900;font-size:13px}
+.dombar .bar{margin:0;height:12px}
+.src{font-size:11.5px;font-weight:900;color:#5b3df0;background:#ece5ff;border-radius:999px;padding:4px 10px;display:inline-block;margin-bottom:7px}
+.timer{font-variant-numeric:tabular-nums;background:#7c5cff;color:#fff;border-radius:999px;padding:7px 13px;font-weight:900;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#17324f;color:#fff;font-weight:900;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center;font-size:14px}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.resultbig{text-align:center;font-size:46px;font-weight:900;margin:6px 0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bob{}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.drift{}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.tw{}
+@media(prefers-reduced-motion:reduce){.bob,.drift,.tw{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+ <div id="portalbar"><a id="portallink" href="../index.html">← Portal</a></div>
+ <div id="app"></div>
+ <nav id="bottomnav"></nav>
+</div>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+var UI={
+en:{title:"Mathematics",sub:"Common Core K–12 · Foxy Numbers",map:"Map",test:"Test",road:"Roadmap",awards:"Awards",cont:"Continue",elem:"Elementary",mid:"Middle School",high:"High School",grades1:"Grades K–5",grades2:"Grades 6–8",grades3:"Grades 9–12 + AP",lessons:"lessons",back:"Back",learn:"Learn",explore:"Explore",quiz:"Practice",next:"Next",finish:"Finish",check:"Check",correct:"Correct!",tryagain:"Not yet — look at the explanation.",example:"Worked example",keyidea:"Key idea",drag:"Move the slider and watch what changes.",remember:"Remember",understand:"Understand",apply:"Apply",whichformula:"Which formula belongs to this lesson?",whyworks:"Why does the method work?",whyopts:["It keeps both sides / parts equal and follows the definition","It only works for even numbers","You may change any number freely"],result:"Lesson complete!",again:"Practice again",home:"Home",locked:"Finish the lesson before this one first.",theory:"Theory",standard:"Common Core standard",testTitle:"Real-Exam Tests",testSub:"Released U.S. exam questions, adapted items and AP-style mocks — every item is labelled with its source.",minutes:"min",questions:"questions",start:"Start test",submit:"Submit",score:"Your score",review:"Review answers",domainReport:"Score by domain",history:"Test history",noHistory:"No tests taken yet.",timeLeft:"Time left",answered:"answered",sourceNote:"Released = published by the official source. Adapted = numbers/context changed from a released item. AP-style = original item in AP format, not a College Board question.",roadTitle:"Roadmap & Common Core coverage",roadSub:"54 units covering Common Core Mathematics K–12. AP Precalculus, AP Calculus and AP Statistics are marked as advanced extension.",synced:"Progress synced",listen:"Listen",weak:"Focus next",strong:"Strong"},
+vi:{title:"Toán học",sub:"Common Core K–12 · Cáo Số",map:"Bản đồ",test:"Thi thử",road:"Lộ trình",awards:"Thành tích",cont:"Tiếp tục",elem:"Tiểu học",mid:"THCS",high:"THPT",grades1:"Lớp K–5",grades2:"Lớp 6–8",grades3:"Lớp 9–12 + AP",lessons:"bài",back:"Quay lại",learn:"Học",explore:"Khám phá",quiz:"Bài tập",next:"Tiếp theo",finish:"Hoàn thành",check:"Kiểm tra",correct:"Đúng rồi!",tryagain:"Chưa đúng — xem giải thích nhé.",example:"Ví dụ mẫu",keyidea:"Ý chính",drag:"Kéo thanh trượt và quan sát điều thay đổi.",remember:"Nhớ",understand:"Hiểu",apply:"Vận dụng",whichformula:"Công thức nào thuộc bài này?",whyworks:"Vì sao cách làm này đúng?",whyopts:["Nó giữ hai vế / các phần bằng nhau và đúng định nghĩa","Nó chỉ đúng với số chẵn","Có thể đổi số tùy ý"],result:"Hoàn thành bài!",again:"Luyện lại",home:"Trang chủ",locked:"Hãy hoàn thành bài trước đã nhé.",theory:"Lý thuyết",standard:"Chuẩn Common Core",testTitle:"Thi thử đề thật",testSub:"Câu hỏi thi Mỹ đã công bố, câu chuyển thể và đề AP-style — mỗi câu đều ghi rõ nguồn.",minutes:"phút",questions:"câu",start:"Bắt đầu thi",submit:"Nộp bài",score:"Điểm của bạn",review:"Xem lại đáp án",domainReport:"Điểm theo miền kiến thức",history:"Lịch sử thi",noHistory:"Chưa làm bài thi nào.",timeLeft:"Thời gian còn lại",answered:"đã trả lời",sourceNote:"Released = nguồn chính thức đã công bố. Adapted = đổi số/bối cảnh từ câu đã công bố. AP-style = câu gốc theo dạng AP, không phải câu của College Board.",roadTitle:"Lộ trình & đối chiếu Common Core",roadSub:"54 đơn vị bao phủ Common Core Mathematics K–12. AP Precalculus, AP Calculus, AP Statistics ghi rõ là mở rộng nâng cao.",synced:"Đã đồng bộ tiến độ",listen:"Nghe đọc",weak:"Cần ôn thêm",strong:"Vững"},
+zh:{title:"数学",sub:"Common Core K–12 · 数字小狐狸",map:"地图",test:"考试",road:"路线",awards:"成就",cont:"继续",elem:"小学",mid:"初中",high:"高中",grades1:"K–5年级",grades2:"6–8年级",grades3:"9–12年级 + AP",lessons:"课",back:"返回",learn:"学习",explore:"探索",quiz:"练习",next:"下一步",finish:"完成",check:"检查",correct:"答对了！",tryagain:"还不对——看看解释。",example:"例题",keyidea:"要点",drag:"移动滑块，观察变化。",remember:"记忆",understand:"理解",apply:"应用",whichformula:"哪个公式属于本课？",whyworks:"为什么这个方法正确？",whyopts:["它保持两边/各部分相等并符合定义","它只适用于偶数","可以随意改变任何数字"],result:"课程完成！",again:"再练一次",home:"主页",locked:"请先完成上一课。",theory:"理论",standard:"Common Core 标准",testTitle:"真题考试",testSub:"美国已公布的考试题、改编题和 AP 风格模拟——每题都标注来源。",minutes:"分钟",questions:"题",start:"开始考试",submit:"提交",score:"你的分数",review:"查看答案",domainReport:"各领域分数",history:"考试记录",noHistory:"还没有考试记录。",timeLeft:"剩余时间",answered:"已答",sourceNote:"Released = 官方公布。Adapted = 由公布题目改数字/情境。AP-style = AP 形式原创题，不是 College Board 题目。",roadTitle:"路线与 Common Core 对照",roadSub:"54 个单元覆盖 Common Core Mathematics K–12。AP 预备微积分、AP 微积分、AP 统计为高级扩展。",synced:"进度已同步",listen:"朗读",weak:"需加强",strong:"扎实"},
+ja:{title:"算数・数学",sub:"Common Core K–12 · すうじキツネ",map:"マップ",test:"テスト",road:"ロードマップ",awards:"実績",cont:"つづける",elem:"小学校",mid:"中学校",high:"高校",grades1:"K–5年",grades2:"6–8年",grades3:"9–12年 + AP",lessons:"レッスン",back:"もどる",learn:"学ぶ",explore:"探検",quiz:"練習",next:"次へ",finish:"完了",check:"確認",correct:"正解！",tryagain:"まだです。解説を見ましょう。",example:"例題",keyidea:"ポイント",drag:"スライダーを動かして変化を見よう。",remember:"覚える",understand:"理解",apply:"応用",whichformula:"このレッスンの公式はどれ？",whyworks:"なぜこの方法が正しいの？",whyopts:["両辺/部分を等しく保ち、定義に従うから","偶数だけに使えるから","数字は自由に変えられるから"],result:"レッスン完了！",again:"もう一度",home:"ホーム",locked:"先に前のレッスンを終えよう。",theory:"理論",standard:"Common Core 基準",testTitle:"実試験テスト",testSub:"公表された米国の試験問題、改題、AP形式模試——全問に出典を表示。",minutes:"分",questions:"問",start:"テスト開始",submit:"提出",score:"スコア",review:"答えを見る",domainReport:"分野別スコア",history:"テスト履歴",noHistory:"まだテストがありません。",timeLeft:"残り時間",answered:"回答済み",sourceNote:"Released＝公式公表。Adapted＝公表問題の数値/場面を変更。AP-style＝AP形式のオリジナルで College Board の問題ではありません。",roadTitle:"ロードマップと Common Core 対応",roadSub:"54ユニットで Common Core Mathematics K–12 をカバー。AP Precalculus、AP Calculus、AP Statistics は上級拡張。",synced:"同期しました",listen:"読み上げ",weak:"復習しよう",strong:"得意"},
+ko:{title:"수학",sub:"Common Core K–12 · 숫자 여우",map:"지도",test:"시험",road:"로드맵",awards:"성취",cont:"계속하기",elem:"초등학교",mid:"중학교",high:"고등학교",grades1:"K–5학년",grades2:"6–8학년",grades3:"9–12학년 + AP",lessons:"수업",back:"뒤로",learn:"배우기",explore:"탐구",quiz:"연습",next:"다음",finish:"완료",check:"확인",correct:"정답!",tryagain:"아직 아니에요. 설명을 보세요.",example:"예제",keyidea:"핵심",drag:"슬라이더를 움직여 변화를 보세요.",remember:"기억",understand:"이해",apply:"적용",whichformula:"이 수업의 공식은?",whyworks:"이 방법이 맞는 이유는?",whyopts:["양쪽/부분을 같게 유지하고 정의를 따르기 때문","짝수에만 되기 때문","숫자를 마음대로 바꿀 수 있기 때문"],result:"수업 완료!",again:"다시 연습",home:"홈",locked:"먼저 이전 수업을 끝내세요.",theory:"이론",standard:"Common Core 기준",testTitle:"실제 시험 테스트",testSub:"공개된 미국 시험 문제, 변형 문제, AP 형식 모의고사 — 모든 문항에 출처 표시.",minutes:"분",questions:"문항",start:"시험 시작",submit:"제출",score:"점수",review:"답안 보기",domainReport:"영역별 점수",history:"시험 기록",noHistory:"아직 시험 기록이 없습니다.",timeLeft:"남은 시간",answered:"답변함",sourceNote:"Released = 공식 공개. Adapted = 공개 문항의 숫자/상황 변경. AP-style = AP 형식 창작 문항으로 College Board 문제가 아닙니다.",roadTitle:"로드맵과 Common Core 대조",roadSub:"54개 단원이 Common Core Mathematics K–12를 다룹니다. AP Precalculus, AP Calculus, AP Statistics는 고급 확장입니다.",synced:"동기화됨",listen:"읽어주기",weak:"복습 필요",strong:"탄탄함"},
+es:{title:"Matemáticas",sub:"Common Core K–12 · Zorro Numérico",map:"Mapa",test:"Examen",road:"Ruta",awards:"Logros",cont:"Continuar",elem:"Primaria",mid:"Secundaria",high:"Preparatoria",grades1:"Grados K–5",grades2:"Grados 6–8",grades3:"Grados 9–12 + AP",lessons:"lecciones",back:"Atrás",learn:"Aprender",explore:"Explorar",quiz:"Práctica",next:"Siguiente",finish:"Terminar",check:"Comprobar",correct:"¡Correcto!",tryagain:"Todavía no: mira la explicación.",example:"Ejemplo resuelto",keyidea:"Idea clave",drag:"Mueve el control y observa el cambio.",remember:"Recordar",understand:"Comprender",apply:"Aplicar",whichformula:"¿Qué fórmula es de esta lección?",whyworks:"¿Por qué funciona el método?",whyopts:["Mantiene iguales ambos lados/partes y sigue la definición","Solo funciona con números pares","Puedes cambiar cualquier número"],result:"¡Lección completa!",again:"Practicar otra vez",home:"Inicio",locked:"Termina primero la lección anterior.",theory:"Teoría",standard:"Estándar Common Core",testTitle:"Exámenes reales",testSub:"Preguntas publicadas de exámenes de EE. UU., adaptadas y simulacros AP: cada pregunta indica su fuente.",minutes:"min",questions:"preguntas",start:"Empezar examen",submit:"Entregar",score:"Tu puntuación",review:"Revisar respuestas",domainReport:"Puntuación por dominio",history:"Historial de exámenes",noHistory:"Aún no hay exámenes.",timeLeft:"Tiempo restante",answered:"respondidas",sourceNote:"Released = publicado oficialmente. Adapted = números/contexto cambiados. AP-style = original en formato AP, no es de College Board.",roadTitle:"Ruta y cobertura Common Core",roadSub:"54 unidades cubren Common Core Mathematics K–12. AP Precalculus, AP Calculus y AP Statistics son extensión avanzada.",synced:"Progreso sincronizado",listen:"Escuchar",weak:"A repasar",strong:"Fuerte"},
+fr:{title:"Mathématiques",sub:"Common Core K–12 · Renard des Nombres",map:"Carte",test:"Test",road:"Parcours",awards:"Réussites",cont:"Continuer",elem:"Primaire",mid:"Collège",high:"Lycée",grades1:"Classes K–5",grades2:"Classes 6–8",grades3:"Classes 9–12 + AP",lessons:"leçons",back:"Retour",learn:"Apprendre",explore:"Explorer",quiz:"Exercices",next:"Suivant",finish:"Terminer",check:"Vérifier",correct:"Correct !",tryagain:"Pas encore — lis l'explication.",example:"Exemple corrigé",keyidea:"Idée clé",drag:"Déplace le curseur et observe le changement.",remember:"Mémoriser",understand:"Comprendre",apply:"Appliquer",whichformula:"Quelle formule appartient à cette leçon ?",whyworks:"Pourquoi la méthode marche-t-elle ?",whyopts:["Elle garde les deux côtés/parties égaux et suit la définition","Elle ne marche que pour les nombres pairs","On peut changer les nombres librement"],result:"Leçon terminée !",again:"Refaire l'exercice",home:"Accueil",locked:"Termine d'abord la leçon précédente.",theory:"Théorie",standard:"Norme Common Core",testTitle:"Tests d'examens réels",testSub:"Questions publiées d'examens américains, questions adaptées et AP-style — source indiquée pour chacune.",minutes:"min",questions:"questions",start:"Commencer le test",submit:"Rendre",score:"Ton score",review:"Voir les réponses",domainReport:"Score par domaine",history:"Historique des tests",noHistory:"Aucun test pour le moment.",timeLeft:"Temps restant",answered:"répondues",sourceNote:"Released = publié officiellement. Adapted = nombres/contexte modifiés. AP-style = original au format AP, pas une question College Board.",roadTitle:"Parcours et couverture Common Core",roadSub:"54 unités couvrent Common Core Mathematics K–12. AP Precalculus, AP Calculus et AP Statistics sont une extension avancée.",synced:"Progression synchronisée",listen:"Écouter",weak:"À revoir",strong:"Solide"},
+ru:{title:"Математика",sub:"Common Core K–12 · Числовой лис",map:"Карта",test:"Тест",road:"Маршрут",awards:"Достижения",cont:"Продолжить",elem:"Начальная школа",mid:"Средняя школа",high:"Старшая школа",grades1:"Классы K–5",grades2:"Классы 6–8",grades3:"Классы 9–12 + AP",lessons:"уроков",back:"Назад",learn:"Учиться",explore:"Исследовать",quiz:"Практика",next:"Далее",finish:"Завершить",check:"Проверить",correct:"Верно!",tryagain:"Пока нет — посмотри объяснение.",example:"Разобранный пример",keyidea:"Главная идея",drag:"Двигай ползунок и смотри, что меняется.",remember:"Запомнить",understand:"Понять",apply:"Применить",whichformula:"Какая формула относится к уроку?",whyworks:"Почему метод работает?",whyopts:["Он сохраняет равенство сторон/частей и следует определению","Он работает только для чётных чисел","Числа можно менять произвольно"],result:"Урок завершён!",again:"Ещё раз",home:"Главная",locked:"Сначала заверши предыдущий урок.",theory:"Теория",standard:"Стандарт Common Core",testTitle:"Тесты из реальных экзаменов",testSub:"Опубликованные вопросы экзаменов США, адаптированные и AP-style — у каждого указан источник.",minutes:"мин",questions:"вопросов",start:"Начать тест",submit:"Сдать",score:"Твой результат",review:"Посмотреть ответы",domainReport:"Результат по областям",history:"История тестов",noHistory:"Тестов пока нет.",timeLeft:"Осталось времени",answered:"отвечено",sourceNote:"Released = официально опубликовано. Adapted = изменены числа/контекст. AP-style = оригинальный вопрос в формате AP, не College Board.",roadTitle:"Маршрут и покрытие Common Core",roadSub:"54 раздела покрывают Common Core Mathematics K–12. AP Precalculus, AP Calculus и AP Statistics — расширенный уровень.",synced:"Прогресс синхронизирован",listen:"Слушать",weak:"Повторить",strong:"Сильно"}
+};
+var DOMAINS={
+en:["Number & Fractions","Algebra","Functions","Geometry","Data & Probability"],
+vi:["Số & Phân số","Đại số","Hàm số","Hình học","Dữ liệu & Xác suất"],
+zh:["数与分数","代数","函数","几何","数据与概率"],
+ja:["数と分数","代数","関数","図形","データと確率"],
+ko:["수와 분수","대수","함수","기하","자료와 확률"],
+es:["Números y fracciones","Álgebra","Funciones","Geometría","Datos y probabilidad"],
+fr:["Nombres et fractions","Algèbre","Fonctions","Géométrie","Données et probabilités"],
+ru:["Числа и дроби","Алгебра","Функции","Геометрия","Данные и вероятность"]};
+var TITLES={
+en:["Counting & Number Sense","Place Value","Add & Subtract","Multiplication Meaning","Division & Sharing","Multi-digit Multiplication","Long Division","Fractions as Numbers","Equivalent Fractions","Add & Subtract Fractions","Multiply & Divide Fractions","Decimals & Place Value","Decimal Operations","Measurement, Time & Money","Perimeter & Area","Volume","Data & Graphs","Geometry & Coordinates","Ratios & Unit Rates","Percent","Integers & Number Line","Rational Number Operations","Expressions & Properties","Equations","Inequalities","Proportional Relationships","Scale Drawings","Probability","Statistics: Center & Spread","Exponents & Scientific Notation","Square Roots & Irrational Numbers","Linear Equations & Slope","Systems of Equations","Functions","Pythagorean Theorem","Transformations & Volume","Real & Complex Numbers","Polynomials & Factoring","Linear Functions & Modeling","Quadratic Functions","Exponential Functions","Logarithms","Rational & Radical Functions","Sequences & Series","Trigonometry & Unit Circle","Geometry Proof","Similarity & Right-Triangle Trig","Circles","Coordinate Geometry","Probability & Counting","Statistics & Inference","Precalculus: Vectors & Matrices","Limits & Derivatives (AP)","Integrals & AP Statistics (AP)"],
+vi:["Đếm & Cảm nhận số","Giá trị vị trí","Cộng & Trừ","Ý nghĩa phép nhân","Chia & Chia sẻ","Nhân nhiều chữ số","Chia dài","Phân số là số","Phân số bằng nhau","Cộng trừ phân số","Nhân chia phân số","Số thập phân","Phép tính thập phân","Đo lường, Thời gian & Tiền","Chu vi & Diện tích","Thể tích","Dữ liệu & Biểu đồ","Hình học & Tọa độ","Tỉ số & Đơn giá","Phần trăm","Số nguyên & Trục số","Phép tính số hữu tỉ","Biểu thức & Tính chất","Phương trình","Bất phương trình","Quan hệ tỉ lệ thuận","Bản vẽ tỉ lệ","Xác suất","Thống kê: Tâm & Độ phân tán","Lũy thừa & Ký hiệu khoa học","Căn bậc hai & Số vô tỉ","Phương trình đường thẳng & Hệ số góc","Hệ phương trình","Hàm số","Định lý Pythagore","Biến đổi hình & Thể tích","Số thực & Số phức","Đa thức & Phân tích nhân tử","Hàm tuyến tính & Mô hình hóa","Hàm bậc hai","Hàm mũ","Logarit","Hàm hữu tỉ & Hàm căn","Dãy số & Chuỗi","Lượng giác & Đường tròn đơn vị","Chứng minh hình học","Đồng dạng & Lượng giác tam giác vuông","Đường tròn","Hình học tọa độ","Xác suất & Đếm","Thống kê & Suy luận","Precalculus: Vectơ & Ma trận","Giới hạn & Đạo hàm (AP)","Tích phân & Thống kê AP (AP)"],
+zh:["计数与数感","位值","加法与减法","乘法的意义","除法与分享","多位数乘法","长除法","分数是数","等值分数","分数加减","分数乘除","小数与位值","小数运算","测量、时间与钱","周长与面积","体积","数据与图表","几何与坐标","比与单位率","百分数","整数与数轴","有理数运算","表达式与性质","方程","不等式","正比例关系","比例图","概率","统计：中心与离散","指数与科学记数法","平方根与无理数","直线方程与斜率","方程组","函数","勾股定理","变换与体积","实数与复数","多项式与因式分解","一次函数与建模","二次函数","指数函数","对数","有理与根式函数","数列与级数","三角与单位圆","几何证明","相似与直角三角","圆","坐标几何","概率与计数","统计与推断","预备微积分：向量与矩阵","极限与导数 (AP)","积分与 AP 统计 (AP)"],
+ja:["数えることと数の感覚","位の値","たし算とひき算","かけ算の意味","わり算と分けること","大きな数のかけ算","筆算のわり算","数としての分数","等しい分数","分数のたし算・ひき算","分数のかけ算・わり算","小数と位","小数の計算","測定・時間・お金","周りの長さと面積","体積","データとグラフ","図形と座標","比と単位量","パーセント","整数と数直線","有理数の計算","式と性質","方程式","不等式","比例関係","縮図","確率","統計：中心と散らばり","指数と科学的記数法","平方根と無理数","一次方程式と傾き","連立方程式","関数","ピタゴラスの定理","図形の変換と体積","実数と複素数","多項式と因数分解","一次関数とモデル化","二次関数","指数関数","対数","有理関数と無理関数","数列と級数","三角関数と単位円","図形の証明","相似と直角三角形の三角比","円","座標幾何","確率と場合の数","統計と推測","Precalculus：ベクトルと行列","極限と導関数 (AP)","積分と AP 統計 (AP)"],
+ko:["세기와 수 감각","자릿값","덧셈과 뺄셈","곱셈의 의미","나눗셈과 나누기","여러 자리 곱셈","긴 나눗셈","수로서의 분수","같은 분수","분수 덧셈·뺄셈","분수 곱셈·나눗셈","소수와 자릿값","소수 연산","측정·시간·돈","둘레와 넓이","부피","자료와 그래프","도형과 좌표","비와 단위 비율","퍼센트","정수와 수직선","유리수 연산","식과 성질","방정식","부등식","비례 관계","축척도","확률","통계: 중심과 퍼짐","지수와 과학적 표기","제곱근과 무리수","일차방정식과 기울기","연립방정식","함수","피타고라스 정리","변환과 부피","실수와 복소수","다항식과 인수분해","일차함수와 모델링","이차함수","지수함수","로그","유리·무리 함수","수열과 급수","삼각함수와 단위원","기하 증명","닮음과 직각삼각형 삼각비","원","좌표기하","확률과 경우의 수","통계와 추론","미적분 준비: 벡터와 행렬","극한과 도함수 (AP)","적분과 AP 통계 (AP)"],
+es:["Conteo y sentido numérico","Valor posicional","Sumar y restar","Significado de multiplicar","Dividir y repartir","Multiplicación multidígito","División larga","Fracciones como números","Fracciones equivalentes","Sumar y restar fracciones","Multiplicar y dividir fracciones","Decimales y valor posicional","Operaciones con decimales","Medida, tiempo y dinero","Perímetro y área","Volumen","Datos y gráficas","Geometría y coordenadas","Razones y tasas unitarias","Porcentaje","Enteros y recta numérica","Operaciones con racionales","Expresiones y propiedades","Ecuaciones","Desigualdades","Relaciones proporcionales","Dibujos a escala","Probabilidad","Estadística: centro y dispersión","Exponentes y notación científica","Raíces cuadradas e irracionales","Ecuaciones lineales y pendiente","Sistemas de ecuaciones","Funciones","Teorema de Pitágoras","Transformaciones y volumen","Números reales y complejos","Polinomios y factorización","Funciones lineales y modelos","Funciones cuadráticas","Funciones exponenciales","Logaritmos","Funciones racionales y radicales","Sucesiones y series","Trigonometría y círculo unitario","Demostración geométrica","Semejanza y trigonometría","Círculos","Geometría de coordenadas","Probabilidad y conteo","Estadística e inferencia","Precálculo: vectores y matrices","Límites y derivadas (AP)","Integrales y estadística AP (AP)"],
+fr:["Compter et sens du nombre","Valeur de position","Addition et soustraction","Sens de la multiplication","Division et partage","Multiplication à plusieurs chiffres","Division posée","Les fractions sont des nombres","Fractions équivalentes","Additionner et soustraire des fractions","Multiplier et diviser des fractions","Décimaux et position","Opérations décimales","Mesure, temps et argent","Périmètre et aire","Volume","Données et graphiques","Géométrie et coordonnées","Rapports et taux unitaires","Pourcentage","Entiers et droite numérique","Opérations rationnelles","Expressions et propriétés","Équations","Inéquations","Relations proportionnelles","Dessins à l'échelle","Probabilité","Statistique : centre et dispersion","Exposants et notation scientifique","Racines carrées et irrationnels","Équations linéaires et pente","Systèmes d'équations","Fonctions","Théorème de Pythagore","Transformations et volume","Nombres réels et complexes","Polynômes et factorisation","Fonctions linéaires et modèles","Fonctions quadratiques","Fonctions exponentielles","Logarithmes","Fonctions rationnelles et radicales","Suites et séries","Trigonométrie et cercle unité","Démonstration géométrique","Similitude et trigonométrie","Cercles","Géométrie des coordonnées","Probabilité et dénombrement","Statistique et inférence","Précalcul : vecteurs et matrices","Limites et dérivées (AP)","Intégrales et statistique AP (AP)"],
+ru:["Счёт и чувство числа","Разрядное значение","Сложение и вычитание","Смысл умножения","Деление и распределение","Умножение многозначных чисел","Деление в столбик","Дроби как числа","Равные дроби","Сложение и вычитание дробей","Умножение и деление дробей","Десятичные дроби и разряды","Действия с десятичными дробями","Измерение, время и деньги","Периметр и площадь","Объём","Данные и графики","Геометрия и координаты","Отношения и единичные ставки","Проценты","Целые числа и числовая прямая","Действия с рациональными числами","Выражения и свойства","Уравнения","Неравенства","Пропорциональные зависимости","Масштабные чертежи","Вероятность","Статистика: центр и разброс","Степени и научная запись","Квадратные корни и иррациональные числа","Линейные уравнения и наклон","Системы уравнений","Функции","Теорема Пифагора","Преобразования и объём","Действительные и комплексные числа","Многочлены и разложение на множители","Линейные функции и моделирование","Квадратичные функции","Показательные функции","Логарифмы","Рациональные и иррациональные функции","Последовательности и ряды","Тригонометрия и единичная окружность","Геометрические доказательства","Подобие и тригонометрия","Окружности","Координатная геометрия","Вероятность и подсчёт","Статистика и выводы","Предварительный анализ: векторы и матрицы","Пределы и производные (AP)","Интегралы и статистика AP (AP)"]};
+/* lv, domain(0 number 1 algebra 2 functions 3 geometry 4 data), standard, formula, example EN, example VI, explore, quiz, options, answer idx, why EN, why VI */
+var UNITS=[
+[0,0,"K.CC / 1.OA","8 + 5 = 13","Count on from 8: 9, 10, 11, 12, 13.","Đếm tiếp từ 8: 9, 10, 11, 12, 13.","count","7 + 6 = ?",["12","13","14","11"],1,"Count on 6 from 7 to reach 13.","Đếm tiếp 6 từ 7 được 13."],
+[0,0,"2.NBT.A","347 = 300 + 40 + 7","3 hundreds, 4 tens, 7 ones.","3 trăm, 4 chục, 7 đơn vị.","place","In 562, the digit 6 means…",["6","60","600","16"],1,"6 is in the tens place, so it means 60.","6 ở hàng chục nên là 60."],
+[0,0,"3.NBT.A","426 + 238 = 664","Add ones, then tens, then hundreds; regroup when needed.","Cộng đơn vị, chục, trăm; nhớ khi cần.","place","503 − 207 = ?",["206","296","304","396"],1,"503 − 200 = 303, then −7 = 296.","503 − 200 = 303, rồi −7 = 296."],
+[0,1,"3.OA.A","4 × 3 = 3 + 3 + 3 + 3 = 12","4 groups of 3 makes 12.","4 nhóm 3 được 12.","count","5 × 4 = ?",["9","20","24","16"],1,"5 groups of 4 is 20.","5 nhóm 4 là 20."],
+[0,1,"3.OA.A","12 ÷ 3 = 4  because 3 × 4 = 12","Share 12 into 3 equal groups of 4.","Chia 12 thành 3 nhóm bằng nhau, mỗi nhóm 4.","count","18 ÷ 6 = ?",["2","3","4","6"],1,"6 × 3 = 18.","6 × 3 = 18."],
+[0,0,"5.NBT.B","23 × 14 = 23×10 + 23×4 = 322","Break 14 into 10 + 4.","Tách 14 thành 10 + 4.","place","31 × 12 = ?",["342","372","402","362"],1,"31×10=310 and 31×2=62; total 372.","31×10=310, 31×2=62; tổng 372."],
+[0,0,"5.NBT.B","96 ÷ 4 = 24","4 goes into 9 two times, then into 16 four times.","4 vào 9 được 2, rồi vào 16 được 4.","place","84 ÷ 7 = ?",["11","12","13","14"],1,"7 × 12 = 84.","7 × 12 = 84."],
+[0,0,"3.NF.A","3/4 = three parts of size 1/4","The denominator cuts the whole; the numerator counts parts.","Mẫu số chia đều cái toàn thể; tử số đếm phần.","fraction","How many fourths make a whole?",["2","3","4","8"],2,"Four 1/4 parts fill one whole.","Bốn phần 1/4 đầy một cái toàn thể."],
+[0,0,"4.NF.A","1/2 = 2/4 = 3/6","Multiply top and bottom by the same number.","Nhân cả tử và mẫu với cùng một số.","fraction","Which fraction equals 2/3?",["3/4","4/6","2/6","5/6"],1,"2/3 × 2/2 = 4/6.","2/3 × 2/2 = 4/6."],
+[0,0,"5.NF.A","1/2 + 1/3 = 3/6 + 2/6 = 5/6","Use a common denominator first.","Quy đồng mẫu số trước.","fraction","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],0,"3/4 − 2/4 = 1/4.","3/4 − 2/4 = 1/4."],
+[0,0,"5.NF.B","2/3 × 3/4 = 6/12 = 1/2","Multiply numerators, multiply denominators, simplify.","Nhân tử với tử, mẫu với mẫu, rút gọn.","fraction","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],1,"Two quarters fit in one half.","Hai phần tư vừa trong một nửa."],
+[0,0,"5.NBT.A","4.27 = 4 + 0.2 + 0.07","Tenths and hundredths are parts of one.","Phần mười và phần trăm là phần của một đơn vị.","place","Which is greater?",["1.069","1.08","1.009","1.06"],1,"1.08 = 1.080, greater than 1.069.","1.08 = 1.080, lớn hơn 1.069."],
+[0,0,"5.NBT.B","1.25 × 6 = 7.5","125 × 6 = 750, then place the decimal point.","125 × 6 = 750, rồi đặt dấu thập phân.","place","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],0,"8 × 15.6 = 124.8.","8 × 15.6 = 124.8."],
+[0,3,"4.MD.A","1 hour = 60 minutes · $1 = 100¢","Convert to the same unit before computing.","Đổi về cùng đơn vị trước khi tính.","numberline","A movie 3:15–4:27 lasts 72 min. A 7:30 show ends at…",["8:27","8:42","8:30","9:42"],1,"7:30 + 1 hour 12 minutes = 8:42.","7:30 + 1 giờ 12 phút = 8:42."],
+[0,3,"4.MD.A","P = 2(l+w) · A = l × w","Perimeter walks around; area covers the surface.","Chu vi đi quanh; diện tích phủ bề mặt.","shape","A 6 by 4 rectangle has area…",["10","20","24","12"],2,"6 × 4 = 24 square units.","6 × 4 = 24 đơn vị vuông."],
+[0,3,"5.MD.C","V = l × w × h","Count unit cubes in layers.","Đếm khối lập phương đơn vị theo lớp.","volume","Volume of 3×2×4 box?",["9","18","24","12"],2,"3 × 2 × 4 = 24.","3 × 2 × 4 = 24."],
+[0,4,"3.MD.B / 5.MD.B","Read the scale first","A bar graph compares amounts; a line plot shows each value.","Biểu đồ cột so sánh lượng; biểu đồ điểm hiện từng giá trị.","chart","Votes: Ana 10, Ben 6, Cy 4. Total votes?",["16","20","18","24"],1,"10 + 6 + 4 = 20.","10 + 6 + 4 = 20."],
+[0,3,"5.G.A","Point (x, y): right x, up y","(3, 2) is 3 right and 2 up from the origin.","(3, 2) là sang phải 3, lên 2 từ gốc.","graph","How are a right triangle and rectangle alike?",["Both have a right angle","Both have parallel sides","Both have equal sides","Both are squares"],0,"Each figure has at least one right angle.","Mỗi hình có ít nhất một góc vuông."],
+[1,0,"6.RP.A","3 : 4  →  unit rate 3/4","Divide both parts by the same number.","Chia cả hai phần cho cùng một số.","fraction","96 miles on 3 gallons = ? miles per gallon",["24","32","36","288"],1,"96 ÷ 3 = 32.","96 ÷ 3 = 32."],
+[1,0,"7.RP.A","25% of 80 = 0.25 × 80 = 20","Percent means per hundred.","Phần trăm nghĩa là trên một trăm.","fraction","15% of 200 = ?",["15","30","45","20"],1,"0.15 × 200 = 30.","0.15 × 200 = 30."],
+[1,0,"6.NS.C","−3 is 3 units left of 0","Opposites are the same distance from zero.","Số đối cách đều số 0.","numberline","−4 + 9 = ?",["−13","5","−5","13"],1,"Move 9 right from −4 to 5.","Từ −4 đi phải 9 đến 5."],
+[1,0,"7.NS.A","−2/3 × 3/4 = −1/2","Sign rules: same signs positive, different negative.","Cùng dấu dương, khác dấu âm.","numberline","−12 ÷ 3 = ?",["4","−4","−9","36"],1,"12 ÷ 3 = 4, signs differ so −4.","12 ÷ 3 = 4, khác dấu nên −4."],
+[1,1,"6.EE.A","3(x + 4) = 3x + 12","Distribute, then combine like terms.","Phân phối rồi gộp hạng tử đồng dạng.","balance","Simplify 2x + 3x − 5",["5x − 5","6x − 5","5x + 5","x − 5"],0,"2x + 3x = 5x.","2x + 3x = 5x."],
+[1,1,"7.EE.B","2x + 6 = 14  →  x = 4","Undo +6, then undo ×2, on both sides.","Bỏ +6 rồi bỏ ×2 ở cả hai vế.","balance","3x − 5 = 16 → x = ?",["5","7","6","21"],1,"3x = 21, so x = 7.","3x = 21 nên x = 7."],
+[1,1,"7.EE.B","x + 3 > 8  →  x > 5","Solve like an equation; flip the sign when ×/÷ by a negative.","Giải như phương trình; nhân/chia số âm thì đổi chiều.","numberline","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],1,"Divide by −2 and flip: x > −5.","Chia cho −2 và đổi chiều: x > −5."],
+[1,2,"7.RP.A","y = kx","Proportional graphs are straight lines through the origin.","Đồ thị tỉ lệ thuận là đường thẳng qua gốc.","graph","y = 4x. When x = 6, y = ?",["10","24","2","46"],1,"4 × 6 = 24.","4 × 6 = 24."],
+[1,3,"7.G.A","Scale 1 cm : 250 m","Multiply or divide by the scale factor.","Nhân hoặc chia cho tỉ lệ.","shape","A 3 cm segment represents 750 m. Slope (m per cm)?",["2250","250","750","3"],1,"750 ÷ 3 = 250 m per cm.","750 ÷ 3 = 250 m mỗi cm."],
+[1,4,"7.SP.C","P(red) = favorable / total","Probability is between 0 and 1.","Xác suất nằm giữa 0 và 1.","prob","Bag: 1/2 red, 1/4 blue, 1/6 green, 1/12 yellow. Most likely?",["red","blue","green","yellow"],0,"1/2 is the largest share.","1/2 là phần lớn nhất."],
+[1,4,"6.SP.B / 7.SP.B","Mean = sum ÷ count","Median is the middle value; spread shows consistency.","Trung bình = tổng ÷ số lượng; trung vị là giá trị giữa.","chart","Mean of 4, 6, 8, 10?",["6","7","8","28"],1,"28 ÷ 4 = 7.","28 ÷ 4 = 7."],
+[1,0,"8.EE.A","10³ = 1000 · 2⁻² = 1/4","Same base: add exponents when multiplying.","Cùng cơ số: nhân thì cộng số mũ.","place","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],0,"Add exponents: 2 + 3 = 5.","Cộng số mũ: 2 + 3 = 5."],
+[1,0,"8.NS.A","√50 ≈ 7.1 because 7²=49","Approximate roots between perfect squares.","Ước lượng căn giữa các số chính phương.","numberline","√20 is between…",["2 and 3","4 and 5","5 and 6","9 and 10"],1,"4²=16 and 5²=25, so √20 is between 4 and 5.","4²=16, 5²=25 nên √20 giữa 4 và 5."],
+[1,2,"8.EE.B","y = mx + b","m is slope (rise/run), b is the y-intercept.","m là hệ số góc, b là giao điểm trục y.","graph","Line through (0,5) with negative slope?",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],1,"Intercept 5 and slope −5.","Giao điểm 5, hệ số góc −5."],
+[1,1,"8.EE.C","y = 3x − 5 and 2x + y = 10 → (3, 4)","The solution is where the lines cross.","Nghiệm là điểm hai đường thẳng cắt nhau.","graph","x + y = 10, x − y = 2 → x = ?",["4","6","8","5"],1,"Add: 2x = 12, x = 6.","Cộng: 2x = 12, x = 6."],
+[1,2,"8.F.A","f(x) = 2x + 1, f(3) = 7","A function gives exactly one output per input.","Hàm số cho đúng một đầu ra cho mỗi đầu vào.","graph","f(x) = −2x + 7. f(4) = ?",["15","−1","1","−8"],1,"−8 + 7 = −1.","−8 + 7 = −1."],
+[1,3,"8.G.B","a² + b² = c²","For right triangles only; c is the hypotenuse.","Chỉ cho tam giác vuông; c là cạnh huyền.","shape","Legs 6 and 8 → hypotenuse?",["10","12","14","48"],0,"36 + 64 = 100, √100 = 10.","36 + 64 = 100, √100 = 10."],
+[1,3,"8.G.A / 8.G.C","V = πr²h (cylinder)","Translations, rotations, reflections keep congruence.","Tịnh tiến, quay, phản xạ giữ sự bằng nhau.","volume","Cylinder r=3, h=5: V = ? (use π≈3.14)",["47.1","141.3","94.2","15"],1,"3.14 × 9 × 5 = 141.3.","3.14 × 9 × 5 = 141.3."],
+[2,0,"N-CN.A","i² = −1 · (2+3i)+(1−i)=3+2i","Complex numbers a+bi extend the real line to a plane.","Số phức a+bi mở rộng trục thực thành mặt phẳng.","graph","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],0,"3−1=2 and 2i−5i=−3i.","3−1=2, 2i−5i=−3i."],
+[2,1,"A-APR.B","x² − 5x + 6 = (x−2)(x−3)","Factoring reverses distribution; zeros make factors zero.","Phân tích nhân tử là ngược của phân phối.","balance","Zeros of x² − 13x − 30?",["15 and −2","−15 and 2","10 and −3","−10 and 3"],0,"(x−15)(x+2)=0 gives 15 and −2.","(x−15)(x+2)=0 cho 15 và −2."],
+[2,2,"F-IF.B / A-CED.A","R(x) = 30 + 40x","30 is the fixed fee; 40 is the hourly rate.","30 là phí cố định; 40 là giá mỗi giờ.","graph","R(x)=30+40x. R(3) = ?",["70","120","150","160"],2,"30 + 120 = 150.","30 + 120 = 150."],
+[2,2,"F-IF.C / A-REI.B","x = [−b ± √(b²−4ac)] / 2a","The vertex is the max/min; roots are x-intercepts.","Đỉnh là cực trị; nghiệm là giao điểm trục x.","curve","Roots of x² − 7x + 12 = 0?",["3 and 4","−3 and −4","2 and 6","7 and 12"],0,"(x−3)(x−4)=0.","(x−3)(x−4)=0."],
+[2,2,"F-LE.A","y = a·bˣ","b > 1 growth, 0 < b < 1 decay.","b > 1 tăng, 0 < b < 1 giảm.","curve","Which is exponential decay?",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],1,"Base 1/2 shrinks as x grows.","Cơ số 1/2 giảm khi x tăng."],
+[2,2,"F-BF.B","log₂8 = 3 because 2³ = 8","A logarithm is the inverse of an exponential.","Logarit là hàm ngược của hàm mũ.","curve","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],1,"x + 5 = 9, so x = 4.","x + 5 = 9 nên x = 4."],
+[2,2,"F-IF.C","f(x)=√(x−3): domain x ≥ 3","Radicands ≥ 0; denominators ≠ 0.","Biểu thức dưới căn ≥ 0; mẫu ≠ 0.","curve","Domain of 1/(x−2)?",["x ≠ 2","x = 2","all x","x > 2"],0,"The denominator cannot be zero.","Mẫu số không thể bằng 0."],
+[2,2,"F-BF.A","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","Arithmetic adds d; geometric multiplies by r.","Cấp số cộng cộng d; cấp số nhân nhân r.","chart","Sequence 3, 6, 12, 24, … next term?",["30","36","48","27"],2,"Each term doubles: 24 × 2 = 48.","Mỗi số gấp đôi: 24 × 2 = 48."],
+[2,2,"F-TF.A","sin²θ + cos²θ = 1","On the unit circle, (cos θ, sin θ) is the point.","Trên đường tròn đơn vị, điểm là (cos θ, sin θ).","circle","sin 30° equals…",["cos 30°","cos 60°","tan 30°","sin 60°"],1,"Cofunction: sin θ = cos(90°−θ).","Hàm phụ: sin θ = cos(90°−θ)."],
+[2,3,"G-CO.C","SSS · SAS · ASA · AAS · HL","Proofs chain definitions and theorems step by step.","Chứng minh nối định nghĩa và định lý từng bước.","shape","Two angles and the included side prove congruence by…",["SSS","ASA","HL","SSA"],1,"Angle-Side-Angle is ASA.","Góc-Cạnh-Góc là ASA."],
+[2,3,"G-SRT.B","sin = opp/hyp · cos = adj/hyp · tan = opp/adj","Similar triangles keep ratios equal.","Tam giác đồng dạng giữ tỉ số bằng nhau.","shape","Right triangle, opp=3, hyp=5. sin = ?",["3/5","4/5","3/4","5/3"],0,"sin = opposite/hypotenuse = 3/5.","sin = đối/huyền = 3/5."],
+[2,3,"G-C.A","Sector area = (θ/360)·πr²","Central angle, arc and chord are linked.","Góc ở tâm, cung và dây liên hệ với nhau.","circle","Circle x²+16x+y²+12y−44=0 has center…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],1,"Complete the square: (x+8)²+(y+6)²=144.","Hoàn thành bình phương: (x+8)²+(y+6)²=144."],
+[2,3,"G-GPE.B","d = √[(x₂−x₁)² + (y₂−y₁)²]","Distance is Pythagoras on the coordinate plane.","Khoảng cách là Pythagore trên mặt phẳng tọa độ.","graph","Distance (0,0) to (3,4)?",["7","5","12","25"],1,"√(9+16)=5.","√(9+16)=5."],
+[2,4,"S-CP.B","P(A and B) = P(A)·P(B) if independent","Count outcomes, then divide by the total.","Đếm kết quả rồi chia cho tổng.","prob","Two fair coins: P(both heads)?",["1/2","1/4","1/3","3/4"],1,"1/2 × 1/2 = 1/4.","1/2 × 1/2 = 1/4."],
+[2,4,"S-ID.A / S-IC.A","Correlation ≠ causation","Random sampling supports generalization; experiments support cause.","Mẫu ngẫu nhiên hỗ trợ khái quát; thí nghiệm hỗ trợ nhân quả.","chart","r = −0.9 means…",["strong negative association","no association","strong positive","causation"],0,"Near −1 is strong and negative.","Gần −1 là mạnh và âm."],
+[2,1,"AP Precalculus (extension)","v = ⟨3, 4⟩, |v| = 5","Vectors have direction; matrices transform points. Advanced extension.","Vectơ có hướng; ma trận biến đổi điểm. Mở rộng nâng cao.","graph","|⟨6, 8⟩| = ?",["10","14","48","7"],0,"√(36+64)=10.","√(36+64)=10."],
+[2,2,"AP Calculus AB/BC (extension)","f′(x) = lim [f(x+h)−f(x)]/h","The derivative is the instantaneous rate of change. Advanced extension.","Đạo hàm là tốc độ thay đổi tức thời. Mở rộng nâng cao.","curve","Derivative of x³?",["x²","3x²","3x","x⁴/4"],1,"Power rule: 3x².","Quy tắc lũy thừa: 3x²."],
+[2,4,"AP Calculus / AP Statistics (extension)","∫₀² 2x dx = 4","Integrals accumulate area; AP Statistics infers from samples. Advanced extension.","Tích phân tích lũy diện tích; Thống kê AP suy luận từ mẫu. Mở rộng nâng cao.","curve","∫₀³ x² dx = ?",["9","6","27","3"],0,"[x³/3]₀³ = 27/3 = 9.","[x³/3]₀³ = 27/3 = 9."]
+];
+var CONCEPT={
+en:"Look at the picture, read the formula, then try the example yourself.",
+vi:"Nhìn hình, đọc công thức, rồi tự làm ví dụ nhé.",
+zh:"看图，读公式，然后自己试一试例题。",
+ja:"絵を見て、公式を読んで、例題を自分でやってみよう。",
+ko:"그림을 보고 공식을 읽은 뒤 예제를 직접 풀어 보세요.",
+es:"Mira la imagen, lee la fórmula y prueba el ejemplo.",
+fr:"Regarde l'image, lis la formule, puis essaie l'exemple.",
+ru:"Посмотри на картинку, прочитай формулу и попробуй пример сам."};
+/* Exam items: d=domain, src=source label, q/why/opts localized in all 8 languages via EXAM_L10N, opts, a=answer index.
+   Released = item as published by the official source (NAEP, federal). Adapted = numbers/context changed from a released item.
+   AP-style / Regents-style = original item in that format, NOT a College Board / NYSED question. */
+var EXAMS=[
+{id:"elem",lv:0,min:15,items:[
+{d:0,src:"Released · NAEP 2011 · Grade 4",q:{en:"The early show begins at 3:15 P.M. and ends at 4:27 P.M. The late show begins at 7:30 P.M. and lasts the same time. When does the late show end?",vi:"Suất sớm bắt đầu 3:15 chiều, kết thúc 4:27 chiều. Suất muộn bắt đầu 7:30 tối và dài bằng suất sớm. Suất muộn kết thúc lúc nào?"},opts:["8:27 P.M.","8:42 P.M.","8:30 P.M.","9:42 P.M."],a:1,why:{en:"The movie lasts 1 h 12 min; 7:30 + 1:12 = 8:42.",vi:"Phim dài 1 giờ 12 phút; 7:30 + 1:12 = 8:42."}},
+{d:3,src:"Released · NAEP 2011 · Grade 4",q:{en:"How are a right triangle and a rectangle alike?",vi:"Tam giác vuông và hình chữ nhật giống nhau ở điểm nào?"},opts:["Each has at least one right angle","Each has parallel sides","Each has all sides equal","Each is a square"],a:0,why:{en:"Both figures have at least one right angle.",vi:"Cả hai hình đều có ít nhất một góc vuông."}},
+{d:1,src:"Released · NAEP 2011 · Grade 4",q:{en:"Sam folds paper in half: 2 sections, then 4, then 8. Folding in half two more times gives which list?",vi:"Sam gấp giấy đôi: 2 phần, rồi 4, rồi 8. Gấp đôi thêm hai lần nữa được dãy nào?"},opts:["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],a:3,why:{en:"Each fold doubles the sections.",vi:"Mỗi lần gấp số phần gấp đôi."}},
+{d:0,src:"Released · NAEP 2011 · Grade 4",q:{en:"What number is 10,000 more than 333,333?",vi:"Số nào lớn hơn 333.333 đúng 10.000?"},opts:["333,433","334,333","343,333","433,333"],a:2,why:{en:"Add 1 to the ten-thousands digit: 343,333.",vi:"Tăng chữ số hàng chục nghìn lên 1: 343.333."}},
+{d:0,src:"Released · NAEP Framework example · Grade 4",q:{en:"503 − 207 = ?",vi:"503 − 207 = ?"},opts:["206","296","304","396"],a:1,why:{en:"503 − 207 = 296.",vi:"503 − 207 = 296."}},
+{d:1,src:"Released · NAEP Framework example · Grade 4",q:{en:"N stands for the number of stamps John had. He gave 12 stamps to his sister. Which expression tells how many stamps John has now?",vi:"N là số tem John có. John cho em gái 12 tem. Biểu thức nào cho số tem còn lại?"},opts:["N + 12","N − 12","12 − N","12 × N"],a:1,why:{en:"Giving away 12 means subtract 12 from N.",vi:"Cho đi 12 nghĩa là N trừ 12."}},
+{d:0,src:"Released · NAEP Framework example · Grade 4",q:{en:"Ms. Hernandez formed teams of 8 students each from 34 students, as many teams as possible. How many students were substitutes?",vi:"Cô Hernandez lập các đội 8 học sinh từ 34 học sinh, nhiều đội nhất có thể. Bao nhiêu học sinh dự bị?"},opts:["1","2","4","6"],a:1,why:{en:"4 teams use 32 students; 34 − 32 = 2 left.",vi:"4 đội dùng 32 học sinh; 34 − 32 = 2 còn lại."}},
+{d:0,src:"Released · NAEP Framework example · Grade 4",q:{en:"How many fourths make a whole?",vi:"Bao nhiêu phần tư làm thành một cái toàn thể?"},opts:["2","3","4","8"],a:2,why:{en:"4 × 1/4 = 1.",vi:"4 × 1/4 = 1."}},
+{d:0,src:"Adapted from STAAR Grade 5 Practice 2023 (Texas TEA) — numbers changed",q:{en:"A recipe for one batch of cookies uses 1.25 cups of butter. How many cups are needed for 6 batches?",vi:"Một mẻ bánh dùng 1,25 cốc bơ. Cần bao nhiêu cốc cho 6 mẻ?"},opts:["7.5 cups","4.75 cups","7.25 cups","6.5 cups"],a:0,why:{en:"1.25 × 6 = 7.5.",vi:"1,25 × 6 = 7,5."}},
+{d:0,src:"Adapted from STAAR Grade 5 Practice 2023 (Texas TEA) — context kept, numbers changed",q:{en:"A farmer divided 124.8 pounds of berries equally into 8 baskets. How many pounds went into each basket?",vi:"Một nông dân chia đều 124,8 pao quả mọng vào 8 giỏ. Mỗi giỏ bao nhiêu pao?"},opts:["14.6","15.6","16.6","12.6"],a:1,why:{en:"124.8 ÷ 8 = 15.6.",vi:"124,8 ÷ 8 = 15,6."}}
+]},
+{id:"mid",lv:1,min:20,items:[
+{d:2,src:"Released · NAEP 2011 · Grade 8",q:{en:"Which is an equation of a line through (0, 5) with a negative slope?",vi:"Phương trình nào là đường thẳng qua (0, 5) với hệ số góc âm?"},opts:["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],a:3,why:{en:"Intercept 5, slope negative: y = −5x + 5.",vi:"Giao điểm 5, hệ số góc âm: y = −5x + 5."}},
+{d:2,src:"Adapted from NAEP 2011 Grade 8 (Josh's car trip) — numbers kept, question shortened",q:{en:"A graph of Josh's trip home starts at 160 miles from home and reaches home after 4 hours. What was his average speed?",vi:"Đồ thị chuyến đi của Josh bắt đầu cách nhà 160 dặm và về nhà sau 4 giờ. Tốc độ trung bình?"},opts:["30 mph","40 mph","50 mph","64 mph"],a:1,why:{en:"160 ÷ 4 = 40 miles per hour.",vi:"160 ÷ 4 = 40 dặm/giờ."}},
+{d:1,src:"Released · NAEP 2011 Framework sample · Grade 8",q:{en:"Which equation is NOT equivalent to n + 18 = 23?",vi:"Phương trình nào KHÔNG tương đương với n + 18 = 23?"},opts:["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],a:0,why:{en:"n + 18 = 23 gives n = 5; 23 = n − 18 gives n = 41.",vi:"n + 18 = 23 cho n = 5; 23 = n − 18 cho n = 41."}},
+{d:3,src:"Released · NAEP Framework example · Grade 8",q:{en:"How many diagonals can be drawn from one vertex of a 20-sided polygon?",vi:"Từ một đỉnh của đa giác 20 cạnh vẽ được bao nhiêu đường chéo?"},opts:["17","18","19","20"],a:0,why:{en:"No diagonals to itself or its 2 neighbors: 20 − 3 = 17.",vi:"Không nối tới chính nó và 2 đỉnh kề: 20 − 3 = 17."}},
+{d:4,src:"Released · NAEP Framework example · Grade 8",q:{en:"In a bag of marbles, 1/2 are red, 1/4 blue, 1/6 green, 1/12 yellow. A marble taken without looking is most likely to be…",vi:"Túi bi: 1/2 đỏ, 1/4 xanh dương, 1/6 xanh lá, 1/12 vàng. Lấy một viên không nhìn, khả năng cao nhất là màu…"},opts:["red","blue","green","yellow"],a:0,why:{en:"1/2 is the largest fraction.",vi:"1/2 là phân số lớn nhất."}},
+{d:1,src:"Released · NAEP Framework example · Grade 8",q:{en:"Which ordered pair (x, y) is a solution of 2x − 3y = 6?",vi:"Cặp (x, y) nào là nghiệm của 2x − 3y = 6?"},opts:["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],a:1,why:{en:"2(3) − 3(0) = 6.",vi:"2(3) − 3(0) = 6."}},
+{d:0,src:"Released · NAEP Framework example · Grade 8",q:{en:"How many hours are equal to 150 minutes?",vi:"150 phút bằng bao nhiêu giờ?"},opts:["1.5","2","2.5","3"],a:2,why:{en:"150 ÷ 60 = 2.5 hours.",vi:"150 ÷ 60 = 2,5 giờ."}},
+{d:2,src:"Adapted from MCAS Grade 8 Spring 2023 released item 5 (Massachusetts DESE) — table values from scoring guide",q:{en:"A table for a linear relationship includes (−1, 7.5) and (2, 0). What is the slope of the line?",vi:"Bảng quan hệ tuyến tính gồm (−1; 7,5) và (2; 0). Hệ số góc của đường thẳng?"},opts:["2.5","−2.5","5","−5"],a:1,why:{en:"Slope = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5; equation y = −2.5x + 5.",vi:"Hệ số góc = (0 − 7,5)/(2 − (−1)) = −2,5; phương trình y = −2,5x + 5."}},
+{d:3,src:"Adapted from MCAS Grade 8 Spring 2023 released item 2 (8.G.C.9) — numbers changed",q:{en:"A cylinder has diameter 6 cm and height 5 cm. Its volume is closest to… (π ≈ 3.14)",vi:"Hình trụ đường kính 6 cm, cao 5 cm. Thể tích gần nhất… (π ≈ 3,14)"},opts:["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],a:1,why:{en:"r = 3, V = π·9·5 ≈ 141.3 cm³.",vi:"r = 3, V = π·9·5 ≈ 141,3 cm³."}},
+{d:0,src:"Adapted from MCAS Grade 8 Spring 2023 released item 4 (8.NS.A.2) — number changed",q:{en:"√50 is closest to which value?",vi:"√50 gần giá trị nào nhất?"},opts:["6.1","7.1","8.1","25"],a:1,why:{en:"7² = 49, so √50 ≈ 7.1.",vi:"7² = 49 nên √50 ≈ 7,1."}}
+]},
+{id:"high",lv:2,min:25,items:[
+{d:2,src:"Adapted from NY Regents Algebra I, Jan 2024 Q2 (NYSED) — values changed",q:{en:"Given the relation {(0,4), (2,6), (4,8), (x,7)}, which value of x makes it a function?",vi:"Quan hệ {(0,4), (2,6), (4,8), (x,7)}, giá trị x nào làm nó thành hàm số?"},opts:["0","2","4","5"],a:3,why:{en:"x must not repeat an input; 5 is new.",vi:"x không được trùng đầu vào; 5 là mới."}},
+{d:2,src:"Adapted from NY Regents Algebra I, Jan 2024 Q3 (NYSED) — context kept",q:{en:"Rental cost is R(x) = 30 + 40x dollars for x hours. Which statement is true?",vi:"Chi phí thuê R(x) = 30 + 40x đô la cho x giờ. Phát biểu nào đúng?"},opts:["Fee $40, rate $30/h","Fee $30, rate $40/h","Fee $70 total","Rate decreases"],a:1,why:{en:"30 is the fixed insurance fee; 40 is the hourly rate.",vi:"30 là phí cố định; 40 là giá mỗi giờ."}},
+{d:1,src:"Adapted from NY Regents Algebra I, Jan 2024 Q37 (NYSED) — numbers changed",q:{en:"A bag has nickels (n) and quarters (q): 28 coins worth $4.00 in total. Which system models this?",vi:"Túi có xu 5 cent (n) và 25 cent (q): 28 xu, tổng $4,00. Hệ nào mô hình hóa?"},opts:["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],a:0,why:{en:"Count coins, then count cents: 5n + 25q = 400.",vi:"Đếm xu, rồi đếm cent: 5n + 25q = 400."}},
+{d:1,src:"Adapted from NY Regents Algebra I, Jan 2024 Q35 (NYSED) — numbers changed",q:{en:"Julia is 4 years older than twice Kelly's age x. The product of their ages is 96. Kelly's age satisfies…",vi:"Julia hơn hai lần tuổi Kelly (x) là 4 tuổi. Tích hai tuổi là 96. Tuổi Kelly thỏa…"},opts:["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],a:0,why:{en:"Julia is 2x+4; product x(2x+4)=96 (x=6).",vi:"Julia là 2x+4; tích x(2x+4)=96 (x=6)."}},
+{d:2,src:"Released-style stem from NY Regents Geometry, Jan 2024 Q1 (NYSED) — options written here",q:{en:"Which expression is equal to sin 30°?",vi:"Biểu thức nào bằng sin 30°?"},opts:["cos 30°","cos 60°","tan 30°","sin 60°"],a:1,why:{en:"sin θ = cos(90° − θ), so sin 30° = cos 60°.",vi:"sin θ = cos(90° − θ), nên sin 30° = cos 60°."}},
+{d:3,src:"Adapted from NY Regents Geometry, Jan 2024 Q7 (NYSED) — coordinates changed",q:{en:"Triangle BLU has vertices B(−3,−2), L(−2,5), U(1,1). Its area is…",vi:"Tam giác BLU có đỉnh B(−3,−2), L(−2,5), U(1,1). Diện tích là…"},opts:["10","12.5","15","25"],a:1,why:{en:"Shoelace formula gives area 12.5 square units.",vi:"Công thức shoelace cho diện tích 12,5 đơn vị vuông."}},
+{d:3,src:"Adapted from NY Regents Geometry, Jan 2024 Q17 (NYSED)",q:{en:"In parallelogram ABCD, diagonals are perpendicular, AC = 12 and BD = 16. The perimeter of ABCD is…",vi:"Hình bình hành ABCD có hai đường chéo vuông góc, AC = 12, BD = 16. Chu vi ABCD là…"},opts:["28","40","48","56"],a:1,why:{en:"Half-diagonals 6 and 8 give side 10; perimeter 4×10 = 40.",vi:"Nửa đường chéo 6 và 8 cho cạnh 10; chu vi 4×10 = 40."}},
+{d:3,src:"Adapted from NY Regents Geometry, Jan 2024 Q26 (NYSED) — numbers changed",q:{en:"A lighthouse sector has radius 38 miles and spans 102°. Its area, to the nearest square mile, is…",vi:"Quạt sáng hải đăng bán kính 38 dặm, góc 102°. Diện tích, làm tròn dặm vuông, là…"},opts:["1,285","2,570","4,534","1,026"],a:0,why:{en:"(102/360)·π·38² ≈ 1,285 square miles.",vi:"(102/360)·π·38² ≈ 1.285 dặm vuông."}},
+{d:3,src:"Adapted from NY Regents Geometry, Jan 2024 Q30 (NYSED)",q:{en:"The circle x² + 16x + y² + 12y − 44 = 0 has center and radius…",vi:"Đường tròn x² + 16x + y² + 12y − 44 = 0 có tâm và bán kính…"},opts:["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],a:1,why:{en:"(x+8)² + (y+6)² = 144, so center (−8,−6), r = 12.",vi:"(x+8)² + (y+6)² = 144, tâm (−8,−6), r = 12."}},
+{d:2,src:"Regents Algebra II-style original item (not a NYSED question)",q:{en:"What is the inverse of f(x) = 2^(x+1)?",vi:"Hàm ngược của f(x) = 2^(x+1) là gì?"},opts:["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],a:1,why:{en:"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1.",vi:"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1."}}
+]},
+{id:"ap",lv:2,min:15,items:[
+{d:2,src:"AP-style original item (not a College Board question) · AP Calculus",q:{en:"lim (x→2) (x² − 4)/(x − 2) = ?",vi:"lim (x→2) (x² − 4)/(x − 2) = ?"},opts:["0","2","4","does not exist"],a:2,why:{en:"Factor: (x−2)(x+2)/(x−2) = x+2 → 4.",vi:"Phân tích: (x−2)(x+2)/(x−2) = x+2 → 4."}},
+{d:2,src:"AP-style original item (not a College Board question) · AP Calculus",q:{en:"If f(x) = x³ − 5x, then f′(2) = ?",vi:"Nếu f(x) = x³ − 5x, f′(2) = ?"},opts:["7","12","−2","17"],a:0,why:{en:"f′(x)=3x²−5; f′(2)=12−5=7.",vi:"f′(x)=3x²−5; f′(2)=12−5=7."}},
+{d:2,src:"AP-style original item (not a College Board question) · AP Calculus",q:{en:"∫₀² (3x²) dx = ?",vi:"∫₀² (3x²) dx = ?"},opts:["4","8","12","6"],a:1,why:{en:"Antiderivative x³; 8 − 0 = 8.",vi:"Nguyên hàm x³; 8 − 0 = 8."}},
+{d:4,src:"AP-style original item (not a College Board question) · AP Statistics",q:{en:"A fair coin is flipped 4 times. P(exactly 2 heads) = ?",vi:"Tung đồng xu công bằng 4 lần. P(đúng 2 mặt ngửa) = ?"},opts:["3/8","1/2","1/4","5/8"],a:0,why:{en:"C(4,2)/2⁴ = 6/16 = 3/8.",vi:"C(4,2)/2⁴ = 6/16 = 3/8."}},
+{d:4,src:"AP-style original item (not a College Board question) · AP Statistics",q:{en:"Scores are normal with mean 70, SD 10. About what percent score above 80?",vi:"Điểm phân phối chuẩn, trung bình 70, SD 10. Khoảng bao nhiêu phần trăm trên 80?"},opts:["50%","32%","16%","2.5%"],a:2,why:{en:"80 is 1 SD above the mean; about 16% lie above.",vi:"80 cao hơn trung bình 1 SD; khoảng 16% ở trên."}},
+{d:2,src:"AP-style original item (not a College Board question) · AP Precalculus",q:{en:"If log₂x + log₂(x−2) = 3, then x = ?",vi:"Nếu log₂x + log₂(x−2) = 3, x = ?"},opts:["4","−2","8","2"],a:0,why:{en:"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2).",vi:"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2)."}},
+{d:2,src:"AP-style original item (not a College Board question) · AP Precalculus",q:{en:"The period of y = sin(2x) is…",vi:"Chu kỳ của y = sin(2x) là…"},opts:["2π","π","π/2","4π"],a:1,why:{en:"Period = 2π/2 = π.",vi:"Chu kỳ = 2π/2 = π."}},
+{d:1,src:"AP-style original item (not a College Board question) · AP Precalculus",q:{en:"Sum of the infinite geometric series 8 + 4 + 2 + 1 + … = ?",vi:"Tổng chuỗi hình học vô hạn 8 + 4 + 2 + 1 + … = ?"},opts:["15","16","20","infinite"],a:1,why:{en:"a/(1−r) = 8/(1−1/2) = 16.",vi:"a/(1−r) = 8/(1−1/2) = 16."}}
+]}];
+var EXAMNAMES={
+en:["Elementary · Grades 3–5","Middle School · Grades 6–8","High School · Algebra I / Geometry / Algebra II","AP-style Mock (extension)"],
+vi:["Tiểu học · Lớp 3–5","THCS · Lớp 6–8","THPT · Algebra I / Geometry / Algebra II","Thi thử AP-style (mở rộng)"],
+zh:["小学 · 3–5年级","初中 · 6–8年级","高中 · Algebra I / Geometry / Algebra II","AP 风格模拟（扩展）"],
+ja:["小学校 · 3–5年","中学校 · 6–8年","高校 · Algebra I / Geometry / Algebra II","AP形式模試（拡張）"],
+ko:["초등학교 · 3–5학년","중학교 · 6–8학년","고등학교 · Algebra I / Geometry / Algebra II","AP 형식 모의고사 (확장)"],
+es:["Primaria · Grados 3–5","Secundaria · Grados 6–8","Preparatoria · Algebra I / Geometry / Algebra II","Simulacro AP (extensión)"],
+fr:["Primaire · Classes 3–5","Collège · Classes 6–8","Lycée · Algebra I / Geometry / Algebra II","Test AP-style (extension)"],
+ru:["Начальная · Классы 3–5","Средняя · Классы 6–8","Старшая · Algebra I / Geometry / Algebra II","AP-style тест (расширение)"]};
+/* Full learner-content localization: [example, formula, quiz question, quiz options, explanation] per unit,
+   [question, options, explanation] per exam item. Numbers, correct answers and source labels never change. */
+var UNIT_L10N={
+vi:[
+["Đếm tiếp từ 8: 9, 10, 11, 12, 13.","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"Đếm tiếp 6 từ 7 được 13."],
+["3 trăm, 4 chục, 7 đơn vị.","347 = 300 + 40 + 7","Trong số 562, chữ số 6 có nghĩa là…",["6","60","600","16"],"6 ở hàng chục nên có nghĩa là 60."],
+["Cộng đơn vị, rồi chục, rồi trăm; nhớ khi cần.","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303, rồi −7 = 296."],
+["4 nhóm 3 được 12.","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"5 nhóm 4 là 20."],
+["Chia 12 thành 3 nhóm bằng nhau, mỗi nhóm 4.","12 ÷ 3 = 4 vì 3 × 4 = 12","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18."],
+["Tách 14 thành 10 + 4.","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310 và 31×2=62; tổng 372."],
+["4 vào 9 được 2 lần, rồi vào 16 được 4 lần.","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84."],
+["Mẫu số chia đều cái toàn thể; tử số đếm phần.","3/4 = ba phần, mỗi phần 1/4","Bao nhiêu phần tư làm thành một cái toàn thể?",["2","3","4","8"],"Bốn phần 1/4 đầy một cái toàn thể."],
+["Nhân cả tử và mẫu với cùng một số.","1/2 = 2/4 = 3/6","Phân số nào bằng 2/3?",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6."],
+["Quy đồng mẫu số trước.","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4."],
+["Nhân tử với tử, mẫu với mẫu, rồi rút gọn.","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"Hai phần tư vừa trong một nửa."],
+["Phần mười và phần trăm là phần của một đơn vị.","4.27 = 4 + 0.2 + 0.07","Số nào lớn hơn?",["1.069","1.08","1.009","1.06"],"1.08 = 1.080, lớn hơn 1.069."],
+["125 × 6 = 750, rồi đặt dấu thập phân.","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8."],
+["Đổi về cùng đơn vị trước khi tính.","1 giờ = 60 phút · $1 = 100¢","Phim 3:15–4:27 dài 72 phút. Suất 7:30 kết thúc lúc…",["8:27","8:42","8:30","9:42"],"7:30 + 1 giờ 12 phút = 8:42."],
+["Chu vi đi quanh; diện tích phủ bề mặt.","P = 2(l+w) · A = l × w","Hình chữ nhật 6 × 4 có diện tích…",["10","20","24","12"],"6 × 4 = 24 đơn vị vuông."],
+["Đếm khối lập phương đơn vị theo lớp.","V = l × w × h","Thể tích hộp 3×2×4?",["9","18","24","12"],"3 × 2 × 4 = 24."],
+["Biểu đồ cột so sánh lượng; biểu đồ điểm hiện từng giá trị.","Đọc thang đo trước","Phiếu: Ana 10, Ben 6, Cy 4. Tổng số phiếu?",["16","20","18","24"],"10 + 6 + 4 = 20."],
+["(3, 2) là sang phải 3, lên 2 từ gốc tọa độ.","Điểm (x, y): sang phải x, lên y","Tam giác vuông và hình chữ nhật giống nhau ở điểm nào?",["Cả hai đều có góc vuông","Cả hai đều có cạnh song song","Cả hai đều có cạnh bằng nhau","Cả hai đều là hình vuông"],"Mỗi hình có ít nhất một góc vuông."],
+["Chia cả hai phần cho cùng một số.","3 : 4 → đơn giá 3/4","96 dặm với 3 gallon = ? dặm mỗi gallon",["24","32","36","288"],"96 ÷ 3 = 32."],
+["Phần trăm nghĩa là trên một trăm.","25% của 80 = 0.25 × 80 = 20","15% của 200 = ?",["15","30","45","20"],"0.15 × 200 = 30."],
+["Số đối cách đều số 0.","−3 cách 0 ba đơn vị về bên trái","−4 + 9 = ?",["−13","5","−5","13"],"Từ −4 đi phải 9 đến 5."],
+["Cùng dấu dương, khác dấu âm.","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4, khác dấu nên −4."],
+["Phân phối rồi gộp hạng tử đồng dạng.","3(x + 4) = 3x + 12","Rút gọn 2x + 3x − 5",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x."],
+["Bỏ +6 rồi bỏ ×2 ở cả hai vế.","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21 nên x = 7."],
+["Giải như phương trình; nhân/chia số âm thì đổi chiều.","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"Chia cho −2 và đổi chiều: x > −5."],
+["Đồ thị tỉ lệ thuận là đường thẳng qua gốc tọa độ.","y = kx","y = 4x. Khi x = 6, y = ?",["10","24","2","46"],"4 × 6 = 24."],
+["Nhân hoặc chia cho tỉ lệ.","Tỉ lệ 1 cm : 250 m","Đoạn 3 cm biểu diễn 750 m. Tỉ lệ (m mỗi cm)?",["2250","250","750","3"],"750 ÷ 3 = 250 m mỗi cm."],
+["Xác suất nằm giữa 0 và 1.","P(đỏ) = số thuận lợi / tổng số","Túi: 1/2 đỏ, 1/4 xanh dương, 1/6 xanh lá, 1/12 vàng. Khả năng cao nhất?",["đỏ","xanh dương","xanh lá","vàng"],"1/2 là phần lớn nhất."],
+["Trung bình = tổng ÷ số lượng; trung vị là giá trị giữa.","Trung bình = tổng ÷ số lượng","Trung bình của 4, 6, 8, 10?",["6","7","8","28"],"28 ÷ 4 = 7."],
+["Cùng cơ số: nhân thì cộng số mũ.","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"Cộng số mũ: 2 + 3 = 5."],
+["Ước lượng căn giữa các số chính phương.","√50 ≈ 7.1 vì 7²=49","√20 nằm giữa…",["2 và 3","4 và 5","5 và 6","9 và 10"],"4²=16 và 5²=25 nên √20 giữa 4 và 5."],
+["m là hệ số góc (lên/ngang), b là giao điểm trục y.","y = mx + b","Đường thẳng qua (0,5) với hệ số góc âm?",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"Giao điểm 5, hệ số góc −5."],
+["Nghiệm là điểm hai đường thẳng cắt nhau.","y = 3x − 5 và 2x + y = 10 → (3, 4)","x + y = 10, x − y = 2 → x = ?",["4","6","8","5"],"Cộng: 2x = 12, x = 6."],
+["Hàm số cho đúng một đầu ra cho mỗi đầu vào.","f(x) = 2x + 1, f(3) = 7","f(x) = −2x + 7. f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1."],
+["Chỉ cho tam giác vuông; c là cạnh huyền.","a² + b² = c²","Hai cạnh góc vuông 6 và 8 → cạnh huyền?",["10","12","14","48"],"36 + 64 = 100, √100 = 10."],
+["Tịnh tiến, quay, phản xạ giữ sự bằng nhau.","V = πr²h (hình trụ)","Hình trụ r=3, h=5: V = ? (π≈3.14)",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3."],
+["Số phức a+bi mở rộng trục thực thành mặt phẳng.","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2 và 2i−5i=−3i."],
+["Phân tích nhân tử là ngược của phân phối; nghiệm làm nhân tử bằng 0.","x² − 5x + 6 = (x−2)(x−3)","Nghiệm của x² − 13x − 30?",["15 và −2","−15 và 2","10 và −3","−10 và 3"],"(x−15)(x+2)=0 cho 15 và −2."],
+["30 là phí cố định; 40 là giá mỗi giờ.","R(x) = 30 + 40x","R(x)=30+40x. R(3) = ?",["70","120","150","160"],"30 + 120 = 150."],
+["Đỉnh là cực trị; nghiệm là giao điểm trục x.","x = [−b ± √(b²−4ac)] / 2a","Nghiệm của x² − 7x + 12 = 0?",["3 và 4","−3 và −4","2 và 6","7 và 12"],"(x−3)(x−4)=0."],
+["b > 1 tăng, 0 < b < 1 giảm.","y = a·bˣ","Hàm nào là suy giảm mũ?",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"Cơ số 1/2 giảm khi x tăng."],
+["Logarit là hàm ngược của hàm mũ.","log₂8 = 3 vì 2³ = 8","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9 nên x = 4."],
+["Biểu thức dưới căn ≥ 0; mẫu ≠ 0.","f(x)=√(x−3): tập xác định x ≥ 3","Tập xác định của 1/(x−2)?",["x ≠ 2","x = 2","mọi x","x > 2"],"Mẫu số không thể bằng 0."],
+["Cấp số cộng cộng d; cấp số nhân nhân r.","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","Dãy 3, 6, 12, 24, … số tiếp theo?",["30","36","48","27"],"Mỗi số gấp đôi: 24 × 2 = 48."],
+["Trên đường tròn đơn vị, điểm là (cos θ, sin θ).","sin²θ + cos²θ = 1","sin 30° bằng…",["cos 30°","cos 60°","tan 30°","sin 60°"],"Hàm phụ: sin θ = cos(90°−θ)."],
+["Chứng minh nối định nghĩa và định lý từng bước.","SSS · SAS · ASA · AAS · HL","Hai góc và cạnh xen giữa chứng minh bằng nhau theo…",["SSS","ASA","HL","SSA"],"Góc-Cạnh-Góc là ASA."],
+["Tam giác đồng dạng giữ tỉ số bằng nhau.","sin = đối/huyền · cos = kề/huyền · tan = đối/kề","Tam giác vuông, đối=3, huyền=5. sin = ?",["3/5","4/5","3/4","5/3"],"sin = đối/huyền = 3/5."],
+["Góc ở tâm, cung và dây liên hệ với nhau.","Diện tích quạt = (θ/360)·πr²","Đường tròn x²+16x+y²+12y−44=0 có tâm…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"Hoàn thành bình phương: (x+8)²+(y+6)²=144."],
+["Khoảng cách là Pythagore trên mặt phẳng tọa độ.","d = √[(x₂−x₁)² + (y₂−y₁)²]","Khoảng cách (0,0) đến (3,4)?",["7","5","12","25"],"√(9+16)=5."],
+["Đếm kết quả rồi chia cho tổng.","P(A và B) = P(A)·P(B) nếu độc lập","Hai đồng xu công bằng: P(cả hai ngửa)?",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4."],
+["Mẫu ngẫu nhiên hỗ trợ khái quát; thí nghiệm hỗ trợ nhân quả.","Tương quan ≠ nhân quả","r = −0.9 nghĩa là…",["liên hệ âm mạnh","không liên hệ","liên hệ dương mạnh","nhân quả"],"Gần −1 là mạnh và âm."],
+["Vectơ có hướng; ma trận biến đổi điểm. Mở rộng nâng cao.","v = ⟨3, 4⟩, |v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10."],
+["Đạo hàm là tốc độ thay đổi tức thời. Mở rộng nâng cao.","f′(x) = lim [f(x+h)−f(x)]/h","Đạo hàm của x³?",["x²","3x²","3x","x⁴/4"],"Quy tắc lũy thừa: 3x²."],
+["Tích phân tích lũy diện tích; Thống kê AP suy luận từ mẫu. Mở rộng nâng cao.","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9."]
+],
+zh:[
+["从 8 往后数：9、10、11、12、13。","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"从 7 往后数 6 个到 13。"],
+["3 个百、4 个十、7 个一。","347 = 300 + 40 + 7","在 562 中，数字 6 表示…",["6","60","600","16"],"6 在十位，所以表示 60。"],
+["先加个位，再加十位，再加百位；需要时进位。","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303，再 −7 = 296。"],
+["4 组、每组 3 个，共 12。","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"5 组、每组 4 个是 20。"],
+["把 12 平均分成 3 组，每组 4。","12 ÷ 3 = 4，因为 3 × 4 = 12","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18。"],
+["把 14 拆成 10 + 4。","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310，31×2=62；总和 372。"],
+["9 里面有 2 个 4，16 里面有 4 个 4。","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84。"],
+["分母把整体平均分；分子数份数。","3/4 = 三份、每份 1/4","几个四分之一组成一个整体？",["2","3","4","8"],"四个 1/4 填满一个整体。"],
+["分子和分母同时乘同一个数。","1/2 = 2/4 = 3/6","哪个分数等于 2/3？",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6。"],
+["先通分。","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4。"],
+["分子乘分子，分母乘分母，再约分。","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"两个四分之一正好是一个二分之一。"],
+["十分位和百分位都是 1 的一部分。","4.27 = 4 + 0.2 + 0.07","哪个更大？",["1.069","1.08","1.009","1.06"],"1.08 = 1.080，大于 1.069。"],
+["125 × 6 = 750，再点小数点。","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8。"],
+["计算前先换成相同单位。","1 小时 = 60 分钟 · $1 = 100¢","电影 3:15–4:27 长 72 分钟。7:30 的场次结束于…",["8:27","8:42","8:30","9:42"],"7:30 + 1 小时 12 分钟 = 8:42。"],
+["周长绕一圈；面积覆盖表面。","P = 2(l+w) · A = l × w","6 × 4 的长方形面积是…",["10","20","24","12"],"6 × 4 = 24 个平方单位。"],
+["按层数单位立方体。","V = l × w × h","3×2×4 盒子的体积？",["9","18","24","12"],"3 × 2 × 4 = 24。"],
+["条形图比较数量；点图显示每个值。","先看刻度","票数：Ana 10、Ben 6、Cy 4。总票数？",["16","20","18","24"],"10 + 6 + 4 = 20。"],
+["(3, 2) 是从原点向右 3、向上 2。","点 (x, y)：向右 x，向上 y","直角三角形和长方形有什么相同点？",["都有直角","都有平行边","所有边都相等","都是正方形"],"每个图形至少有一个直角。"],
+["两部分同时除以同一个数。","3 : 4 → 单位率 3/4","3 加仑跑 96 英里 = 每加仑 ? 英里",["24","32","36","288"],"96 ÷ 3 = 32。"],
+["百分数表示每一百份中的份数。","80 的 25% = 0.25 × 80 = 20","200 的 15% = ?",["15","30","45","20"],"0.15 × 200 = 30。"],
+["相反数到 0 的距离相等。","−3 在 0 左边 3 个单位","−4 + 9 = ?",["−13","5","−5","13"],"从 −4 向右移 9 到 5。"],
+["同号为正，异号为负。","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4，符号不同，所以 −4。"],
+["先分配，再合并同类项。","3(x + 4) = 3x + 12","化简 2x + 3x − 5",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x。"],
+["两边先去掉 +6，再去掉 ×2。","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21，所以 x = 7。"],
+["像方程一样解；乘除负数时改变不等号方向。","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"除以 −2 并变号：x > −5。"],
+["正比例图象是过原点的直线。","y = kx","y = 4x。当 x = 6 时，y = ?",["10","24","2","46"],"4 × 6 = 24。"],
+["乘或除以比例尺系数。","比例尺 1 cm : 250 m","3 cm 线段表示 750 m。比例（每 cm 的 m 数）？",["2250","250","750","3"],"750 ÷ 3 = 每 cm 250 m。"],
+["概率在 0 和 1 之间。","P（红）= 有利结果数 / 总数","袋中：1/2 红、1/4 蓝、1/6 绿、1/12 黄。最可能摸到？",["红色","蓝色","绿色","黄色"],"1/2 占的份额最大。"],
+["平均数 = 总和 ÷ 个数；中位数是中间值，离散程度显示稳定性。","平均数 = 总和 ÷ 个数","4、6、8、10 的平均数？",["6","7","8","28"],"28 ÷ 4 = 7。"],
+["同底数相乘，指数相加。","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"指数相加：2 + 3 = 5。"],
+["在完全平方数之间估计平方根。","√50 ≈ 7.1，因为 7²=49","√20 在…之间",["2 和 3","4 和 5","5 和 6","9 和 10"],"4²=16，5²=25，所以 √20 在 4 和 5 之间。"],
+["m 是斜率（升/跑），b 是 y 截距。","y = mx + b","过 (0,5) 且斜率为负的直线？",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"截距 5，斜率 −5。"],
+["解是两条直线的交点。","y = 3x − 5 与 2x + y = 10 → (3, 4)","x + y = 10，x − y = 2 → x = ?",["4","6","8","5"],"相加：2x = 12，x = 6。"],
+["函数对每个输入恰好给出一个输出。","f(x) = 2x + 1，f(3) = 7","f(x) = −2x + 7。f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1。"],
+["只适用于直角三角形；c 是斜边。","a² + b² = c²","直角边 6 和 8 → 斜边？",["10","12","14","48"],"36 + 64 = 100，√100 = 10。"],
+["平移、旋转、反射保持全等。","V = πr²h（圆柱）","圆柱 r=3，h=5：V = ?（π≈3.14）",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3。"],
+["复数 a+bi 把实数轴扩展成平面。","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2，2i−5i=−3i。"],
+["因式分解是分配律的逆过程；零点使因式为零。","x² − 5x + 6 = (x−2)(x−3)","x² − 13x − 30 的零点？",["15 和 −2","−15 和 2","10 和 −3","−10 和 3"],"(x−15)(x+2)=0 得 15 和 −2。"],
+["30 是固定费；40 是每小时费率。","R(x) = 30 + 40x","R(x)=30+40x。R(3) = ?",["70","120","150","160"],"30 + 120 = 150。"],
+["顶点是最大值/最小值；根是 x 截距。","x = [−b ± √(b²−4ac)] / 2a","x² − 7x + 12 = 0 的根？",["3 和 4","−3 和 −4","2 和 6","7 和 12"],"(x−3)(x−4)=0。"],
+["b > 1 增长，0 < b < 1 衰减。","y = a·bˣ","哪个是指数衰减？",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"底数 1/2 随 x 增大而变小。"],
+["对数是指数的逆运算。","log₂8 = 3，因为 2³ = 8","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9，所以 x = 4。"],
+["根号内 ≥ 0；分母 ≠ 0。","f(x)=√(x−3)：定义域 x ≥ 3","1/(x−2) 的定义域？",["x ≠ 2","x = 2","所有 x","x > 2"],"分母不能为零。"],
+["等差数列加 d；等比数列乘 r。","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","数列 3、6、12、24、… 下一项？",["30","36","48","27"],"每项翻倍：24 × 2 = 48。"],
+["在单位圆上，点是 (cos θ, sin θ)。","sin²θ + cos²θ = 1","sin 30° 等于…",["cos 30°","cos 60°","tan 30°","sin 60°"],"余函数：sin θ = cos(90°−θ)。"],
+["证明把定义和定理一步步连起来。","SSS · SAS · ASA · AAS · HL","两个角和夹边用…证明全等",["SSS","ASA","HL","SSA"],"角-边-角是 ASA。"],
+["相似三角形保持比值相等。","sin = 对边/斜边 · cos = 邻边/斜边 · tan = 对边/邻边","直角三角形，对边=3，斜边=5。sin = ?",["3/5","4/5","3/4","5/3"],"sin = 对边/斜边 = 3/5。"],
+["圆心角、弧和弦相互关联。","扇形面积 = (θ/360)·πr²","圆 x²+16x+y²+12y−44=0 的圆心是…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"配方：(x+8)²+(y+6)²=144。"],
+["距离是坐标平面上的勾股定理。","d = √[(x₂−x₁)² + (y₂−y₁)²]","(0,0) 到 (3,4) 的距离？",["7","5","12","25"],"√(9+16)=5。"],
+["先数结果，再除以总数。","独立时 P(A 且 B) = P(A)·P(B)","两枚公平硬币：P（都是正面）？",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4。"],
+["随机抽样支持推广；实验支持因果。","相关 ≠ 因果","r = −0.9 表示…",["强负相关","无相关","强正相关","因果关系"],"接近 −1 是强且为负。"],
+["向量有方向；矩阵变换点。高级扩展。","v = ⟨3, 4⟩，|v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10。"],
+["导数是瞬时变化率。高级扩展。","f′(x) = lim [f(x+h)−f(x)]/h","x³ 的导数？",["x²","3x²","3x","x⁴/4"],"幂法则：3x²。"],
+["积分累积面积；AP 统计从样本推断。高级扩展。","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9。"]
+],
+ja:[
+["8から数えよう：9、10、11、12、13。","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"7から6つ数えると13。"],
+["百が3つ、十が4つ、一が7つ。","347 = 300 + 40 + 7","562の中で、数字6が表すのは…",["6","60","600","16"],"6は十の位なので60を表す。"],
+["一の位、十の位、百の位の順に足し、必要なとき繰り上げる。","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303、次に −7 = 296。"],
+["3が4グループで12。","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"4が5グループで20。"],
+["12を3つの等しいグループに分けると各4。","12 ÷ 3 = 4（3 × 4 = 12だから）","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18。"],
+["14を10 + 4に分ける。","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310、31×2=62、合計372。"],
+["9の中に4は2回、16の中に4は4回入る。","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84。"],
+["分母が全体を分け、分子が部分を数える。","3/4 = 1/4が3つ分","4分の1がいくつで全体になる？",["2","3","4","8"],"1/4が4つで全体を満たす。"],
+["分子と分母に同じ数をかける。","1/2 = 2/4 = 3/6","2/3と等しい分数は？",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6。"],
+["まず共通の分母にする。","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4。"],
+["分子同士、分母同士をかけて約分する。","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"4分の1が2つで2分の1になる。"],
+["10分の1と100分の1は1の部分。","4.27 = 4 + 0.2 + 0.07","大きいのはどれ？",["1.069","1.08","1.009","1.06"],"1.08 = 1.080で、1.069より大きい。"],
+["125 × 6 = 750、次に小数点を打つ。","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8。"],
+["計算の前に同じ単位にそろえる。","1時間 = 60分 · $1 = 100¢","映画3:15–4:27は72分。7:30の回が終わるのは…",["8:27","8:42","8:30","9:42"],"7:30 + 1時間12分 = 8:42。"],
+["周りの長さはぐるりと回り、面積は表面をおおう。","P = 2(l+w) · A = l × w","6 × 4の長方形の面積は…",["10","20","24","12"],"6 × 4 = 24平方単位。"],
+["単位立方体を層ごとに数える。","V = l × w × h","3×2×4の箱の体積は？",["9","18","24","12"],"3 × 2 × 4 = 24。"],
+["棒グラフは量を比べ、ドットプロットは各値を示す。","まず目盛りを読もう","票：Ana 10、Ben 6、Cy 4。合計は？",["16","20","18","24"],"10 + 6 + 4 = 20。"],
+["(3, 2)は原点から右へ3、上へ2。","点 (x, y)：右へx、上へy","直角三角形と長方形の共通点は？",["どちらも直角がある","どちらも平行な辺がある","どちらもすべての辺が等しい","どちらも正方形"],"どちらの図形にも直角が少なくとも1つある。"],
+["両方を同じ数で割る。","3 : 4 → 単位量あたり3/4","3ガロンで96マイル = 1ガロンあたり?マイル",["24","32","36","288"],"96 ÷ 3 = 32。"],
+["パーセントは100あたりの割合。","80の25% = 0.25 × 80 = 20","200の15% = ?",["15","30","45","20"],"0.15 × 200 = 30。"],
+["反対の数は0から同じ距離にある。","−3は0の左に3単位","−4 + 9 = ?",["−13","5","−5","13"],"−4から右へ9進むと5。"],
+["同じ符号は正、違う符号は負。","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4、符号が違うので−4。"],
+["分配して、同類項をまとめる。","3(x + 4) = 3x + 12","2x + 3x − 5を簡単にすると",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x。"],
+["両辺で+6を消し、次に×2を消す。","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21なのでx = 7。"],
+["方程式のように解く。負の数をかけたり割ったりすると不等号が逆になる。","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"−2で割って向きを変える：x > −5。"],
+["比例のグラフは原点を通る直線。","y = kx","y = 4x。x = 6のときy = ?",["10","24","2","46"],"4 × 6 = 24。"],
+["縮尺の倍率をかけたり割ったりする。","縮尺 1 cm : 250 m","3 cmの線分が750 mを表す。縮尺（1 cmあたりのm）は？",["2250","250","750","3"],"750 ÷ 3 = 1 cmあたり250 m。"],
+["確率は0と1の間にある。","P（赤）= 当てはまる数 / 全体","袋の中：1/2が赤、1/4が青、1/6が緑、1/12が黄。最も出やすいのは？",["赤","青","緑","黄"],"1/2が一番大きな割合。"],
+["平均 = 合計 ÷ 個数。中央値は真ん中の値で、散らばりは安定さを示す。","平均 = 合計 ÷ 個数","4、6、8、10の平均は？",["6","7","8","28"],"28 ÷ 4 = 7。"],
+["同じ底では、かけ算で指数を足す。","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"指数を足す：2 + 3 = 5。"],
+["平方数の間で平方根を近似する。","√50 ≈ 7.1（7²=49だから）","√20は…の間",["2と3","4と5","5と6","9と10"],"4²=16、5²=25なので√20は4と5の間。"],
+["mは傾き（上昇/横）、bはy切片。","y = mx + b","(0,5)を通り傾きが負の直線は？",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"切片5、傾き−5。"],
+["解は2直線が交わる点。","y = 3x − 5と2x + y = 10 → (3, 4)","x + y = 10、x − y = 2 → x = ?",["4","6","8","5"],"足すと2x = 12、x = 6。"],
+["関数は入力ごとにちょうど1つの出力を与える。","f(x) = 2x + 1、f(3) = 7","f(x) = −2x + 7。f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1。"],
+["直角三角形だけに使える。cは斜辺。","a² + b² = c²","直角をはさむ辺が6と8 → 斜辺は？",["10","12","14","48"],"36 + 64 = 100、√100 = 10。"],
+["平行移動、回転、対称移動は合同を保つ。","V = πr²h（円柱）","円柱 r=3、h=5：V = ?（π≈3.14）",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3。"],
+["複素数a+biは実数直線を平面に広げる。","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2、2i−5i=−3i。"],
+["因数分解は分配の逆。零点で因数が0になる。","x² − 5x + 6 = (x−2)(x−3)","x² − 13x − 30の零点は？",["15と−2","−15と2","10と−3","−10と3"],"(x−15)(x+2)=0から15と−2。"],
+["30は固定料金、40は1時間あたりの料金。","R(x) = 30 + 40x","R(x)=30+40x。R(3) = ?",["70","120","150","160"],"30 + 120 = 150。"],
+["頂点は最大/最小、根はx切片。","x = [−b ± √(b²−4ac)] / 2a","x² − 7x + 12 = 0の根は？",["3と4","−3と−4","2と6","7と12"],"(x−3)(x−4)=0。"],
+["b > 1で増加、0 < b < 1で減少。","y = a·bˣ","指数関数的減少はどれ？",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"底1/2はxが増えると小さくなる。"],
+["対数は指数関数の逆関数。","log₂8 = 3（2³ = 8だから）","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9なのでx = 4。"],
+["根号の中は≥ 0、分母は≠ 0。","f(x)=√(x−3)：定義域 x ≥ 3","1/(x−2)の定義域は？",["x ≠ 2","x = 2","すべてのx","x > 2"],"分母は0になれない。"],
+["等差数列はdを足し、等比数列はrをかける。","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","数列3、6、12、24、… 次の項は？",["30","36","48","27"],"各項が2倍になる：24 × 2 = 48。"],
+["単位円上で点は(cos θ, sin θ)。","sin²θ + cos²θ = 1","sin 30°と等しいのは…",["cos 30°","cos 60°","tan 30°","sin 60°"],"余関数：sin θ = cos(90°−θ)。"],
+["証明は定義と定理を段階的につなぐ。","SSS · SAS · ASA · AAS · HL","2つの角とその間の辺で合同を示すのは…",["SSS","ASA","HL","SSA"],"角-辺-角はASA。"],
+["相似な三角形は比が等しいまま。","sin = 対辺/斜辺 · cos = 隣辺/斜辺 · tan = 対辺/隣辺","直角三角形、対辺=3、斜辺=5。sin = ?",["3/5","4/5","3/4","5/3"],"sin = 対辺/斜辺 = 3/5。"],
+["中心角、弧、弦は結びついている。","扇形の面積 = (θ/360)·πr²","円x²+16x+y²+12y−44=0の中心は…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"平方完成：(x+8)²+(y+6)²=144。"],
+["距離は座標平面でのピタゴラスの定理。","d = √[(x₂−x₁)² + (y₂−y₁)²]","(0,0)から(3,4)までの距離は？",["7","5","12","25"],"√(9+16)=5。"],
+["結果を数えて、全体で割る。","独立なら P(AかつB) = P(A)·P(B)","公平なコイン2枚：P（両方表）は？",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4。"],
+["無作為抽出は一般化を支え、実験は因果を支える。","相関 ≠ 因果","r = −0.9が意味するのは…",["強い負の関連","関連なし","強い正の関連","因果関係"],"−1に近いのは強くて負。"],
+["ベクトルには向きがあり、行列は点を変換する。上級拡張。","v = ⟨3, 4⟩、|v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10。"],
+["導関数は瞬間の変化率。上級拡張。","f′(x) = lim [f(x+h)−f(x)]/h","x³の導関数は？",["x²","3x²","3x","x⁴/4"],"べき乗の法則：3x²。"],
+["積分は面積を積み重ね、AP統計は標本から推測する。上級拡張。","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9。"]
+],
+ko:[
+["8부터 세어 보세요: 9, 10, 11, 12, 13.","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"7부터 6을 세면 13이 됩니다."],
+["백 3개, 십 4개, 일 7개.","347 = 300 + 40 + 7","562에서 숫자 6이 뜻하는 것은…",["6","60","600","16"],"6은 십의 자리에 있어 60을 뜻합니다."],
+["일의 자리, 십의 자리, 백의 자리 순으로 더하고 필요하면 받아올립니다.","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303, 그다음 −7 = 296."],
+["3이 4묶음이면 12입니다.","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"4가 5묶음이면 20입니다."],
+["12를 같은 3묶음으로 나누면 각각 4입니다.","12 ÷ 3 = 4 (3 × 4 = 12이므로)","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18."],
+["14를 10 + 4로 나눕니다.","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310, 31×2=62; 합은 372."],
+["9 안에 4가 2번, 16 안에 4가 4번 들어갑니다.","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84."],
+["분모가 전체를 나누고, 분자가 부분을 셉니다.","3/4 = 1/4 크기 부분 3개","4분의 1이 몇 개 모이면 전체가 될까요?",["2","3","4","8"],"1/4 네 개가 전체를 채웁니다."],
+["분자와 분모에 같은 수를 곱합니다.","1/2 = 2/4 = 3/6","2/3과 같은 분수는?",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6."],
+["먼저 공통분모로 만듭니다.","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4."],
+["분자끼리, 분모끼리 곱하고 약분합니다.","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"4분의 1 두 개가 2분의 1에 들어갑니다."],
+["10분의 1과 100분의 1은 1의 부분입니다.","4.27 = 4 + 0.2 + 0.07","어느 것이 더 클까요?",["1.069","1.08","1.009","1.06"],"1.08 = 1.080으로 1.069보다 큽니다."],
+["125 × 6 = 750, 그다음 소수점을 찍습니다.","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8."],
+["계산하기 전에 같은 단위로 바꿉니다.","1시간 = 60분 · $1 = 100¢","영화 3:15–4:27은 72분입니다. 7:30 상영은 언제 끝날까요…",["8:27","8:42","8:30","9:42"],"7:30 + 1시간 12분 = 8:42."],
+["둘레는 주위를 돌고, 넓이는 표면을 덮습니다.","P = 2(l+w) · A = l × w","6 × 4 직사각형의 넓이는…",["10","20","24","12"],"6 × 4 = 24 제곱단위."],
+["단위 정육면체를 층별로 셉니다.","V = l × w × h","3×2×4 상자의 부피는?",["9","18","24","12"],"3 × 2 × 4 = 24."],
+["막대그래프는 양을 비교하고, 점그래프는 각 값을 보여 줍니다.","먼저 눈금을 읽으세요","표: Ana 10, Ben 6, Cy 4. 전체 표는?",["16","20","18","24"],"10 + 6 + 4 = 20."],
+["(3, 2)는 원점에서 오른쪽으로 3, 위로 2입니다.","점 (x, y): 오른쪽으로 x, 위로 y","직각삼각형과 직사각형의 공통점은?",["둘 다 직각이 있다","둘 다 평행한 변이 있다","둘 다 모든 변이 같다","둘 다 정사각형이다"],"두 도형 모두 직각이 적어도 하나 있습니다."],
+["양쪽을 같은 수로 나눕니다.","3 : 4 → 단위 비율 3/4","3갤런으로 96마일 = 갤런당 ?마일",["24","32","36","288"],"96 ÷ 3 = 32."],
+["퍼센트는 100분의 몇을 뜻합니다.","80의 25% = 0.25 × 80 = 20","200의 15% = ?",["15","30","45","20"],"0.15 × 200 = 30."],
+["반대수는 0에서 같은 거리에 있습니다.","−3은 0의 왼쪽으로 3단위","−4 + 9 = ?",["−13","5","−5","13"],"−4에서 오른쪽으로 9 가면 5입니다."],
+["같은 부호는 양수, 다른 부호는 음수입니다.","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4, 부호가 달라 −4입니다."],
+["분배한 뒤 동류항을 모읍니다.","3(x + 4) = 3x + 12","2x + 3x − 5를 간단히 하면",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x."],
+["양쪽에서 +6을 없애고, 그다음 ×2를 없앱니다.","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21이므로 x = 7."],
+["방정식처럼 풀고, 음수를 곱하거나 나누면 부호 방향이 바뀝니다.","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"−2로 나누고 방향을 바꾸면 x > −5."],
+["비례 그래프는 원점을 지나는 직선입니다.","y = kx","y = 4x. x = 6일 때 y = ?",["10","24","2","46"],"4 × 6 = 24."],
+["축척 배율을 곱하거나 나눕니다.","축척 1 cm : 250 m","3 cm 선분이 750 m를 나타냅니다. 축척(cm당 m)은?",["2250","250","750","3"],"750 ÷ 3 = cm당 250 m."],
+["확률은 0과 1 사이에 있습니다.","P(빨강) = 해당 경우 / 전체","주머니: 1/2 빨강, 1/4 파랑, 1/6 초록, 1/12 노랑. 가장 나올 확률이 높은 것은?",["빨강","파랑","초록","노랑"],"1/2가 가장 큰 몫입니다."],
+["평균 = 합 ÷ 개수. 중앙값은 가운데 값이고, 퍼짐은 일정함을 보여 줍니다.","평균 = 합 ÷ 개수","4, 6, 8, 10의 평균은?",["6","7","8","28"],"28 ÷ 4 = 7."],
+["밑이 같으면 곱할 때 지수를 더합니다.","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"지수를 더합니다: 2 + 3 = 5."],
+["완전제곱수 사이에서 제곱근을 어림합니다.","√50 ≈ 7.1 (7²=49이므로)","√20은 … 사이",["2와 3","4와 5","5와 6","9와 10"],"4²=16, 5²=25이므로 √20은 4와 5 사이입니다."],
+["m은 기울기(상승/이동), b는 y절편입니다.","y = mx + b","(0,5)를 지나고 기울기가 음수인 직선은?",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"절편 5, 기울기 −5."],
+["해는 두 직선이 만나는 점입니다.","y = 3x − 5와 2x + y = 10 → (3, 4)","x + y = 10, x − y = 2 → x = ?",["4","6","8","5"],"더하면 2x = 12, x = 6."],
+["함수는 입력마다 정확히 하나의 출력을 줍니다.","f(x) = 2x + 1, f(3) = 7","f(x) = −2x + 7. f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1."],
+["직각삼각형에만 씁니다. c는 빗변입니다.","a² + b² = c²","직각을 낀 변이 6과 8 → 빗변은?",["10","12","14","48"],"36 + 64 = 100, √100 = 10."],
+["평행이동, 회전, 반사는 합동성을 유지합니다.","V = πr²h (원기둥)","원기둥 r=3, h=5: V = ? (π≈3.14)",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3."],
+["복소수 a+bi는 실수 직선을 평면으로 넓힙니다.","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2, 2i−5i=−3i."],
+["인수분해는 분배의 반대입니다. 영점에서 인수가 0이 됩니다.","x² − 5x + 6 = (x−2)(x−3)","x² − 13x − 30의 영점은?",["15와 −2","−15와 2","10와 −3","−10과 3"],"(x−15)(x+2)=0에서 15와 −2."],
+["30은 고정 요금, 40은 시간당 요금입니다.","R(x) = 30 + 40x","R(x)=30+40x. R(3) = ?",["70","120","150","160"],"30 + 120 = 150."],
+["꼭짓점은 최댓값/최솟값, 근은 x절편입니다.","x = [−b ± √(b²−4ac)] / 2a","x² − 7x + 12 = 0의 근은?",["3과 4","−3과 −4","2와 6","7과 12"],"(x−3)(x−4)=0."],
+["b > 1이면 증가, 0 < b < 1이면 감소합니다.","y = a·bˣ","지수 감소인 것은?",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"밑 1/2은 x가 커질수록 작아집니다."],
+["로그는 지수함수의 역함수입니다.","log₂8 = 3 (2³ = 8이므로)","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9이므로 x = 4."],
+["근호 안은 ≥ 0, 분모는 ≠ 0입니다.","f(x)=√(x−3): 정의역 x ≥ 3","1/(x−2)의 정의역은?",["x ≠ 2","x = 2","모든 x","x > 2"],"분모는 0이 될 수 없습니다."],
+["등차수열은 d를 더하고, 등비수열은 r를 곱합니다.","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","수열 3, 6, 12, 24, … 다음 항은?",["30","36","48","27"],"각 항이 두 배가 됩니다: 24 × 2 = 48."],
+["단위원에서 점은 (cos θ, sin θ)입니다.","sin²θ + cos²θ = 1","sin 30°와 같은 것은…",["cos 30°","cos 60°","tan 30°","sin 60°"],"여함수: sin θ = cos(90°−θ)."],
+["증명은 정의와 정리를 단계별로 연결합니다.","SSS · SAS · ASA · AAS · HL","두 각과 그 끼인 변으로 합동을 증명하는 것은…",["SSS","ASA","HL","SSA"],"각-변-각은 ASA입니다."],
+["닮은 삼각형은 비율이 같습니다.","sin = 대변/빗변 · cos = 인접변/빗변 · tan = 대변/인접변","직각삼각형, 대변=3, 빗변=5. sin = ?",["3/5","4/5","3/4","5/3"],"sin = 대변/빗변 = 3/5."],
+["중심각, 호, 현은 서로 연결되어 있습니다.","부채꼴 넓이 = (θ/360)·πr²","원 x²+16x+y²+12y−44=0의 중심은…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"완전제곱: (x+8)²+(y+6)²=144."],
+["거리는 좌표평면에서의 피타고라스 정리입니다.","d = √[(x₂−x₁)² + (y₂−y₁)²]","(0,0)에서 (3,4)까지의 거리는?",["7","5","12","25"],"√(9+16)=5."],
+["결과를 세고 전체로 나눕니다.","독립이면 P(A 그리고 B) = P(A)·P(B)","공정한 동전 두 개: P(둘 다 앞면)은?",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4."],
+["무작위 표본은 일반화를, 실험은 인과를 뒷받침합니다.","상관 ≠ 인과","r = −0.9가 뜻하는 것은…",["강한 음의 관계","관계 없음","강한 양의 관계","인과관계"],"−1에 가까우면 강하고 음수입니다."],
+["벡터는 방향이 있고, 행렬은 점을 변환합니다. 고급 확장.","v = ⟨3, 4⟩, |v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10."],
+["도함수는 순간 변화율입니다. 고급 확장.","f′(x) = lim [f(x+h)−f(x)]/h","x³의 도함수는?",["x²","3x²","3x","x⁴/4"],"거듭제곱 법칙: 3x²."],
+["적분은 넓이를 쌓고, AP 통계는 표본에서 추론합니다. 고급 확장.","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9."]
+],
+es:[
+["Cuenta desde 8: 9, 10, 11, 12, 13.","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"Cuenta 6 desde 7 hasta llegar a 13."],
+["3 centenas, 4 decenas, 7 unidades.","347 = 300 + 40 + 7","En 562, el dígito 6 significa…",["6","60","600","16"],"El 6 está en las decenas, así que significa 60."],
+["Suma unidades, luego decenas, luego centenas; reagrupa cuando haga falta.","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303, luego −7 = 296."],
+["4 grupos de 3 hacen 12.","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"5 grupos de 4 son 20."],
+["Reparte 12 en 3 grupos iguales de 4.","12 ÷ 3 = 4 porque 3 × 4 = 12","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18."],
+["Separa 14 en 10 + 4.","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310 y 31×2=62; total 372."],
+["El 4 cabe 2 veces en 9 y 4 veces en 16.","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84."],
+["El denominador corta el todo; el numerador cuenta las partes.","3/4 = tres partes de tamaño 1/4","¿Cuántos cuartos forman un todo?",["2","3","4","8"],"Cuatro partes de 1/4 llenan un todo."],
+["Multiplica arriba y abajo por el mismo número.","1/2 = 2/4 = 3/6","¿Qué fracción es igual a 2/3?",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6."],
+["Usa primero un denominador común.","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4."],
+["Multiplica numeradores, multiplica denominadores y simplifica.","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"Dos cuartos caben en un medio."],
+["Las décimas y centésimas son partes de uno.","4.27 = 4 + 0.2 + 0.07","¿Cuál es mayor?",["1.069","1.08","1.009","1.06"],"1.08 = 1.080, mayor que 1.069."],
+["125 × 6 = 750, luego coloca el punto decimal.","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8."],
+["Convierte a la misma unidad antes de calcular.","1 hora = 60 minutos · $1 = 100¢","Una película de 3:15 a 4:27 dura 72 min. La función de las 7:30 termina a las…",["8:27","8:42","8:30","9:42"],"7:30 + 1 hora 12 minutos = 8:42."],
+["El perímetro rodea; el área cubre la superficie.","P = 2(l+w) · A = l × w","Un rectángulo de 6 por 4 tiene área…",["10","20","24","12"],"6 × 4 = 24 unidades cuadradas."],
+["Cuenta cubos unidad por capas.","V = l × w × h","¿Volumen de una caja 3×2×4?",["9","18","24","12"],"3 × 2 × 4 = 24."],
+["Una gráfica de barras compara cantidades; un diagrama de puntos muestra cada valor.","Lee primero la escala","Votos: Ana 10, Ben 6, Cy 4. ¿Votos totales?",["16","20","18","24"],"10 + 6 + 4 = 20."],
+["(3, 2) está 3 a la derecha y 2 arriba del origen.","Punto (x, y): derecha x, arriba y","¿En qué se parecen un triángulo rectángulo y un rectángulo?",["Ambos tienen un ángulo recto","Ambos tienen lados paralelos","Ambos tienen lados iguales","Ambos son cuadrados"],"Cada figura tiene al menos un ángulo recto."],
+["Divide ambas partes entre el mismo número.","3 : 4 → tasa unitaria 3/4","96 millas con 3 galones = ? millas por galón",["24","32","36","288"],"96 ÷ 3 = 32."],
+["Porcentaje significa por cada cien.","25% de 80 = 0.25 × 80 = 20","15% de 200 = ?",["15","30","45","20"],"0.15 × 200 = 30."],
+["Los opuestos están a la misma distancia de cero.","−3 está 3 unidades a la izquierda de 0","−4 + 9 = ?",["−13","5","−5","13"],"Muévete 9 a la derecha desde −4 hasta 5."],
+["Signos iguales, positivo; signos distintos, negativo.","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4, los signos difieren, así que −4."],
+["Distribuye y luego combina términos semejantes.","3(x + 4) = 3x + 12","Simplifica 2x + 3x − 5",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x."],
+["Deshaz +6 y luego ×2 en ambos lados.","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21, así que x = 7."],
+["Resuelve como una ecuación; invierte el signo al multiplicar/dividir por un negativo.","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"Divide entre −2 e invierte: x > −5."],
+["Las gráficas proporcionales son rectas por el origen.","y = kx","y = 4x. Cuando x = 6, y = ?",["10","24","2","46"],"4 × 6 = 24."],
+["Multiplica o divide por el factor de escala.","Escala 1 cm : 250 m","Un segmento de 3 cm representa 750 m. ¿Escala (m por cm)?",["2250","250","750","3"],"750 ÷ 3 = 250 m por cm."],
+["La probabilidad está entre 0 y 1.","P(rojo) = favorables / total","Bolsa: 1/2 rojo, 1/4 azul, 1/6 verde, 1/12 amarillo. ¿Lo más probable?",["rojo","azul","verde","amarillo"],"1/2 es la parte mayor."],
+["Media = suma ÷ cantidad; la mediana es el valor central y la dispersión muestra consistencia.","Media = suma ÷ cantidad","¿Media de 4, 6, 8, 10?",["6","7","8","28"],"28 ÷ 4 = 7."],
+["Misma base: al multiplicar se suman los exponentes.","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"Suma exponentes: 2 + 3 = 5."],
+["Aproxima raíces entre cuadrados perfectos.","√50 ≈ 7.1 porque 7²=49","√20 está entre…",["2 y 3","4 y 5","5 y 6","9 y 10"],"4²=16 y 5²=25, así que √20 está entre 4 y 5."],
+["m es la pendiente (subida/avance), b es la intersección con y.","y = mx + b","¿Recta por (0,5) con pendiente negativa?",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"Intersección 5 y pendiente −5."],
+["La solución es donde se cruzan las rectas.","y = 3x − 5 y 2x + y = 10 → (3, 4)","x + y = 10, x − y = 2 → x = ?",["4","6","8","5"],"Suma: 2x = 12, x = 6."],
+["Una función da exactamente una salida por entrada.","f(x) = 2x + 1, f(3) = 7","f(x) = −2x + 7. f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1."],
+["Solo para triángulos rectángulos; c es la hipotenusa.","a² + b² = c²","Catetos 6 y 8 → ¿hipotenusa?",["10","12","14","48"],"36 + 64 = 100, √100 = 10."],
+["Traslaciones, rotaciones y reflexiones conservan la congruencia.","V = πr²h (cilindro)","Cilindro r=3, h=5: V = ? (π≈3.14)",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3."],
+["Los números complejos a+bi extienden la recta real a un plano.","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2 y 2i−5i=−3i."],
+["Factorizar revierte la distribución; los ceros anulan los factores.","x² − 5x + 6 = (x−2)(x−3)","¿Ceros de x² − 13x − 30?",["15 y −2","−15 y 2","10 y −3","−10 y 3"],"(x−15)(x+2)=0 da 15 y −2."],
+["30 es la cuota fija; 40 es la tarifa por hora.","R(x) = 30 + 40x","R(x)=30+40x. R(3) = ?",["70","120","150","160"],"30 + 120 = 150."],
+["El vértice es el máximo/mínimo; las raíces son intersecciones con x.","x = [−b ± √(b²−4ac)] / 2a","¿Raíces de x² − 7x + 12 = 0?",["3 y 4","−3 y −4","2 y 6","7 y 12"],"(x−3)(x−4)=0."],
+["b > 1 crecimiento, 0 < b < 1 decaimiento.","y = a·bˣ","¿Cuál es decaimiento exponencial?",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"La base 1/2 se reduce al crecer x."],
+["Un logaritmo es el inverso de una exponencial.","log₂8 = 3 porque 2³ = 8","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9, así que x = 4."],
+["Radicandos ≥ 0; denominadores ≠ 0.","f(x)=√(x−3): dominio x ≥ 3","¿Dominio de 1/(x−2)?",["x ≠ 2","x = 2","todo x","x > 2"],"El denominador no puede ser cero."],
+["La aritmética suma d; la geométrica multiplica por r.","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","Sucesión 3, 6, 12, 24, … ¿siguiente término?",["30","36","48","27"],"Cada término se duplica: 24 × 2 = 48."],
+["En el círculo unitario, el punto es (cos θ, sin θ).","sin²θ + cos²θ = 1","sin 30° es igual a…",["cos 30°","cos 60°","tan 30°","sin 60°"],"Cofunción: sin θ = cos(90°−θ)."],
+["Las demostraciones encadenan definiciones y teoremas paso a paso.","SSS · SAS · ASA · AAS · HL","Dos ángulos y el lado incluido demuestran congruencia por…",["SSS","ASA","HL","SSA"],"Ángulo-Lado-Ángulo es ASA."],
+["Los triángulos semejantes conservan las razones.","sin = op/hip · cos = ady/hip · tan = op/ady","Triángulo rectángulo, op=3, hip=5. sin = ?",["3/5","4/5","3/4","5/3"],"sin = opuesto/hipotenusa = 3/5."],
+["Ángulo central, arco y cuerda están relacionados.","Área del sector = (θ/360)·πr²","El círculo x²+16x+y²+12y−44=0 tiene centro…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"Completa el cuadrado: (x+8)²+(y+6)²=144."],
+["La distancia es Pitágoras en el plano coordenado.","d = √[(x₂−x₁)² + (y₂−y₁)²]","¿Distancia de (0,0) a (3,4)?",["7","5","12","25"],"√(9+16)=5."],
+["Cuenta resultados y divide entre el total.","P(A y B) = P(A)·P(B) si son independientes","Dos monedas justas: ¿P(ambas caras)?",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4."],
+["El muestreo aleatorio apoya generalizar; los experimentos apoyan la causa.","Correlación ≠ causalidad","r = −0.9 significa…",["asociación negativa fuerte","sin asociación","asociación positiva fuerte","causalidad"],"Cerca de −1 es fuerte y negativa."],
+["Los vectores tienen dirección; las matrices transforman puntos. Extensión avanzada.","v = ⟨3, 4⟩, |v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10."],
+["La derivada es la tasa instantánea de cambio. Extensión avanzada.","f′(x) = lim [f(x+h)−f(x)]/h","¿Derivada de x³?",["x²","3x²","3x","x⁴/4"],"Regla de la potencia: 3x²."],
+["Las integrales acumulan área; Estadística AP infiere desde muestras. Extensión avanzada.","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9."]
+],
+fr:[
+["Compte à partir de 8 : 9, 10, 11, 12, 13.","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"Compte 6 à partir de 7 pour arriver à 13."],
+["3 centaines, 4 dizaines, 7 unités.","347 = 300 + 40 + 7","Dans 562, le chiffre 6 signifie…",["6","60","600","16"],"Le 6 est aux dizaines, donc il signifie 60."],
+["Additionne les unités, puis les dizaines, puis les centaines ; regroupe si besoin.","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303, puis −7 = 296."],
+["4 groupes de 3 font 12.","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"5 groupes de 4 font 20."],
+["Partage 12 en 3 groupes égaux de 4.","12 ÷ 3 = 4 car 3 × 4 = 12","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18."],
+["Sépare 14 en 10 + 4.","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310 et 31×2=62 ; total 372."],
+["4 va 2 fois dans 9, puis 4 fois dans 16.","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84."],
+["Le dénominateur découpe le tout ; le numérateur compte les parts.","3/4 = trois parts de taille 1/4","Combien de quarts font un tout ?",["2","3","4","8"],"Quatre parts de 1/4 remplissent un tout."],
+["Multiplie le haut et le bas par le même nombre.","1/2 = 2/4 = 3/6","Quelle fraction égale 2/3 ?",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6."],
+["Utilise d'abord un dénominateur commun.","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4."],
+["Multiplie les numérateurs, multiplie les dénominateurs, simplifie.","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"Deux quarts tiennent dans un demi."],
+["Les dixièmes et centièmes sont des parts de un.","4.27 = 4 + 0.2 + 0.07","Lequel est le plus grand ?",["1.069","1.08","1.009","1.06"],"1.08 = 1.080, plus grand que 1.069."],
+["125 × 6 = 750, puis place la virgule décimale.","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8."],
+["Convertis dans la même unité avant de calculer.","1 heure = 60 minutes · $1 = 100¢","Un film de 3:15 à 4:27 dure 72 min. La séance de 7:30 se termine à…",["8:27","8:42","8:30","9:42"],"7:30 + 1 heure 12 minutes = 8:42."],
+["Le périmètre fait le tour ; l'aire couvre la surface.","P = 2(l+w) · A = l × w","Un rectangle de 6 sur 4 a pour aire…",["10","20","24","12"],"6 × 4 = 24 unités carrées."],
+["Compte les cubes unités par couches.","V = l × w × h","Volume d'une boîte 3×2×4 ?",["9","18","24","12"],"3 × 2 × 4 = 24."],
+["Un graphique en barres compare des quantités ; un diagramme de points montre chaque valeur.","Lis d'abord l'échelle","Votes : Ana 10, Ben 6, Cy 4. Total des votes ?",["16","20","18","24"],"10 + 6 + 4 = 20."],
+["(3, 2) est 3 à droite et 2 en haut depuis l'origine.","Point (x, y) : droite x, haut y","En quoi un triangle rectangle et un rectangle se ressemblent-ils ?",["Tous deux ont un angle droit","Tous deux ont des côtés parallèles","Tous deux ont des côtés égaux","Tous deux sont des carrés"],"Chaque figure a au moins un angle droit."],
+["Divise les deux parties par le même nombre.","3 : 4 → taux unitaire 3/4","96 miles avec 3 gallons = ? miles par gallon",["24","32","36","288"],"96 ÷ 3 = 32."],
+["Pourcentage signifie pour cent.","25% de 80 = 0.25 × 80 = 20","15% de 200 = ?",["15","30","45","20"],"0.15 × 200 = 30."],
+["Les opposés sont à la même distance de zéro.","−3 est 3 unités à gauche de 0","−4 + 9 = ?",["−13","5","−5","13"],"Avance de 9 vers la droite depuis −4 jusqu'à 5."],
+["Mêmes signes : positif ; signes différents : négatif.","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4, les signes diffèrent donc −4."],
+["Distribue, puis regroupe les termes semblables.","3(x + 4) = 3x + 12","Simplifie 2x + 3x − 5",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x."],
+["Défais +6, puis ×2, des deux côtés.","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21, donc x = 7."],
+["Résous comme une équation ; inverse le signe quand on multiplie/divise par un négatif.","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"Divise par −2 et inverse : x > −5."],
+["Les graphiques proportionnels sont des droites par l'origine.","y = kx","y = 4x. Quand x = 6, y = ?",["10","24","2","46"],"4 × 6 = 24."],
+["Multiplie ou divise par le facteur d'échelle.","Échelle 1 cm : 250 m","Un segment de 3 cm représente 750 m. Échelle (m par cm) ?",["2250","250","750","3"],"750 ÷ 3 = 250 m par cm."],
+["La probabilité est entre 0 et 1.","P(rouge) = favorables / total","Sac : 1/2 rouge, 1/4 bleu, 1/6 vert, 1/12 jaune. Le plus probable ?",["rouge","bleu","vert","jaune"],"1/2 est la plus grande part."],
+["Moyenne = somme ÷ nombre ; la médiane est la valeur du milieu et la dispersion montre la régularité.","Moyenne = somme ÷ nombre","Moyenne de 4, 6, 8, 10 ?",["6","7","8","28"],"28 ÷ 4 = 7."],
+["Même base : on additionne les exposants en multipliant.","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"Additionne les exposants : 2 + 3 = 5."],
+["Approche les racines entre carrés parfaits.","√50 ≈ 7.1 car 7²=49","√20 est entre…",["2 et 3","4 et 5","5 et 6","9 et 10"],"4²=16 et 5²=25, donc √20 est entre 4 et 5."],
+["m est la pente (montée/avance), b est l'ordonnée à l'origine.","y = mx + b","Droite par (0,5) avec pente négative ?",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"Ordonnée 5 et pente −5."],
+["La solution est où les droites se croisent.","y = 3x − 5 et 2x + y = 10 → (3, 4)","x + y = 10, x − y = 2 → x = ?",["4","6","8","5"],"Additionne : 2x = 12, x = 6."],
+["Une fonction donne exactement une sortie par entrée.","f(x) = 2x + 1, f(3) = 7","f(x) = −2x + 7. f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1."],
+["Pour les triangles rectangles seulement ; c est l'hypoténuse.","a² + b² = c²","Côtés 6 et 8 → hypoténuse ?",["10","12","14","48"],"36 + 64 = 100, √100 = 10."],
+["Translations, rotations et réflexions conservent la congruence.","V = πr²h (cylindre)","Cylindre r=3, h=5 : V = ? (π≈3.14)",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3."],
+["Les nombres complexes a+bi étendent la droite réelle en plan.","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2 et 2i−5i=−3i."],
+["Factoriser inverse la distribution ; les zéros annulent les facteurs.","x² − 5x + 6 = (x−2)(x−3)","Zéros de x² − 13x − 30 ?",["15 et −2","−15 et 2","10 et −3","−10 et 3"],"(x−15)(x+2)=0 donne 15 et −2."],
+["30 est le forfait fixe ; 40 est le tarif par heure.","R(x) = 30 + 40x","R(x)=30+40x. R(3) = ?",["70","120","150","160"],"30 + 120 = 150."],
+["Le sommet est le max/min ; les racines sont les abscisses à l'origine.","x = [−b ± √(b²−4ac)] / 2a","Racines de x² − 7x + 12 = 0 ?",["3 et 4","−3 et −4","2 et 6","7 et 12"],"(x−3)(x−4)=0."],
+["b > 1 croissance, 0 < b < 1 décroissance.","y = a·bˣ","Laquelle est une décroissance exponentielle ?",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"La base 1/2 diminue quand x grandit."],
+["Un logarithme est l'inverse d'une exponentielle.","log₂8 = 3 car 2³ = 8","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9, donc x = 4."],
+["Radicandes ≥ 0 ; dénominateurs ≠ 0.","f(x)=√(x−3) : domaine x ≥ 3","Domaine de 1/(x−2) ?",["x ≠ 2","x = 2","tout x","x > 2"],"Le dénominateur ne peut pas être zéro."],
+["L'arithmétique ajoute d ; la géométrique multiplie par r.","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","Suite 3, 6, 12, 24, … terme suivant ?",["30","36","48","27"],"Chaque terme double : 24 × 2 = 48."],
+["Sur le cercle unité, le point est (cos θ, sin θ).","sin²θ + cos²θ = 1","sin 30° égale…",["cos 30°","cos 60°","tan 30°","sin 60°"],"Cofonction : sin θ = cos(90°−θ)."],
+["Les démonstrations enchaînent définitions et théorèmes pas à pas.","SSS · SAS · ASA · AAS · HL","Deux angles et le côté inclus prouvent la congruence par…",["SSS","ASA","HL","SSA"],"Angle-Côté-Angle, c'est ASA."],
+["Les triangles semblables gardent les rapports égaux.","sin = opp/hyp · cos = adj/hyp · tan = opp/adj","Triangle rectangle, opp=3, hyp=5. sin = ?",["3/5","4/5","3/4","5/3"],"sin = opposé/hypoténuse = 3/5."],
+["Angle central, arc et corde sont liés.","Aire du secteur = (θ/360)·πr²","Le cercle x²+16x+y²+12y−44=0 a pour centre…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"Complète le carré : (x+8)²+(y+6)²=144."],
+["La distance, c'est Pythagore dans le plan de coordonnées.","d = √[(x₂−x₁)² + (y₂−y₁)²]","Distance de (0,0) à (3,4) ?",["7","5","12","25"],"√(9+16)=5."],
+["Compte les résultats, puis divise par le total.","P(A et B) = P(A)·P(B) si indépendants","Deux pièces équilibrées : P(deux faces) ?",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4."],
+["L'échantillonnage aléatoire soutient la généralisation ; les expériences soutiennent la cause.","Corrélation ≠ causalité","r = −0.9 signifie…",["forte association négative","aucune association","forte association positive","causalité"],"Près de −1, c'est fort et négatif."],
+["Les vecteurs ont une direction ; les matrices transforment les points. Extension avancée.","v = ⟨3, 4⟩, |v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10."],
+["La dérivée est le taux de variation instantané. Extension avancée.","f′(x) = lim [f(x+h)−f(x)]/h","Dérivée de x³ ?",["x²","3x²","3x","x⁴/4"],"Règle de la puissance : 3x²."],
+["Les intégrales accumulent l'aire ; la statistique AP infère depuis des échantillons. Extension avancée.","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9."]
+],
+ru:[
+["Считай от 8: 9, 10, 11, 12, 13.","8 + 5 = 13","7 + 6 = ?",["12","13","14","11"],"Отсчитай 6 от 7 и получишь 13."],
+["3 сотни, 4 десятка, 7 единиц.","347 = 300 + 40 + 7","В числе 562 цифра 6 означает…",["6","60","600","16"],"6 стоит в разряде десятков, значит это 60."],
+["Складывай единицы, потом десятки, потом сотни; при необходимости переноси.","426 + 238 = 664","503 − 207 = ?",["206","296","304","396"],"503 − 200 = 303, затем −7 = 296."],
+["4 группы по 3 дают 12.","4 × 3 = 3 + 3 + 3 + 3 = 12","5 × 4 = ?",["9","20","24","16"],"5 групп по 4 — это 20."],
+["Раздели 12 на 3 равные группы по 4.","12 ÷ 3 = 4, потому что 3 × 4 = 12","18 ÷ 6 = ?",["2","3","4","6"],"6 × 3 = 18."],
+["Разбей 14 на 10 + 4.","23 × 14 = 23×10 + 23×4 = 322","31 × 12 = ?",["342","372","402","362"],"31×10=310 и 31×2=62; итого 372."],
+["4 помещается в 9 два раза, а в 16 — четыре раза.","96 ÷ 4 = 24","84 ÷ 7 = ?",["11","12","13","14"],"7 × 12 = 84."],
+["Знаменатель делит целое; числитель считает части.","3/4 = три части размером 1/4","Сколько четвёртых частей составляют целое?",["2","3","4","8"],"Четыре части по 1/4 заполняют одно целое."],
+["Умножь верх и низ на одно и то же число.","1/2 = 2/4 = 3/6","Какая дробь равна 2/3?",["3/4","4/6","2/6","5/6"],"2/3 × 2/2 = 4/6."],
+["Сначала приведи к общему знаменателю.","1/2 + 1/3 = 3/6 + 2/6 = 5/6","3/4 − 1/2 = ?",["1/4","2/4","1/2","2/2"],"3/4 − 2/4 = 1/4."],
+["Умножь числители, умножь знаменатели, сократи.","2/3 × 3/4 = 6/12 = 1/2","1/2 ÷ 1/4 = ?",["1/8","2","1/2","4"],"Две четвёртые части помещаются в одну половину."],
+["Десятые и сотые — это части единицы.","4.27 = 4 + 0.2 + 0.07","Что больше?",["1.069","1.08","1.009","1.06"],"1.08 = 1.080, больше чем 1.069."],
+["125 × 6 = 750, затем поставь десятичную точку.","1.25 × 6 = 7.5","124.8 ÷ 8 = ?",["15.6","14.6","16.6","12.6"],"8 × 15.6 = 124.8."],
+["Перед вычислением приведи к одной единице.","1 час = 60 минут · $1 = 100¢","Фильм с 3:15 до 4:27 длится 72 мин. Сеанс в 7:30 закончится в…",["8:27","8:42","8:30","9:42"],"7:30 + 1 час 12 минут = 8:42."],
+["Периметр идёт вокруг; площадь покрывает поверхность.","P = 2(l+w) · A = l × w","Прямоугольник 6 на 4 имеет площадь…",["10","20","24","12"],"6 × 4 = 24 квадратных единицы."],
+["Считай единичные кубы слоями.","V = l × w × h","Объём коробки 3×2×4?",["9","18","24","12"],"3 × 2 × 4 = 24."],
+["Столбчатая диаграмма сравнивает количества; точечная показывает каждое значение.","Сначала прочитай шкалу","Голоса: Ana 10, Ben 6, Cy 4. Всего голосов?",["16","20","18","24"],"10 + 6 + 4 = 20."],
+["(3, 2) — это 3 вправо и 2 вверх от начала координат.","Точка (x, y): вправо x, вверх y","Чем похожи прямоугольный треугольник и прямоугольник?",["У обоих есть прямой угол","У обоих есть параллельные стороны","У обоих все стороны равны","Оба — квадраты"],"У каждой фигуры есть хотя бы один прямой угол."],
+["Раздели обе части на одно и то же число.","3 : 4 → единичная ставка 3/4","96 миль на 3 галлонах = ? миль на галлон",["24","32","36","288"],"96 ÷ 3 = 32."],
+["Процент означает «на сто».","25% от 80 = 0.25 × 80 = 20","15% от 200 = ?",["15","30","45","20"],"0.15 × 200 = 30."],
+["Противоположные числа находятся на одинаковом расстоянии от нуля.","−3 находится на 3 единицы левее 0","−4 + 9 = ?",["−13","5","−5","13"],"Сдвинься на 9 вправо от −4 до 5."],
+["Одинаковые знаки — плюс, разные — минус.","−2/3 × 3/4 = −1/2","−12 ÷ 3 = ?",["4","−4","−9","36"],"12 ÷ 3 = 4, знаки разные, поэтому −4."],
+["Раскрой скобки, затем приведи подобные слагаемые.","3(x + 4) = 3x + 12","Упрости 2x + 3x − 5",["5x − 5","6x − 5","5x + 5","x − 5"],"2x + 3x = 5x."],
+["Убери +6, затем ×2 с обеих сторон.","2x + 6 = 14 → x = 4","3x − 5 = 16 → x = ?",["5","7","6","21"],"3x = 21, значит x = 7."],
+["Решай как уравнение; при умножении/делении на отрицательное число знак меняется.","x + 3 > 8 → x > 5","−2x < 10 → ?",["x < −5","x > −5","x > 5","x < 5"],"Раздели на −2 и смени знак: x > −5."],
+["Графики пропорциональности — прямые через начало координат.","y = kx","y = 4x. Когда x = 6, y = ?",["10","24","2","46"],"4 × 6 = 24."],
+["Умножай или дели на масштабный коэффициент.","Масштаб 1 cm : 250 m","Отрезок 3 cm изображает 750 m. Масштаб (m на cm)?",["2250","250","750","3"],"750 ÷ 3 = 250 m на cm."],
+["Вероятность находится между 0 и 1.","P(красный) = благоприятные / всего","Мешок: 1/2 красных, 1/4 синих, 1/6 зелёных, 1/12 жёлтых. Что вероятнее всего?",["красный","синий","зелёный","жёлтый"],"1/2 — самая большая доля."],
+["Среднее = сумма ÷ количество; медиана — среднее значение, а разброс показывает устойчивость.","Среднее = сумма ÷ количество","Среднее чисел 4, 6, 8, 10?",["6","7","8","28"],"28 ÷ 4 = 7."],
+["Одинаковое основание: при умножении показатели складываются.","10³ = 1000 · 2⁻² = 1/4","3² × 3³ = ?",["3⁵","3⁶","9⁵","3¹"],"Сложи показатели: 2 + 3 = 5."],
+["Оценивай корни между точными квадратами.","√50 ≈ 7.1, потому что 7²=49","√20 находится между…",["2 и 3","4 и 5","5 и 6","9 и 10"],"4²=16 и 5²=25, значит √20 между 4 и 5."],
+["m — наклон (подъём/пробег), b — пересечение с осью y.","y = mx + b","Прямая через (0,5) с отрицательным наклоном?",["y = 5x + 5","y = −5x + 5","y = −5x − 5","y = 5x − 5"],"Пересечение 5 и наклон −5."],
+["Решение — точка пересечения прямых.","y = 3x − 5 и 2x + y = 10 → (3, 4)","x + y = 10, x − y = 2 → x = ?",["4","6","8","5"],"Сложи: 2x = 12, x = 6."],
+["Функция даёт ровно один выход на каждый вход.","f(x) = 2x + 1, f(3) = 7","f(x) = −2x + 7. f(4) = ?",["15","−1","1","−8"],"−8 + 7 = −1."],
+["Только для прямоугольных треугольников; c — гипотенуза.","a² + b² = c²","Катеты 6 и 8 → гипотенуза?",["10","12","14","48"],"36 + 64 = 100, √100 = 10."],
+["Переносы, повороты и отражения сохраняют равенство фигур.","V = πr²h (цилиндр)","Цилиндр r=3, h=5: V = ? (π≈3.14)",["47.1","141.3","94.2","15"],"3.14 × 9 × 5 = 141.3."],
+["Комплексные числа a+bi расширяют вещественную прямую до плоскости.","i² = −1 · (2+3i)+(1−i)=3+2i","(3 + 2i) − (1 + 5i) = ?",["2 − 3i","4 + 7i","2 + 3i","4 − 3i"],"3−1=2 и 2i−5i=−3i."],
+["Разложение на множители обратно раскрытию скобок; нули обращают множители в ноль.","x² − 5x + 6 = (x−2)(x−3)","Нули x² − 13x − 30?",["15 и −2","−15 и 2","10 и −3","−10 и 3"],"(x−15)(x+2)=0 даёт 15 и −2."],
+["30 — фиксированная плата; 40 — плата за час.","R(x) = 30 + 40x","R(x)=30+40x. R(3) = ?",["70","120","150","160"],"30 + 120 = 150."],
+["Вершина — максимум/минимум; корни — пересечения с осью x.","x = [−b ± √(b²−4ac)] / 2a","Корни x² − 7x + 12 = 0?",["3 и 4","−3 и −4","2 и 6","7 и 12"],"(x−3)(x−4)=0."],
+["b > 1 — рост, 0 < b < 1 — убывание.","y = a·bˣ","Что является экспоненциальным убыванием?",["y=2ˣ","y=(1/2)ˣ","y=x²","y=3x"],"Основание 1/2 уменьшается с ростом x."],
+["Логарифм — обратная функция к показательной.","log₂8 = 3, потому что 2³ = 8","log₃(x + 5) = 2 → x = ?",["14","4","11","6"],"x + 5 = 9, значит x = 4."],
+["Подкоренные выражения ≥ 0; знаменатели ≠ 0.","f(x)=√(x−3): область x ≥ 3","Область определения 1/(x−2)?",["x ≠ 2","x = 2","все x","x > 2"],"Знаменатель не может быть нулём."],
+["Арифметическая прибавляет d; геометрическая умножает на r.","aₙ = a₁ + (n−1)d · aₙ = a₁rⁿ⁻¹","Последовательность 3, 6, 12, 24, … следующий член?",["30","36","48","27"],"Каждый член удваивается: 24 × 2 = 48."],
+["На единичной окружности точка — (cos θ, sin θ).","sin²θ + cos²θ = 1","sin 30° равен…",["cos 30°","cos 60°","tan 30°","sin 60°"],"Кофункция: sin θ = cos(90°−θ)."],
+["Доказательства шаг за шагом связывают определения и теоремы.","SSS · SAS · ASA · AAS · HL","Два угла и заключённая между ними сторона доказывают равенство по…",["SSS","ASA","HL","SSA"],"Угол-Сторона-Угол — это ASA."],
+["Подобные треугольники сохраняют равные отношения.","sin = противолеж./гипот. · cos = прилеж./гипот. · tan = противолеж./прилеж.","Прямоугольный треугольник, противолеж.=3, гипот.=5. sin = ?",["3/5","4/5","3/4","5/3"],"sin = противолежащий/гипотенуза = 3/5."],
+["Центральный угол, дуга и хорда связаны.","Площадь сектора = (θ/360)·πr²","Окружность x²+16x+y²+12y−44=0 имеет центр…",["(8,6)","(−8,−6)","(−16,−12)","(16,12)"],"Выдели полный квадрат: (x+8)²+(y+6)²=144."],
+["Расстояние — это теорема Пифагора на координатной плоскости.","d = √[(x₂−x₁)² + (y₂−y₁)²]","Расстояние от (0,0) до (3,4)?",["7","5","12","25"],"√(9+16)=5."],
+["Посчитай исходы, затем раздели на общее число.","P(A и B) = P(A)·P(B), если независимы","Две честные монеты: P(оба орла)?",["1/2","1/4","1/3","3/4"],"1/2 × 1/2 = 1/4."],
+["Случайная выборка поддерживает обобщение; эксперименты поддерживают причину.","Корреляция ≠ причинность","r = −0.9 означает…",["сильная отрицательная связь","нет связи","сильная положительная связь","причинность"],"Ближе к −1 — сильно и отрицательно."],
+["У векторов есть направление; матрицы преобразуют точки. Расширенный уровень.","v = ⟨3, 4⟩, |v| = 5","|⟨6, 8⟩| = ?",["10","14","48","7"],"√(36+64)=10."],
+["Производная — мгновенная скорость изменения. Расширенный уровень.","f′(x) = lim [f(x+h)−f(x)]/h","Производная x³?",["x²","3x²","3x","x⁴/4"],"Правило степени: 3x²."],
+["Интегралы накапливают площадь; статистика AP делает выводы по выборкам. Расширенный уровень.","∫₀² 2x dx = 4","∫₀³ x² dx = ?",["9","6","27","3"],"[x³/3]₀³ = 27/3 = 9."]
+]};
+var EXAM_L10N={
+vi:[[
+["Suất sớm bắt đầu 3:15 chiều, kết thúc 4:27 chiều. Suất muộn bắt đầu 7:30 tối và dài bằng suất sớm. Suất muộn kết thúc lúc nào?",["8:27 tối","8:42 tối","8:30 tối","9:42 tối"],"Phim dài 1 giờ 12 phút; 7:30 + 1:12 = 8:42."],
+["Tam giác vuông và hình chữ nhật giống nhau ở điểm nào?",["Mỗi hình có ít nhất một góc vuông","Mỗi hình có cạnh song song","Mỗi hình có mọi cạnh bằng nhau","Mỗi hình là hình vuông"],"Cả hai hình đều có ít nhất một góc vuông."],
+["Sam gấp giấy đôi: 2 phần, rồi 4, rồi 8. Gấp đôi thêm hai lần nữa được dãy nào?",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"Mỗi lần gấp số phần gấp đôi."],
+["Số nào lớn hơn 333,333 đúng 10,000?",["333,433","334,333","343,333","433,333"],"Tăng chữ số hàng chục nghìn lên 1: 343,333."],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296."],
+["N là số tem John có. John cho em gái 12 tem. Biểu thức nào cho số tem còn lại?",["N + 12","N − 12","12 − N","12 × N"],"Cho đi 12 nghĩa là N trừ 12."],
+["Cô Hernandez lập các đội 8 học sinh từ 34 học sinh, nhiều đội nhất có thể. Bao nhiêu học sinh dự bị?",["1","2","4","6"],"4 đội dùng 32 học sinh; 34 − 32 = 2 còn lại."],
+["Bao nhiêu phần tư làm thành một cái toàn thể?",["2","3","4","8"],"4 × 1/4 = 1."],
+["Một mẻ bánh dùng 1.25 cốc bơ. Cần bao nhiêu cốc cho 6 mẻ?",["7.5 cốc","4.75 cốc","7.25 cốc","6.5 cốc"],"1.25 × 6 = 7.5."],
+["Một nông dân chia đều 124.8 pao quả mọng vào 8 giỏ. Mỗi giỏ bao nhiêu pao?",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6."]
+],[
+["Phương trình nào là đường thẳng qua (0, 5) với hệ số góc âm?",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"Giao điểm 5, hệ số góc âm: y = −5x + 5."],
+["Đồ thị chuyến đi của Josh bắt đầu cách nhà 160 dặm và về nhà sau 4 giờ. Tốc độ trung bình?",["30 dặm/giờ","40 dặm/giờ","50 dặm/giờ","64 dặm/giờ"],"160 ÷ 4 = 40 dặm/giờ."],
+["Phương trình nào KHÔNG tương đương với n + 18 = 23?",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23 cho n = 5; 23 = n − 18 cho n = 41."],
+["Từ một đỉnh của đa giác 20 cạnh vẽ được bao nhiêu đường chéo?",["17","18","19","20"],"Không nối tới chính nó và 2 đỉnh kề: 20 − 3 = 17."],
+["Túi bi: 1/2 đỏ, 1/4 xanh dương, 1/6 xanh lá, 1/12 vàng. Lấy một viên không nhìn, khả năng cao nhất là màu…",["đỏ","xanh dương","xanh lá","vàng"],"1/2 là phân số lớn nhất."],
+["Cặp (x, y) nào là nghiệm của 2x − 3y = 6?",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6."],
+["150 phút bằng bao nhiêu giờ?",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5 giờ."],
+["Bảng quan hệ tuyến tính gồm (−1, 7.5) và (2, 0). Hệ số góc của đường thẳng?",["2.5","−2.5","5","−5"],"Hệ số góc = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5; phương trình y = −2.5x + 5."],
+["Hình trụ đường kính 6 cm, cao 5 cm. Thể tích gần nhất… (π ≈ 3.14)",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3, V = π·9·5 ≈ 141.3 cm³."],
+["√50 gần giá trị nào nhất?",["6.1","7.1","8.1","25"],"7² = 49 nên √50 ≈ 7.1."]
+],[
+["Quan hệ {(0,4), (2,6), (4,8), (x,7)}, giá trị x nào làm nó thành hàm số?",["0","2","4","5"],"x không được trùng đầu vào; 5 là mới."],
+["Chi phí thuê R(x) = 30 + 40x đô la cho x giờ. Phát biểu nào đúng?",["Phí $40, giá $30/giờ","Phí $30, giá $40/giờ","Tổng phí $70","Giá giảm dần"],"30 là phí bảo hiểm cố định; 40 là giá mỗi giờ."],
+["Túi có xu 5 cent (n) và 25 cent (q): 28 xu, tổng $4.00. Hệ nào mô hình hóa?",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"Đếm xu, rồi đếm cent: 5n + 25q = 400."],
+["Julia hơn hai lần tuổi Kelly (x) là 4 tuổi. Tích hai tuổi là 96. Tuổi Kelly thỏa…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Julia là 2x+4; tích x(2x+4)=96 (x=6)."],
+["Biểu thức nào bằng sin 30°?",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ), nên sin 30° = cos 60°."],
+["Tam giác BLU có đỉnh B(−3,−2), L(−2,5), U(1,1). Diện tích là…",["10","12.5","15","25"],"Công thức shoelace cho diện tích 12.5 đơn vị vuông."],
+["Hình bình hành ABCD có hai đường chéo vuông góc, AC = 12, BD = 16. Chu vi ABCD là…",["28","40","48","56"],"Nửa đường chéo 6 và 8 cho cạnh 10; chu vi 4×10 = 40."],
+["Quạt sáng hải đăng bán kính 38 dặm, góc 102°. Diện tích, làm tròn dặm vuông, là…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285 dặm vuông."],
+["Đường tròn x² + 16x + y² + 12y − 44 = 0 có tâm và bán kính…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144, tâm (−8,−6), r = 12."],
+["Hàm ngược của f(x) = 2^(x+1) là gì?",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1."]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","không tồn tại"],"Phân tích: (x−2)(x+2)/(x−2) = x+2 → 4."],
+["Nếu f(x) = x³ − 5x, f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5; f′(2)=12−5=7."],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"Nguyên hàm x³; 8 − 0 = 8."],
+["Tung đồng xu công bằng 4 lần. P(đúng 2 mặt ngửa) = ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8."],
+["Điểm phân phối chuẩn, trung bình 70, SD 10. Khoảng bao nhiêu phần trăm trên 80?",["50%","32%","16%","2.5%"],"80 cao hơn trung bình 1 SD; khoảng 16% ở trên."],
+["Nếu log₂x + log₂(x−2) = 3, x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2)."],
+["Chu kỳ của y = sin(2x) là…",["2π","π","π/2","4π"],"Chu kỳ = 2π/2 = π."],
+["Tổng chuỗi hình học vô hạn 8 + 4 + 2 + 1 + … = ?",["15","16","20","vô hạn"],"a/(1−r) = 8/(1−1/2) = 16."]
+]],
+zh:[[
+["早场下午 3:15 开始，4:27 结束。晚场晚上 7:30 开始，时长相同。晚场何时结束？",["晚上 8:27","晚上 8:42","晚上 8:30","晚上 9:42"],"电影长 1 小时 12 分钟；7:30 + 1:12 = 8:42。"],
+["直角三角形和长方形有什么相同点？",["每个至少有一个直角","每个都有平行边","每个所有边都相等","每个都是正方形"],"两个图形都至少有一个直角。"],
+["Sam 把纸对折：2 部分，然后 4，然后 8。再对折两次得到哪个数列？",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"每次对折，部分数翻倍。"],
+["哪个数比 333,333 大 10,000？",["333,433","334,333","343,333","433,333"],"万位数字加 1：343,333。"],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296。"],
+["N 表示 John 有的邮票数。他给了妹妹 12 张。哪个表达式表示 John 现在的邮票数？",["N + 12","N − 12","12 − N","12 × N"],"给出 12 张就是从 N 中减 12。"],
+["Hernandez 老师用 34 名学生组每队 8 人的队，尽可能多组。有几名学生是替补？",["1","2","4","6"],"4 队用 32 名学生；34 − 32 = 剩 2 名。"],
+["几个四分之一组成一个整体？",["2","3","4","8"],"4 × 1/4 = 1。"],
+["做一批饼干用 1.25 杯黄油。做 6 批需要几杯？",["7.5 杯","4.75 杯","7.25 杯","6.5 杯"],"1.25 × 6 = 7.5。"],
+["一位农民把 124.8 磅浆果平均分到 8 个篮子里。每个篮子几磅？",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6。"]
+],[
+["哪条是过 (0, 5) 且斜率为负的直线方程？",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"截距 5，斜率为负：y = −5x + 5。"],
+["Josh 回家行程的图象从离家 160 英里开始，4 小时后到家。他的平均速度是多少？",["30 mph","40 mph","50 mph","64 mph"],"160 ÷ 4 = 每小时 40 英里。"],
+["哪个方程与 n + 18 = 23 不等价？",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23 得 n = 5；23 = n − 18 得 n = 41。"],
+["从一个 20 边形的一个顶点能画几条对角线？",["17","18","19","20"],"不能连到自身和 2 个相邻顶点：20 − 3 = 17。"],
+["一袋弹珠中，1/2 是红色，1/4 蓝色，1/6 绿色，1/12 黄色。不看摸一颗，最可能是…",["红色","蓝色","绿色","黄色"],"1/2 是最大的分数。"],
+["哪个有序对 (x, y) 是 2x − 3y = 6 的解？",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6。"],
+["150 分钟等于几小时？",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5 小时。"],
+["一个线性关系的表包含 (−1, 7.5) 和 (2, 0)。这条直线的斜率是多少？",["2.5","−2.5","5","−5"],"斜率 = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5；方程 y = −2.5x + 5。"],
+["一个圆柱直径 6 cm，高 5 cm。它的体积最接近…（π ≈ 3.14）",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3，V = π·9·5 ≈ 141.3 cm³。"],
+["√50 最接近哪个值？",["6.1","7.1","8.1","25"],"7² = 49，所以 √50 ≈ 7.1。"]
+],[
+["给定关系 {(0,4), (2,6), (4,8), (x,7)}，x 取什么值使它成为函数？",["0","2","4","5"],"x 不能重复已有输入；5 是新的。"],
+["租车费用为 R(x) = 30 + 40x 美元，x 为小时数。哪个说法正确？",["费用 $40，费率 $30/小时","费用 $30，费率 $40/小时","总费用 $70","费率递减"],"30 是固定保险费；40 是每小时费率。"],
+["一个袋子里有 5 分硬币 (n) 和 25 分硬币 (q)：共 28 枚，总值 $4.00。哪个方程组描述它？",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"先数硬币，再数分：5n + 25q = 400。"],
+["Julia 比 Kelly 年龄 x 的两倍大 4 岁。两人年龄之积是 96。Kelly 的年龄满足…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Julia 是 2x+4；积 x(2x+4)=96（x=6）。"],
+["哪个表达式等于 sin 30°？",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ)，所以 sin 30° = cos 60°。"],
+["三角形 BLU 的顶点为 B(−3,−2)、L(−2,5)、U(1,1)。它的面积是…",["10","12.5","15","25"],"鞋带公式得面积 12.5 平方单位。"],
+["在平行四边形 ABCD 中，对角线互相垂直，AC = 12，BD = 16。ABCD 的周长是…",["28","40","48","56"],"半对角线 6 和 8 给出边长 10；周长 4×10 = 40。"],
+["灯塔扇形半径 38 英里，角度 102°。它的面积（四舍五入到平方英里）是…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285 平方英里。"],
+["圆 x² + 16x + y² + 12y − 44 = 0 的圆心和半径是…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144，所以圆心 (−8,−6)，r = 12。"],
+["f(x) = 2^(x+1) 的反函数是什么？",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1。"]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","不存在"],"因式分解：(x−2)(x+2)/(x−2) = x+2 → 4。"],
+["若 f(x) = x³ − 5x，则 f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5；f′(2)=12−5=7。"],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"原函数 x³；8 − 0 = 8。"],
+["抛一枚公平硬币 4 次。P（恰好 2 次正面）= ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8。"],
+["分数服从正态分布，均值 70，标准差 10。大约百分之几高于 80？",["50%","32%","16%","2.5%"],"80 比均值高 1 个标准差；约 16% 在其上方。"],
+["若 log₂x + log₂(x−2) = 3，则 x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4（x>2）。"],
+["y = sin(2x) 的周期是…",["2π","π","π/2","4π"],"周期 = 2π/2 = π。"],
+["无穷等比级数 8 + 4 + 2 + 1 + … 的和 = ?",["15","16","20","无穷大"],"a/(1−r) = 8/(1−1/2) = 16。"]
+]],
+ja:[[
+["早い回は午後3:15に始まり、午後4:27に終わります。遅い回は午後7:30に始まり、同じ長さです。遅い回は何時に終わりますか？",["午後8:27","午後8:42","午後8:30","午後9:42"],"映画は1時間12分。7:30 + 1:12 = 8:42。"],
+["直角三角形と長方形の共通点は？",["どちらも直角が少なくとも1つある","どちらも平行な辺がある","どちらもすべての辺が等しい","どちらも正方形"],"どちらの図形にも直角が少なくとも1つあります。"],
+["Samは紙を半分に折ります：2部分、次に4、次に8。あと2回半分に折ると、どの並びになりますか？",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"折るたびに部分の数が2倍になります。"],
+["333,333より10,000大きい数は？",["333,433","334,333","343,333","433,333"],"一万の位の数字に1を足す：343,333。"],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296。"],
+["NはJohnが持っていた切手の数です。妹に12枚あげました。今のJohnの切手の数を表す式は？",["N + 12","N − 12","12 − N","12 × N"],"12枚あげることはNから12を引くことです。"],
+["Hernandez先生は34人の生徒から8人ずつのチームをできるだけ多く作りました。補欠は何人ですか？",["1","2","4","6"],"4チームで32人を使い、34 − 32 = 2人残ります。"],
+["4分の1がいくつで全体になりますか？",["2","3","4","8"],"4 × 1/4 = 1。"],
+["クッキー1回分にバター1.25カップを使います。6回分には何カップ必要ですか？",["7.5カップ","4.75カップ","7.25カップ","6.5カップ"],"1.25 × 6 = 7.5。"],
+["農家が124.8ポンドのベリーを8つのバスケットに等しく分けました。各バスケットは何ポンドですか？",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6。"]
+],[
+["(0, 5)を通り傾きが負の直線の方程式はどれですか？",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"切片5、傾きは負：y = −5x + 5。"],
+["Joshの帰宅のグラフは家から160マイルの地点から始まり、4時間後に家に着きます。平均速度は？",["30 mph","40 mph","50 mph","64 mph"],"160 ÷ 4 = 時速40マイル。"],
+["n + 18 = 23と同値でない方程式はどれですか？",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23ではn = 5、23 = n − 18ではn = 41。"],
+["20角形の1つの頂点から引ける対角線は何本ですか？",["17","18","19","20"],"自分自身と隣の2頂点へは引けません：20 − 3 = 17。"],
+["ビー玉の袋では、1/2が赤、1/4が青、1/6が緑、1/12が黄です。見ないで1つ取ると、最も出やすいのは…",["赤","青","緑","黄"],"1/2が一番大きな分数です。"],
+["2x − 3y = 6の解である順序対 (x, y) はどれですか？",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6。"],
+["150分は何時間に等しいですか？",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5時間。"],
+["線形関係の表に (−1, 7.5) と (2, 0) が含まれます。直線の傾きは？",["2.5","−2.5","5","−5"],"傾き = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5。方程式は y = −2.5x + 5。"],
+["直径6 cm、高さ5 cmの円柱があります。体積に最も近いのは…（π ≈ 3.14）",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3、V = π·9·5 ≈ 141.3 cm³。"],
+["√50に最も近い値は？",["6.1","7.1","8.1","25"],"7² = 49なので√50 ≈ 7.1。"]
+],[
+["関係 {(0,4), (2,6), (4,8), (x,7)} について、関数になるxの値は？",["0","2","4","5"],"xは入力を繰り返してはいけません。5は新しい値です。"],
+["レンタル料金はx時間でR(x) = 30 + 40xドルです。正しい文はどれですか？",["料金$40、単価$30/時間","料金$30、単価$40/時間","合計料金$70","単価が下がる"],"30は固定の保険料、40は1時間あたりの料金です。"],
+["袋に5セント硬貨 (n) と25セント硬貨 (q) があり、合計28枚で$4.00です。これを表す連立方程式は？",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"硬貨の枚数を数え、次にセントを数えます：5n + 25q = 400。"],
+["JuliaはKellyの年齢xの2倍より4歳年上です。年齢の積は96です。Kellyの年齢が満たすのは…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Juliaは2x+4、積はx(2x+4)=96（x=6）。"],
+["sin 30°と等しい式はどれですか？",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ)なのでsin 30° = cos 60°。"],
+["三角形BLUの頂点はB(−3,−2)、L(−2,5)、U(1,1)です。面積は…",["10","12.5","15","25"],"靴ひもの公式で面積は12.5平方単位。"],
+["平行四辺形ABCDでは対角線が垂直で、AC = 12、BD = 16です。ABCDの周の長さは…",["28","40","48","56"],"対角線の半分6と8から辺は10。周は4×10 = 40。"],
+["灯台の扇形は半径38マイル、角度102°です。面積を最も近い平方マイルで表すと…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285平方マイル。"],
+["円x² + 16x + y² + 12y − 44 = 0の中心と半径は…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144なので中心(−8,−6)、r = 12。"],
+["f(x) = 2^(x+1)の逆関数は？",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1。"]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","存在しない"],"因数分解：(x−2)(x+2)/(x−2) = x+2 → 4。"],
+["f(x) = x³ − 5xなら、f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5、f′(2)=12−5=7。"],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"原始関数はx³。8 − 0 = 8。"],
+["公平なコインを4回投げます。P（表がちょうど2回）= ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8。"],
+["得点は平均70、標準偏差10の正規分布です。80を超えるのは約何パーセントですか？",["50%","32%","16%","2.5%"],"80は平均より1標準偏差上。約16%がその上にあります。"],
+["log₂x + log₂(x−2) = 3なら、x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4（x>2）。"],
+["y = sin(2x)の周期は…",["2π","π","π/2","4π"],"周期 = 2π/2 = π。"],
+["無限等比級数8 + 4 + 2 + 1 + …の和 = ?",["15","16","20","無限大"],"a/(1−r) = 8/(1−1/2) = 16。"]
+]],
+ko:[[
+["이른 상영은 오후 3:15에 시작해 오후 4:27에 끝납니다. 늦은 상영은 오후 7:30에 시작하며 길이가 같습니다. 늦은 상영은 언제 끝날까요?",["오후 8:27","오후 8:42","오후 8:30","오후 9:42"],"영화 길이는 1시간 12분입니다. 7:30 + 1:12 = 8:42."],
+["직각삼각형과 직사각형의 공통점은?",["각각 직각이 적어도 하나 있다","각각 평행한 변이 있다","각각 모든 변이 같다","각각 정사각형이다"],"두 도형 모두 직각이 적어도 하나 있습니다."],
+["Sam이 종이를 반으로 접습니다: 2부분, 그다음 4, 그다음 8. 두 번 더 반으로 접으면 어떤 수열이 될까요?",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"접을 때마다 부분의 수가 두 배가 됩니다."],
+["333,333보다 10,000 큰 수는?",["333,433","334,333","343,333","433,333"],"만 단위 숫자에 1을 더합니다: 343,333."],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296."],
+["N은 John이 가진 우표 수입니다. 여동생에게 우표 12장을 주었습니다. 지금 John의 우표 수를 나타내는 식은?",["N + 12","N − 12","12 − N","12 × N"],"12장을 주는 것은 N에서 12를 빼는 것입니다."],
+["Hernandez 선생님이 학생 34명으로 8명씩 팀을 최대한 많이 만들었습니다. 후보 선수는 몇 명일까요?",["1","2","4","6"],"4팀이 32명을 쓰고, 34 − 32 = 2명이 남습니다."],
+["4분의 1이 몇 개 모이면 전체가 될까요?",["2","3","4","8"],"4 × 1/4 = 1."],
+["쿠키 한 판을 만드는 데 버터 1.25컵이 필요합니다. 6판을 만들려면 몇 컵이 필요할까요?",["7.5컵","4.75컵","7.25컵","6.5컵"],"1.25 × 6 = 7.5."],
+["농부가 베리 124.8파운드를 바구니 8개에 똑같이 나누었습니다. 바구니 하나에 몇 파운드가 들어갔을까요?",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6."]
+],[
+["(0, 5)를 지나고 기울기가 음수인 직선의 방정식은?",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"절편 5, 기울기는 음수: y = −5x + 5."],
+["Josh의 귀가 여행 그래프는 집에서 160마일 떨어진 곳에서 시작해 4시간 뒤 집에 도착합니다. 평균 속력은?",["30 mph","40 mph","50 mph","64 mph"],"160 ÷ 4 = 시속 40마일."],
+["n + 18 = 23과 동치가 아닌 방정식은?",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23이면 n = 5이고, 23 = n − 18이면 n = 41입니다."],
+["20각형의 한 꼭짓점에서 그을 수 있는 대각선은 몇 개일까요?",["17","18","19","20"],"자기 자신과 이웃한 2개의 꼭짓점으로는 그을 수 없습니다: 20 − 3 = 17."],
+["구슬 주머니에서 1/2은 빨강, 1/4은 파랑, 1/6은 초록, 1/12는 노랑입니다. 보지 않고 하나 꺼내면 가장 나올 확률이 높은 색은…",["빨강","파랑","초록","노랑"],"1/2이 가장 큰 분수입니다."],
+["2x − 3y = 6의 해인 순서쌍 (x, y)는?",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6."],
+["150분은 몇 시간과 같을까요?",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5시간."],
+["선형 관계 표에 (−1, 7.5)와 (2, 0)이 있습니다. 직선의 기울기는?",["2.5","−2.5","5","−5"],"기울기 = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5이며, 방정식은 y = −2.5x + 5입니다."],
+["원기둥의 지름은 6 cm, 높이는 5 cm입니다. 부피에 가장 가까운 값은… (π ≈ 3.14)",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3, V = π·9·5 ≈ 141.3 cm³."],
+["√50에 가장 가까운 값은?",["6.1","7.1","8.1","25"],"7² = 49이므로 √50 ≈ 7.1."]
+],[
+["관계 {(0,4), (2,6), (4,8), (x,7)}에서 함수가 되게 하는 x 값은?",["0","2","4","5"],"x는 입력이 반복되면 안 됩니다. 5는 새 값입니다."],
+["대여 비용은 x시간에 R(x) = 30 + 40x달러입니다. 옳은 설명은?",["요금 $40, 시간당 $30","요금 $30, 시간당 $40","총요금 $70","요금이 줄어든다"],"30은 고정 보험료이고 40은 시간당 요금입니다."],
+["주머니에 5센트 동전 (n)과 25센트 동전 (q)이 모두 28개, 총 $4.00입니다. 이를 나타내는 연립방정식은?",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"동전 개수를 세고, 그다음 센트를 셉니다: 5n + 25q = 400."],
+["Julia는 Kelly 나이 x의 두 배보다 4살 많습니다. 두 나이의 곱은 96입니다. Kelly의 나이가 만족하는 식은…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Julia는 2x+4이고 곱은 x(2x+4)=96 (x=6)입니다."],
+["sin 30°와 같은 식은?",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ)이므로 sin 30° = cos 60°."],
+["삼각형 BLU의 꼭짓점은 B(−3,−2), L(−2,5), U(1,1)입니다. 넓이는…",["10","12.5","15","25"],"신발끈 공식으로 넓이는 12.5 제곱단위입니다."],
+["평행사변형 ABCD에서 대각선은 서로 수직이고 AC = 12, BD = 16입니다. ABCD의 둘레는…",["28","40","48","56"],"대각선의 절반 6과 8에서 변의 길이는 10이고, 둘레는 4×10 = 40입니다."],
+["등대 부채꼴의 반지름은 38마일, 각도는 102°입니다. 넓이를 가장 가까운 제곱마일로 나타내면…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285 제곱마일."],
+["원 x² + 16x + y² + 12y − 44 = 0의 중심과 반지름은…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144이므로 중심 (−8,−6), r = 12."],
+["f(x) = 2^(x+1)의 역함수는?",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1."]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","존재하지 않는다"],"인수분해: (x−2)(x+2)/(x−2) = x+2 → 4."],
+["f(x) = x³ − 5x이면 f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5, f′(2)=12−5=7."],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"원시함수는 x³입니다. 8 − 0 = 8."],
+["공정한 동전을 4번 던집니다. P(앞면이 정확히 2번) = ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8."],
+["점수는 평균 70, 표준편차 10인 정규분포를 따릅니다. 80을 넘는 비율은 약 몇 퍼센트일까요?",["50%","32%","16%","2.5%"],"80은 평균보다 표준편차 1개만큼 높고, 약 16%가 그 위에 있습니다."],
+["log₂x + log₂(x−2) = 3이면 x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2)."],
+["y = sin(2x)의 주기는…",["2π","π","π/2","4π"],"주기 = 2π/2 = π."],
+["무한 등비급수 8 + 4 + 2 + 1 + …의 합 = ?",["15","16","20","무한대"],"a/(1−r) = 8/(1−1/2) = 16."]
+]],
+es:[[
+["La función temprana empieza a las 3:15 P.M. y termina a las 4:27 P.M. La función tardía empieza a las 7:30 P.M. y dura lo mismo. ¿Cuándo termina la función tardía?",["8:27 P.M.","8:42 P.M.","8:30 P.M.","9:42 P.M."],"La película dura 1 h 12 min; 7:30 + 1:12 = 8:42."],
+["¿En qué se parecen un triángulo rectángulo y un rectángulo?",["Cada uno tiene al menos un ángulo recto","Cada uno tiene lados paralelos","Cada uno tiene todos los lados iguales","Cada uno es un cuadrado"],"Ambas figuras tienen al menos un ángulo recto."],
+["Sam dobla papel por la mitad: 2 secciones, luego 4, luego 8. Doblar por la mitad dos veces más da ¿qué lista?",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"Cada doblez duplica las secciones."],
+["¿Qué número es 10,000 más que 333,333?",["333,433","334,333","343,333","433,333"],"Suma 1 al dígito de las decenas de millar: 343,333."],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296."],
+["N representa el número de sellos que tenía John. Le dio 12 sellos a su hermana. ¿Qué expresión dice cuántos sellos tiene John ahora?",["N + 12","N − 12","12 − N","12 × N"],"Regalar 12 significa restar 12 de N."],
+["La Sra. Hernandez formó equipos de 8 estudiantes con 34 estudiantes, tantos equipos como fuera posible. ¿Cuántos estudiantes fueron suplentes?",["1","2","4","6"],"4 equipos usan 32 estudiantes; 34 − 32 = quedan 2."],
+["¿Cuántos cuartos forman un todo?",["2","3","4","8"],"4 × 1/4 = 1."],
+["Una receta para una tanda de galletas usa 1.25 tazas de mantequilla. ¿Cuántas tazas se necesitan para 6 tandas?",["7.5 tazas","4.75 tazas","7.25 tazas","6.5 tazas"],"1.25 × 6 = 7.5."],
+["Un agricultor dividió 124.8 libras de bayas en partes iguales en 8 canastas. ¿Cuántas libras fueron a cada canasta?",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6."]
+],[
+["¿Cuál es la ecuación de una recta por (0, 5) con pendiente negativa?",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"Intersección 5, pendiente negativa: y = −5x + 5."],
+["Una gráfica del viaje de Josh a casa empieza a 160 millas de casa y llega a casa después de 4 horas. ¿Cuál fue su velocidad promedio?",["30 mph","40 mph","50 mph","64 mph"],"160 ÷ 4 = 40 millas por hora."],
+["¿Qué ecuación NO es equivalente a n + 18 = 23?",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23 da n = 5; 23 = n − 18 da n = 41."],
+["¿Cuántas diagonales se pueden dibujar desde un vértice de un polígono de 20 lados?",["17","18","19","20"],"Sin diagonales a sí mismo ni a sus 2 vecinos: 20 − 3 = 17."],
+["En una bolsa de canicas, 1/2 son rojas, 1/4 azules, 1/6 verdes, 1/12 amarillas. Una canica tomada sin mirar es más probable que sea…",["roja","azul","verde","amarilla"],"1/2 es la fracción mayor."],
+["¿Qué par ordenado (x, y) es solución de 2x − 3y = 6?",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6."],
+["¿Cuántas horas equivalen a 150 minutos?",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5 horas."],
+["Una tabla de una relación lineal incluye (−1, 7.5) y (2, 0). ¿Cuál es la pendiente de la recta?",["2.5","−2.5","5","−5"],"Pendiente = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5; ecuación y = −2.5x + 5."],
+["Un cilindro tiene diámetro 6 cm y altura 5 cm. Su volumen es más cercano a… (π ≈ 3.14)",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3, V = π·9·5 ≈ 141.3 cm³."],
+["√50 es más cercano a ¿qué valor?",["6.1","7.1","8.1","25"],"7² = 49, así que √50 ≈ 7.1."]
+],[
+["Dada la relación {(0,4), (2,6), (4,8), (x,7)}, ¿qué valor de x la convierte en función?",["0","2","4","5"],"x no debe repetir una entrada; 5 es nuevo."],
+["El costo de alquiler es R(x) = 30 + 40x dólares por x horas. ¿Qué afirmación es verdadera?",["Cuota $40, tarifa $30/h","Cuota $30, tarifa $40/h","Cuota total $70","La tarifa disminuye"],"30 es la cuota fija de seguro; 40 es la tarifa por hora."],
+["Una bolsa tiene monedas de 5 centavos (n) y de 25 centavos (q): 28 monedas por un total de $4.00. ¿Qué sistema lo modela?",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"Cuenta monedas, luego cuenta centavos: 5n + 25q = 400."],
+["Julia tiene 4 años más que el doble de la edad x de Kelly. El producto de sus edades es 96. La edad de Kelly satisface…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Julia es 2x+4; producto x(2x+4)=96 (x=6)."],
+["¿Qué expresión es igual a sin 30°?",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ), así que sin 30° = cos 60°."],
+["El triángulo BLU tiene vértices B(−3,−2), L(−2,5), U(1,1). Su área es…",["10","12.5","15","25"],"La fórmula del cordón da área 12.5 unidades cuadradas."],
+["En el paralelogramo ABCD, las diagonales son perpendiculares, AC = 12 y BD = 16. El perímetro de ABCD es…",["28","40","48","56"],"Las semidiagonales 6 y 8 dan lado 10; perímetro 4×10 = 40."],
+["Un sector de faro tiene radio 38 millas y abarca 102°. Su área, a la milla cuadrada más cercana, es…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285 millas cuadradas."],
+["El círculo x² + 16x + y² + 12y − 44 = 0 tiene centro y radio…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144, así que centro (−8,−6), r = 12."],
+["¿Cuál es la inversa de f(x) = 2^(x+1)?",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1."]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","no existe"],"Factoriza: (x−2)(x+2)/(x−2) = x+2 → 4."],
+["Si f(x) = x³ − 5x, entonces f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5; f′(2)=12−5=7."],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"Antiderivada x³; 8 − 0 = 8."],
+["Se lanza una moneda justa 4 veces. P(exactamente 2 caras) = ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8."],
+["Las puntuaciones son normales con media 70, DE 10. ¿Aproximadamente qué porcentaje supera 80?",["50%","32%","16%","2.5%"],"80 está 1 DE sobre la media; cerca del 16% está por encima."],
+["Si log₂x + log₂(x−2) = 3, entonces x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2)."],
+["El período de y = sin(2x) es…",["2π","π","π/2","4π"],"Período = 2π/2 = π."],
+["Suma de la serie geométrica infinita 8 + 4 + 2 + 1 + … = ?",["15","16","20","infinita"],"a/(1−r) = 8/(1−1/2) = 16."]
+]],
+fr:[[
+["La séance tôt commence à 3:15 P.M. et se termine à 4:27 P.M. La séance tard commence à 7:30 P.M. et dure aussi longtemps. Quand la séance tard se termine-t-elle ?",["8:27 P.M.","8:42 P.M.","8:30 P.M.","9:42 P.M."],"Le film dure 1 h 12 min ; 7:30 + 1:12 = 8:42."],
+["En quoi un triangle rectangle et un rectangle se ressemblent-ils ?",["Chacun a au moins un angle droit","Chacun a des côtés parallèles","Chacun a tous ses côtés égaux","Chacun est un carré"],"Les deux figures ont au moins un angle droit."],
+["Sam plie du papier en deux : 2 sections, puis 4, puis 8. Plier en deux encore deux fois donne quelle liste ?",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"Chaque pli double les sections."],
+["Quel nombre vaut 10,000 de plus que 333,333 ?",["333,433","334,333","343,333","433,333"],"Ajoute 1 au chiffre des dizaines de mille : 343,333."],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296."],
+["N représente le nombre de timbres que John avait. Il a donné 12 timbres à sa sœur. Quelle expression dit combien de timbres John a maintenant ?",["N + 12","N − 12","12 − N","12 × N"],"Donner 12 timbres signifie soustraire 12 de N."],
+["Mme Hernandez a formé des équipes de 8 élèves à partir de 34 élèves, autant d'équipes que possible. Combien d'élèves étaient remplaçants ?",["1","2","4","6"],"4 équipes utilisent 32 élèves ; 34 − 32 = il en reste 2."],
+["Combien de quarts font un tout ?",["2","3","4","8"],"4 × 1/4 = 1."],
+["Une recette pour une fournée de biscuits utilise 1.25 tasses de beurre. Combien de tasses faut-il pour 6 fournées ?",["7.5 tasses","4.75 tasses","7.25 tasses","6.5 tasses"],"1.25 × 6 = 7.5."],
+["Un agriculteur a divisé 124.8 livres de baies également dans 8 paniers. Combien de livres sont allées dans chaque panier ?",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6."]
+],[
+["Laquelle est l'équation d'une droite passant par (0, 5) avec une pente négative ?",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"Ordonnée 5, pente négative : y = −5x + 5."],
+["Un graphique du trajet de retour de Josh commence à 160 miles de la maison et arrive à la maison après 4 heures. Quelle était sa vitesse moyenne ?",["30 mph","40 mph","50 mph","64 mph"],"160 ÷ 4 = 40 miles par heure."],
+["Quelle équation n'est PAS équivalente à n + 18 = 23 ?",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23 donne n = 5 ; 23 = n − 18 donne n = 41."],
+["Combien de diagonales peut-on tracer depuis un sommet d'un polygone à 20 côtés ?",["17","18","19","20"],"Aucune diagonale vers lui-même ni ses 2 voisins : 20 − 3 = 17."],
+["Dans un sac de billes, 1/2 sont rouges, 1/4 bleues, 1/6 vertes, 1/12 jaunes. Une bille prise sans regarder est le plus probablement…",["rouge","bleue","verte","jaune"],"1/2 est la plus grande fraction."],
+["Quel couple ordonné (x, y) est une solution de 2x − 3y = 6 ?",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6."],
+["Combien d'heures égalent 150 minutes ?",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5 heures."],
+["Un tableau d'une relation linéaire inclut (−1, 7.5) et (2, 0). Quelle est la pente de la droite ?",["2.5","−2.5","5","−5"],"Pente = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5 ; équation y = −2.5x + 5."],
+["Un cylindre a un diamètre de 6 cm et une hauteur de 5 cm. Son volume est le plus proche de… (π ≈ 3.14)",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3, V = π·9·5 ≈ 141.3 cm³."],
+["√50 est le plus proche de quelle valeur ?",["6.1","7.1","8.1","25"],"7² = 49, donc √50 ≈ 7.1."]
+],[
+["Étant donné la relation {(0,4), (2,6), (4,8), (x,7)}, quelle valeur de x en fait une fonction ?",["0","2","4","5"],"x ne doit pas répéter une entrée ; 5 est nouveau."],
+["Le coût de location est R(x) = 30 + 40x dollars pour x heures. Quelle affirmation est vraie ?",["Forfait $40, tarif $30/h","Forfait $30, tarif $40/h","Forfait total $70","Le tarif diminue"],"30 est le forfait fixe d'assurance ; 40 est le tarif horaire."],
+["Un sac contient des pièces de 5 cents (n) et de 25 cents (q) : 28 pièces valant $4.00 au total. Quel système modélise cela ?",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"Compte les pièces, puis compte les cents : 5n + 25q = 400."],
+["Julia a 4 ans de plus que le double de l'âge x de Kelly. Le produit de leurs âges est 96. L'âge de Kelly satisfait…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Julia a 2x+4 ; produit x(2x+4)=96 (x=6)."],
+["Quelle expression égale sin 30° ?",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ), donc sin 30° = cos 60°."],
+["Le triangle BLU a pour sommets B(−3,−2), L(−2,5), U(1,1). Son aire est…",["10","12.5","15","25"],"La formule du lacet donne une aire de 12.5 unités carrées."],
+["Dans le parallélogramme ABCD, les diagonales sont perpendiculaires, AC = 12 et BD = 16. Le périmètre de ABCD est…",["28","40","48","56"],"Les demi-diagonales 6 et 8 donnent un côté de 10 ; périmètre 4×10 = 40."],
+["Un secteur de phare a un rayon de 38 miles et s'étend sur 102°. Son aire, au mile carré le plus proche, est…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285 miles carrés."],
+["Le cercle x² + 16x + y² + 12y − 44 = 0 a pour centre et rayon…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144, donc centre (−8,−6), r = 12."],
+["Quelle est l'inverse de f(x) = 2^(x+1) ?",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1."]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","n'existe pas"],"Factorise : (x−2)(x+2)/(x−2) = x+2 → 4."],
+["Si f(x) = x³ − 5x, alors f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5 ; f′(2)=12−5=7."],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"Primitive x³ ; 8 − 0 = 8."],
+["On lance une pièce équilibrée 4 fois. P(exactement 2 faces) = ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8."],
+["Les scores sont normaux de moyenne 70, écart-type 10. Environ quel pourcentage dépasse 80 ?",["50%","32%","16%","2.5%"],"80 est 1 écart-type au-dessus de la moyenne ; environ 16% sont au-dessus."],
+["Si log₂x + log₂(x−2) = 3, alors x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2)."],
+["La période de y = sin(2x) est…",["2π","π","π/2","4π"],"Période = 2π/2 = π."],
+["Somme de la série géométrique infinie 8 + 4 + 2 + 1 + … = ?",["15","16","20","infinie"],"a/(1−r) = 8/(1−1/2) = 16."]
+]],
+ru:[[
+["Ранний сеанс начинается в 3:15 P.M. и заканчивается в 4:27 P.M. Поздний сеанс начинается в 7:30 P.M. и длится столько же. Когда заканчивается поздний сеанс?",["8:27 P.M.","8:42 P.M.","8:30 P.M.","9:42 P.M."],"Фильм длится 1 ч 12 мин; 7:30 + 1:12 = 8:42."],
+["Чем похожи прямоугольный треугольник и прямоугольник?",["У каждого есть хотя бы один прямой угол","У каждого есть параллельные стороны","У каждого все стороны равны","Каждый — квадрат"],"У обеих фигур есть хотя бы один прямой угол."],
+["Sam складывает бумагу пополам: 2 части, затем 4, затем 8. Сложить пополам ещё два раза — какой список получится?",["2, 4, 8, 10, 12","2, 4, 8, 12, 24","2, 4, 8, 16, 24","2, 4, 8, 16, 32"],"Каждое складывание удваивает число частей."],
+["Какое число на 10,000 больше, чем 333,333?",["333,433","334,333","343,333","433,333"],"Прибавь 1 к цифре десятков тысяч: 343,333."],
+["503 − 207 = ?",["206","296","304","396"],"503 − 207 = 296."],
+["N — число марок, которые были у John. Он отдал 12 марок сестре. Какое выражение показывает, сколько марок у John теперь?",["N + 12","N − 12","12 − N","12 × N"],"Отдать 12 марок — значит вычесть 12 из N."],
+["Ms. Hernandez составила команды по 8 учеников из 34 учеников, как можно больше команд. Сколько учеников были запасными?",["1","2","4","6"],"4 команды используют 32 учеников; 34 − 32 = осталось 2."],
+["Сколько четвёртых частей составляют целое?",["2","3","4","8"],"4 × 1/4 = 1."],
+["Рецепт одной порции печенья требует 1.25 стакана масла. Сколько стаканов нужно для 6 порций?",["7.5 стакана","4.75 стакана","7.25 стакана","6.5 стакана"],"1.25 × 6 = 7.5."],
+["Фермер разделил 124.8 фунта ягод поровну в 8 корзин. Сколько фунтов попало в каждую корзину?",["14.6","15.6","16.6","12.6"],"124.8 ÷ 8 = 15.6."]
+],[
+["Какое уравнение задаёт прямую через (0, 5) с отрицательным наклоном?",["y = 5x + 5","y = 5x − 5","y = −5x − 5","y = −5x + 5"],"Пересечение 5, наклон отрицательный: y = −5x + 5."],
+["График поездки Josh домой начинается в 160 милях от дома и достигает дома через 4 часа. Какова была его средняя скорость?",["30 mph","40 mph","50 mph","64 mph"],"160 ÷ 4 = 40 миль в час."],
+["Какое уравнение НЕ эквивалентно n + 18 = 23?",["23 = n − 18","23 = 18 + n","18 = 23 − n","n = 23 − 18"],"n + 18 = 23 даёт n = 5; 23 = n − 18 даёт n = 41."],
+["Сколько диагоналей можно провести из одной вершины 20-угольника?",["17","18","19","20"],"Нельзя провести к самой вершине и её 2 соседям: 20 − 3 = 17."],
+["В мешке шариков 1/2 красные, 1/4 синие, 1/6 зелёные, 1/12 жёлтые. Шарик, взятый не глядя, вероятнее всего будет…",["красным","синим","зелёным","жёлтым"],"1/2 — самая большая дробь."],
+["Какая упорядоченная пара (x, y) является решением 2x − 3y = 6?",["(6, 3)","(3, 0)","(3, 2)","(2, 3)"],"2(3) − 3(0) = 6."],
+["Сколько часов равны 150 минутам?",["1.5","2","2.5","3"],"150 ÷ 60 = 2.5 часа."],
+["Таблица линейной зависимости включает (−1, 7.5) и (2, 0). Каков наклон прямой?",["2.5","−2.5","5","−5"],"Наклон = (0 − 7.5)/(2 − (−1)) = −7.5/3 = −2.5; уравнение y = −2.5x + 5."],
+["Цилиндр имеет диаметр 6 cm и высоту 5 cm. Его объём ближе всего к… (π ≈ 3.14)",["94.2 cm³","141.3 cm³","565.2 cm³","47.1 cm³"],"r = 3, V = π·9·5 ≈ 141.3 cm³."],
+["√50 ближе всего к какому значению?",["6.1","7.1","8.1","25"],"7² = 49, значит √50 ≈ 7.1."]
+],[
+["Дано отношение {(0,4), (2,6), (4,8), (x,7)}. Какое значение x делает его функцией?",["0","2","4","5"],"x не должен повторять вход; 5 — новое значение."],
+["Стоимость аренды R(x) = 30 + 40x долларов за x часов. Какое утверждение верно?",["Плата $40, ставка $30/ч","Плата $30, ставка $40/ч","Общая плата $70","Ставка уменьшается"],"30 — фиксированная страховая плата; 40 — почасовая ставка."],
+["В мешке монеты по 5 центов (n) и по 25 центов (q): 28 монет на общую сумму $4.00. Какая система это описывает?",["n+q=28, 5n+25q=400","n+q=400, 5n+25q=28","n+q=28, n+q=4","5n+25q=28, n+q=400"],"Посчитай монеты, затем центы: 5n + 25q = 400."],
+["Julia на 4 года старше, чем удвоенный возраст Kelly x. Произведение их возрастов равно 96. Возраст Kelly удовлетворяет…",["x(2x+4)=96","x(x+4)=96","2x+4=96","x+2x+4=96"],"Julia — 2x+4; произведение x(2x+4)=96 (x=6)."],
+["Какое выражение равно sin 30°?",["cos 30°","cos 60°","tan 30°","sin 60°"],"sin θ = cos(90° − θ), значит sin 30° = cos 60°."],
+["Треугольник BLU имеет вершины B(−3,−2), L(−2,5), U(1,1). Его площадь…",["10","12.5","15","25"],"Формула шнурков даёт площадь 12.5 квадратных единиц."],
+["В параллелограмме ABCD диагонали перпендикулярны, AC = 12 и BD = 16. Периметр ABCD равен…",["28","40","48","56"],"Половины диагоналей 6 и 8 дают сторону 10; периметр 4×10 = 40."],
+["Сектор маяка имеет радиус 38 миль и угол 102°. Его площадь, до ближайшей квадратной мили, равна…",["1,285","2,570","4,534","1,026"],"(102/360)·π·38² ≈ 1,285 квадратных миль."],
+["Окружность x² + 16x + y² + 12y − 44 = 0 имеет центр и радиус…",["(8,6), r=12","(−8,−6), r=12","(−8,−6), r=144","(16,12), r=44"],"(x+8)² + (y+6)² = 144, значит центр (−8,−6), r = 12."],
+["Какова обратная функция для f(x) = 2^(x+1)?",["log₂(x−1)","log₂(x) − 1","log₂(x+1)","2^(x−1)"],"x = 2^(y+1) → log₂x = y+1 → y = log₂x − 1."]
+],[
+["lim (x→2) (x² − 4)/(x − 2) = ?",["0","2","4","не существует"],"Разложи: (x−2)(x+2)/(x−2) = x+2 → 4."],
+["Если f(x) = x³ − 5x, то f′(2) = ?",["7","12","−2","17"],"f′(x)=3x²−5; f′(2)=12−5=7."],
+["∫₀² (3x²) dx = ?",["4","8","12","6"],"Первообразная x³; 8 − 0 = 8."],
+["Честную монету бросают 4 раза. P(ровно 2 орла) = ?",["3/8","1/2","1/4","5/8"],"C(4,2)/2⁴ = 6/16 = 3/8."],
+["Баллы распределены нормально со средним 70, SD 10. Примерно какой процент выше 80?",["50%","32%","16%","2.5%"],"80 на 1 SD выше среднего; около 16% находятся выше."],
+["Если log₂x + log₂(x−2) = 3, то x = ?",["4","−2","8","2"],"x(x−2)=8 → x²−2x−8=0 → x=4 (x>2)."],
+["Период y = sin(2x) равен…",["2π","π","π/2","4π"],"Период = 2π/2 = π."],
+["Сумма бесконечного геометрического ряда 8 + 4 + 2 + 1 + … = ?",["15","16","20","бесконечность"],"a/(1−r) = 8/(1−1/2) = 16."]
+]]};
+var EXPLORE_L10N={
+en:{whole:"of the whole",rect:"Rectangle",box:"Box",mean:"Data mean of",grows:"area grows as x grows",hundreds:"hundreds"},
+vi:{whole:"của toàn thể",rect:"Hình chữ nhật",box:"Hộp",mean:"Trung bình dữ liệu của",grows:"diện tích tăng khi x tăng",hundreds:"trăm"},
+zh:{whole:"占整体",rect:"长方形",box:"盒子",mean:"数据平均数：",grows:"面积随 x 增大而增大",hundreds:"个百"},
+ja:{whole:"全体の",rect:"長方形",box:"箱",mean:"データの平均：",grows:"xが増えると面積も増える",hundreds:"百"},
+ko:{whole:"전체의",rect:"직사각형",box:"상자",mean:"자료 평균:",grows:"x가 커지면 넓이도 커집니다",hundreds:"백"},
+es:{whole:"del todo",rect:"Rectángulo",box:"Caja",mean:"Media de datos de",grows:"el área crece al crecer x",hundreds:"centenas"},
+fr:{whole:"du tout",rect:"Rectangle",box:"Boîte",mean:"Moyenne des données de",grows:"l'aire grandit quand x grandit",hundreds:"centaines"},
+ru:{whole:"от целого",rect:"Прямоугольник",box:"Коробка",mean:"Среднее данных:",grows:"площадь растёт с ростом x",hundreds:"сотен"}};
+var EXT_WORD={en:"extension",vi:"mở rộng",zh:"扩展",ja:"拡張",ko:"확장",es:"extensión",fr:"extension",ru:"расширение"};
+var LS_SHARED_LANG="learning-adventure-lang",LS_PROG="mathProgressLocal",LS_HIST="mathExamHistory",LS_PORTAL_PROG="learning-adventure-progress";
+var PORTAL_LABEL={en:"← Portal",vi:"← Portal",zh:"← 门户",ja:"← ポータル",ko:"← 포털",es:"← Portal",fr:"← Portail",ru:"← Портал"};
+var state={lang:"en",progress:{},history:[],user:null,view:{name:"home"},homeLv:0,unit:0,step:0,quizIdx:0,quizScore:0,sel:-1,checked:false,exploreVal:6,exam:null};
+try{
+ /* Only the Portal-owned shared key decides the language; absent or invalid means English. This page never writes that key. */
+ var sharedLang=localStorage.getItem(LS_SHARED_LANG);
+ if(sharedLang&&UI[sharedLang])state.lang=sharedLang;
+ state.progress=JSON.parse(localStorage.getItem(LS_PROG)||"{}")||{};
+ state.history=JSON.parse(localStorage.getItem(LS_HIST)||"[]")||[];
+}catch(e){}
+if(location.hash==="#test")state.view={name:"test"};
+function S(){return UI[state.lang]||UI.en;}
+function title(i){return (TITLES[state.lang]||TITLES.en)[i]||TITLES.en[i];}
+function unitText(i){var u=UNITS[i],L=UNIT_L10N[state.lang];if(L&&L[i])return{ex:L[i][0],formula:L[i][1],q:L[i][2],opts:L[i][3],why:L[i][4]};return{ex:u[4],formula:u[3],q:u[7],opts:u[8],why:u[10]};}
+function stdLabel(i){return UNITS[i][2].replace("(extension)","("+(EXT_WORD[state.lang]||EXT_WORD.en)+")");}
+function examText(idx,k){var item=EXAMS[idx].items[k],L=EXAM_L10N[state.lang];if(L&&L[idx]&&L[idx][k])return{q:L[idx][k][0],opts:L[idx][k][1],why:L[idx][k][2]};return{q:item.q.en,opts:item.opts,why:item.why.en};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function starsOf(i){return state.progress[i]||0;}
+function totalStars(){var n=0;for(var k in state.progress)n+=state.progress[k];return n;}
+function levelUnits(lv){var r=[];UNITS.forEach(function(u,i){if(u[0]===lv)r.push(i);});return r;}
+function isUnlocked(i){var list=levelUnits(UNITS[i][0]),pos=list.indexOf(i);return pos<=0||starsOf(list[pos-1])>0;}
+function nextUnit(){for(var lv=0;lv<3;lv++){var list=levelUnits(lv);for(var j=0;j<list.length;j++)if(isUnlocked(list[j])&&!starsOf(list[j]))return list[j];}return 0;}
+function writePortalSummary(lastTitle){
+ try{
+  var all={};
+  try{all=JSON.parse(localStorage.getItem(LS_PORTAL_PROG)||"{}")||{};}catch(e){all={};}
+  if(!all||typeof all!=="object"||Array.isArray(all))all={};
+  var prev=all.math||{};
+  var done=UNITS.filter(function(_,i){return starsOf(i)>0;}).length;
+  all.math={done:done,total:54,stars:totalStars(),lastTitle:lastTitle||prev.lastTitle||title(nextUnit()),updatedAt:Date.now()};
+  localStorage.setItem(LS_PORTAL_PROG,JSON.stringify(all));
+ }catch(e){}
+}
+function saveLocal(lastTitle){try{localStorage.setItem(LS_PROG,JSON.stringify(state.progress));localStorage.setItem(LS_HIST,JSON.stringify(state.history.slice(0,30)));}catch(e){}writePortalSummary(lastTitle);}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
+function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang={vi:"vi-VN",en:"en-US",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",es:"es-ES",fr:"fr-FR",ru:"ru-RU"}[state.lang]||"en-US";u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+/* ---- mascot: round pastel fox, dot eyes, tiny mouth, pink cheeks, ruler + compass, no glasses ---- */
+function mascotSVG(size){
+ return '<svg viewBox="0 0 120 120" width="'+(size||64)+'" height="'+(size||64)+'" aria-hidden="true">'
+ +'<path d="M28 34 L20 8 L48 22 Z" fill="#ffb26b"/><path d="M92 34 L100 8 L72 22 Z" fill="#ffb26b"/>'
+ +'<path d="M31 30 L26 15 L43 23 Z" fill="#ffd9c2"/><path d="M89 30 L94 15 L77 23 Z" fill="#ffd9c2"/>'
+ +'<circle cx="60" cy="62" r="42" fill="#ffc98a"/>'
+ +'<ellipse cx="60" cy="84" rx="24" ry="17" fill="#fff3e2"/>'
+ +'<circle cx="46" cy="58" r="3.4" fill="#3a2a1c"/><circle cx="74" cy="58" r="3.4" fill="#3a2a1c"/>'
+ +'<ellipse cx="38" cy="70" rx="7" ry="4.5" fill="#ffb3c2" opacity=".85"/><ellipse cx="82" cy="70" rx="7" ry="4.5" fill="#ffb3c2" opacity=".85"/>'
+ +'<path d="M57 68 q3 3 6 0" stroke="#3a2a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+ +'<rect x="14" y="88" width="42" height="9" rx="3" fill="#ffe08a" transform="rotate(-14 35 92)"/>'
+ +'<path d="M20 84v6M28 82v6M36 80v6M44 78v6" stroke="#c98d4b" stroke-width="2"/>'
+ +'<circle cx="94" cy="84" r="9" fill="none" stroke="#38b6ff" stroke-width="4"/>'
+ +'<path d="M94 75v-8M94 84l7 12" stroke="#38b6ff" stroke-width="3.4" stroke-linecap="round"/></svg>';
+}
+var PALS=[["#ffe3b3","#ffb03a","#ff7a59"],["#c9f2dd","#22b573","#0e9bb5"],["#ddd2ff","#7c5cff","#38b6ff"]];
+var SYMS=["＋","−","×","÷","＝","½","π","√","x","y","△","○","%","∞","θ","∫"];
+function sceneSVG(i,lv){
+ var p=PALS[lv],sym=SYMS[i%SYMS.length],sym2=SYMS[(i+5)%SYMS.length];
+ return '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+ +'<rect width="400" height="240" fill="'+p[0]+'"/>'
+ +'<circle cx="338" cy="44" r="26" fill="#ffd166"/><circle cx="52" cy="52" r="17" fill="#ffffff" opacity=".85"/><circle cx="78" cy="46" r="13" fill="#ffffff" opacity=".85"/>'
+ +'<path d="M0 190 Q100 140 200 185 T400 180 V240 H0 Z" fill="'+p[1]+'" opacity=".55"/>'
+ +'<path d="M0 215 Q120 175 240 210 T400 205 V240 H0 Z" fill="'+p[2]+'" opacity=".5"/>'
+ +'<text x="46" y="130" font-size="54" font-weight="900" fill="'+p[2]+'" font-family="Nunito,sans-serif">'+sym+'</text>'
+ +'<text x="300" y="140" font-size="44" font-weight="900" fill="'+p[1]+'" font-family="Nunito,sans-serif">'+sym2+'</text>'
+ +'<g transform="translate(140,58) scale(1.05)">'+mascotSVG(120).replace(/<svg[^>]*>/,"").replace("</svg>","")+'</g></svg>';
+}
+function nodeArt(i){return sceneSVG(i,UNITS[i][0]);}
+var app=document.getElementById("app");
+function headerHTML(){
+ return '<div class="top"><div class="mascot">'+mascotSVG(72)+'</div><div><h1>'+S().title+'</h1><p>'+S().sub+'</p></div>'
+ +'<div class="starpill">⭐ '+totalStars()+' / '+(UNITS.length*3)+'</div></div>';
+}
+function render(){var v=state.view;
+ var pl=document.getElementById("portallink");if(pl)pl.textContent=PORTAL_LABEL[state.lang]||PORTAL_LABEL.en;
+ if(v.name==="home")renderHome();
+ else if(v.name==="lesson")renderLesson();
+ else if(v.name==="test")renderTestList();
+ else if(v.name==="exam")renderExam();
+ renderNav();
+}
+function renderNav(){
+ var v=state.view;
+ document.getElementById("bottomnav").innerHTML=
+  '<button class="'+(v.name==="home"||v.name==="lesson"?"on":"")+'" onclick="goHome()">🗺️ '+S().map+'</button>'
+ +'<button class="testnav '+(v.name==="test"||v.name==="exam"?"on":"")+'" onclick="goTest()">📝 '+S().test+'</button>';
+}
+function setHash(h){try{history.replaceState(null,"",h);}catch(e){}}
+function goHome(){stopTimer();state.view={name:"home"};setHash("#");render();}
+function goTest(){stopTimer();state.view={name:"test"};setHash("#test");render();}
+window.addEventListener("hashchange",function(){if(location.hash==="#test")goTest();});
+window.addEventListener("storage",function(e){
+ if(e.key!==LS_SHARED_LANG)return;
+ state.lang=(e.newValue&&UI[e.newValue])?e.newValue:"en";
+ document.documentElement.lang=state.lang;
+ render();
+});
+function setHomeLv(lv){state.homeLv=lv;render();}
+function renderHome(){
+ var lvNames=[S().elem,S().mid,S().high],lvSub=[S().grades1,S().grades2,S().grades3];
+ var tabs=lvNames.map(function(n,lv){
+   var done=levelUnits(lv).filter(function(i){return starsOf(i)>0;}).length;
+   return '<button class="tab t'+lv+(state.homeLv===lv?" on":"")+'" onclick="setHomeLv('+lv+')">'+n+'</button>';
+ }).join("");
+ var nodes=levelUnits(state.homeLv).map(function(i){
+   var st=starsOf(i),un=isUnlocked(i);
+   var stars=un?("★★★".slice(0,st)+"☆☆☆".slice(0,3-st)):"🔒";
+   return '<button class="node'+(un?"":" locked")+(st?" done":"")+'" onclick="openUnit('+i+')" aria-label="'+esc(title(i))+'">'
+    +'<div class="art">'+nodeArt(i)+'</div><b>'+(i%18+1)+'. '+esc(title(i))+'</b><div class="st">'+stars+'</div></button>';
+ }).join("");
+ var nu=nextUnit();
+ app.innerHTML=headerHTML()
+  +'<div class="tabs" role="tablist">'+tabs+'</div>'
+  +'<div class="nodes">'+nodes+'</div>'
+  +'<div class="homebtns" style="margin-top:10px"><button class="bigbtn b-go" onclick="openUnit('+nu+')">▶ '+S().cont+'</button>'
+  +'<button class="bigbtn b-road" onclick="openRoadmap()">🧭 '+S().road+'</button></div>';
+}
+function openUnit(i){
+ if(!isUnlocked(i)){toast(S().locked);return;}
+ state.unit=i;state.step=0;state.quizIdx=0;state.quizScore=0;state.sel=-1;state.checked=false;state.exploreVal=6;
+ state.view={name:"lesson"};render();
+}
+function lessonBack(){goHome();}
+function setStep(s){state.step=s;state.sel=-1;state.checked=false;render();}
+function renderLesson(){
+ var i=state.unit,u=UNITS[i],step=state.step;
+ var dots=[0,1,2].map(function(k){return '<div class="stepdot'+(k<=step?" on":"")+'"></div>';}).join("");
+ var head='<div class="backrow"><button class="pillbtn" onclick="lessonBack()">← '+S().back+'</button><h2>'+esc(title(i))+'</h2>'
+  +'<button class="qbtn" onclick="openTheory()" aria-label="'+S().theory+'">?</button></div>'
+  +'<div class="steps" style="margin-bottom:10px">'+dots+'</div>';
+ var body="";
+ if(step===0){
+  body='<div class="lesson"><div class="scene">'+sceneSVG(i,u[0])+'<div class="speech">'+esc(title(i))+'</div></div>'
+   +'<div class="side"><div class="card"><p>'+esc(CONCEPT[state.lang]||CONCEPT.en)+'</p>'
+   +'<div class="formula">'+esc(unitText(i).formula)+'</div>'
+   +'<p><b>'+S().example+':</b> '+esc(unitText(i).ex)+'</p></div>'
+   +'<button class="nextbtn" onclick="setStep(1)">'+S().explore+' →</button></div></div>';
+ }else if(step===1){
+  body='<div class="lesson"><div class="side"><div class="exploreart" id="exploreArt">'+exploreSVG(u[6],state.exploreVal)+'</div>'
+   +'<div class="card"><p>'+S().drag+'</p><input type="range" min="1" max="12" step="1" value="'+state.exploreVal+'" oninput="setExplore(this.value)" aria-label="'+S().explore+'">'
+   +'<div class="readout" id="exploreRead">'+exploreRead(u[6],state.exploreVal)+'</div></div>'
+   +'<button class="nextbtn" onclick="setStep(2)">'+S().quiz+' →</button></div></div>';
+ }else if(step===2){
+  body=quizHTML(i);
+ }else{
+  var st=state.quizScore;
+  body='<div class="lesson"><div class="scene">'+sceneSVG(i,u[0])+'</div><div class="side"><div class="card" style="text-align:center">'
+   +'<div class="resultbig">'+"★★★".slice(0,st)+"☆☆☆".slice(0,3-st)+'</div><p><b>'+S().result+'</b></p>'
+   +'<p class="mut">'+esc(title(i))+' · '+esc(stdLabel(i))+'</p></div>'
+   +'<button class="nextbtn" onclick="goHome()">'+S().home+'</button>'
+   +'<button class="pillbtn" style="align-self:center" onclick="openUnit('+i+')">↻ '+S().again+'</button></div></div>';
+ }
+ app.innerHTML=head+body;
+}
+function quizQuestions(i){
+ var u=UNITS[i];
+ var ut=unitText(i);
+ var others=[unitText((i+7)%54).formula,unitText((i+13)%54).formula];
+ var fopts=[ut.formula,others[0],others[1]].sort(function(a,b){return (a.length*7+i)%5-(b.length*7+i)%5;});
+ return [
+  {tag:S().apply,q:ut.q,opts:ut.opts,a:u[9],why:ut.why},
+  {tag:S().remember,q:S().whichformula,opts:fopts,a:fopts.indexOf(ut.formula),why:ut.formula},
+  {tag:S().understand,q:S().whyworks,opts:S().whyopts,a:0,why:S().whyopts[0]}
+ ];
+}
+function quizHTML(i){
+ var qs=quizQuestions(i),q=qs[state.quizIdx];
+ var opts=q.opts.map(function(o,k){
+   var cls="opt";
+   if(state.checked&&k===q.a)cls+=" right";
+   else if(state.checked&&k===state.sel)cls+=" wrong";
+   else if(k===state.sel)cls+=" sel";
+   return '<button class="'+cls+'" onclick="pickOpt('+k+')">'+esc(o)+'</button>';
+ }).join("");
+ var fb=state.checked?'<div class="feedback show '+(state.sel===q.a?"ok":"no")+'">'+(state.sel===q.a?"✅ "+S().correct:"💡 "+S().tryagain)+'<br>'+esc(q.why)+'</div>':"";
+ var btn=state.checked
+   ?'<button class="nextbtn" onclick="nextQuiz()">'+(state.quizIdx<2?S().next:S().finish)+' →</button>'
+   :'<button class="nextbtn" '+(state.sel<0?"disabled":"")+' onclick="checkQuiz()">'+S().check+'</button>';
+ return '<div class="lesson"><div class="side"><div class="card"><p class="mut">'+q.tag+' · '+(state.quizIdx+1)+' / 3</p>'
+  +'<p style="font-size:18px"><b>'+esc(q.q)+'</b></p><div class="opts">'+opts+'</div>'+fb+'</div>'+btn+'</div></div>';
+}
+function pickOpt(k){if(state.checked)return;state.sel=k;render();}
+function checkQuiz(){
+ var q=quizQuestions(state.unit)[state.quizIdx];
+ state.checked=true;
+ if(state.sel===q.a)state.quizScore++;
+ render();
+}
+function nextQuiz(){
+ state.sel=-1;state.checked=false;
+ if(state.quizIdx<2){state.quizIdx++;render();return;}
+ var i=state.unit;
+ if(state.quizScore>starsOf(i))state.progress[i]=state.quizScore;
+ saveLocal(title(i));pushProgress();
+ state.step=3;render();
+}
+function setExplore(v){
+ state.exploreVal=+v;
+ var u=UNITS[state.unit];
+ var a=document.getElementById("exploreArt"),r=document.getElementById("exploreRead");
+ if(a)a.innerHTML=exploreSVG(u[6],state.exploreVal);
+ if(r)r.textContent=exploreRead(u[6],state.exploreVal);
+}
+/* ---- interactive explore engines ---- */
+function exploreRead(type,v){
+ var W=EXPLORE_L10N[state.lang]||EXPLORE_L10N.en;
+ switch(type){
+  case "count":return v+" + "+v+" = "+(2*v)+"   ·   "+v+" × 3 = "+(3*v);
+  case "place":return (v*100+40+7)+" = "+(v*100)+" + 40 + 7";
+  case "fraction":return v+"/12 = "+Math.round(v/12*100)+"% "+W.whole;
+  case "balance":return "x + "+v+" = "+(v+5)+"   →   x = 5";
+  case "graph":return "y = "+v+"x + 1   ·   x=2 → y = "+(2*v+1);
+  case "shape":return W.rect+" "+v+" × 4:  A = "+(4*v)+"  ·  P = "+(2*(v+4));
+  case "volume":return W.box+" "+v+" × 3 × 2:  V = "+(6*v);
+  case "prob":return "P = "+v+"/12 ≈ "+(v/12).toFixed(2);
+  case "chart":return W.mean+" "+v+", "+(v+2)+", "+(v+4)+" = "+(v+2);
+  case "circle":var a=v*30;return "θ = "+a+"°  ·  sin θ = "+Math.sin(a*Math.PI/180).toFixed(2)+"  ·  cos θ = "+Math.cos(a*Math.PI/180).toFixed(2);
+  case "curve":return "f(x) = x²  ·  f("+Math.min(v,6)+") = "+(Math.min(v,6)*Math.min(v,6))+"  ·  "+W.grows;
+  default:return "Start at "+v+":  "+v+" → "+(v+3)+" → "+(v+6);
+ }
+}
+function exploreSVG(type,v){
+ var g='<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="400" height="200" fill="#eaf6ff"/>';
+ var k,x,y;
+ if(type==="count"){
+  for(k=0;k<v;k++){x=40+(k%6)*58;y=k<6?62:132;g+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="#ffb03a"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">'+(k+1)+'</text>';}
+ }else if(type==="place"){
+  for(k=0;k<v;k++)g+='<rect x="'+(30+k*28)+'" y="45" width="24" height="80" rx="5" fill="#38b6ff"/>';
+  g+='<text x="200" y="165" text-anchor="middle" font-size="21" font-weight="900" fill="#17324f" font-family="Nunito,sans-serif">'+v+' '+((EXPLORE_L10N[state.lang]||EXPLORE_L10N.en).hundreds)+'</text>';
+ }else if(type==="fraction"||type==="prob"){
+  for(k=0;k<12;k++)g+='<rect x="'+(28+k*29)+'" y="70" width="26" height="58" rx="6" fill="'+(k<v?"#ff7a59":"#d7e9fa")+'"/>';
+  g+='<text x="200" y="165" text-anchor="middle" font-size="21" font-weight="900" fill="#17324f" font-family="Nunito,sans-serif">'+v+' / 12</text>';
+ }else if(type==="balance"){
+  g+='<path d="M200 30 L120 105 H280 Z" fill="none" stroke="#7c5cff" stroke-width="7"/><rect x="70" y="100" width="110" height="16" rx="8" fill="#ffb03a"/><rect x="220" y="100" width="110" height="16" rx="8" fill="#22b573"/>'
+   +'<text x="125" y="92" text-anchor="middle" font-size="24" font-weight="900" fill="#17324f" font-family="Nunito,sans-serif">x+'+v+'</text>'
+   +'<text x="275" y="92" text-anchor="middle" font-size="24" font-weight="900" fill="#17324f" font-family="Nunito,sans-serif">'+(v+5)+'</text>';
+ }else if(type==="graph"||type==="curve"){
+  g+='<path d="M50 170 H370 M70 185 V20" stroke="#9db8cc" stroke-width="4"/>';
+  if(type==="graph"){var y2=170-Math.min(v*13,140);g+='<path d="M70 160 L350 '+y2+'" stroke="#ff7a59" stroke-width="7" stroke-linecap="round"/><circle cx="70" cy="160" r="8" fill="#7c5cff"/>';}
+  else{g+='<path d="M80 165 Q215 '+(165-v*11)+' 350 35" fill="none" stroke="#7c5cff" stroke-width="7" stroke-linecap="round"/><path d="M80 165 Q215 '+(165-v*11)+' 350 35 L350 170 L80 170 Z" fill="#ffb03a" opacity=".35"/>';}
+ }else if(type==="shape"){
+  var w=Math.min(40+v*22,300);g+='<rect x="'+(200-w/2)+'" y="45" width="'+w+'" height="105" rx="10" fill="#a5e3a1" stroke="#22b573" stroke-width="6"/>'
+   +'<text x="200" y="105" text-anchor="middle" font-size="23" font-weight="900" fill="#17324f" font-family="Nunito,sans-serif">'+v+' × 4</text>';
+ }else if(type==="volume"){
+  for(k=0;k<Math.min(v,8);k++)g+='<rect x="'+(45+k*38)+'" y="80" width="34" height="62" rx="6" fill="#38b6ff" opacity="'+(0.45+k*0.07)+'"/>';
+  g+='<text x="200" y="175" text-anchor="middle" font-size="21" font-weight="900" fill="#17324f" font-family="Nunito,sans-serif">V = '+v+' × 3 × 2</text>';
+ }else if(type==="chart"){
+  [v,v+2,v+4].forEach(function(h,j){g+='<rect x="'+(80+j*95)+'" y="'+(170-h*9)+'" width="58" height="'+(h*9)+'" rx="9" fill="'+["#ffb03a","#22b573","#7c5cff"][j]+'"/>';});
+  g+='<path d="M45 170 H365" stroke="#9db8cc" stroke-width="4"/>';
+ }else if(type==="circle"){
+  var a=v*30*Math.PI/180,cx=200+78*Math.cos(a),cy=100-78*Math.sin(a);
+  g+='<circle cx="200" cy="100" r="78" fill="#fff" stroke="#38b6ff" stroke-width="6"/><path d="M110 100 H290 M200 12 V188" stroke="#d7e9fa" stroke-width="4"/>'
+   +'<path d="M200 100 L'+cx+' '+cy+'" stroke="#ff7a59" stroke-width="6" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#ffb03a"/>';
+ }else{ /* numberline */
+  g+='<path d="M35 105 H365" stroke="#9db8cc" stroke-width="5"/>';
+  for(k=0;k<=10;k++){x=45+k*31;g+='<circle cx="'+x+'" cy="105" r="'+(k===Math.min(v,10)?11:6)+'" fill="'+(k===Math.min(v,10)?"#ff7a59":"#38b6ff")+'"/><text x="'+x+'" y="140" text-anchor="middle" font-size="15" font-weight="900" fill="#5b748c" font-family="Nunito,sans-serif">'+k+'</text>';}
+ }
+ return g+'</svg>';
+}
+/* ---- Test section ---- */
+var examTimer=null;
+function stopTimer(){if(examTimer){clearInterval(examTimer);examTimer=null;}}
+function renderTestList(){
+ var names=EXAMNAMES[state.lang]||EXAMNAMES.en;
+ var cards=EXAMS.map(function(e,idx){
+  var best=null;state.history.forEach(function(h){if(h.id===e.id&&(best===null||h.pct>best))best=h.pct;});
+  return '<button class="rowitem" style="min-height:76px" onclick="startExam('+idx+')"><span style="font-size:26px">'+["🍎","📐","🎓","⭐"][idx]+'</span>'
+   +'<span style="flex:1;min-width:0"><b>'+esc(names[idx])+'</b><span>'+e.items.length+' '+S().questions+' · '+e.min+' '+S().minutes+(best!==null?' · ★ '+best+'%':'')+'</span></span>'
+   +'<span class="end" style="color:#7c5cff">'+S().start+' →</span></button>';
+ }).join("");
+ var hist=state.history.length?state.history.slice(0,6).map(function(h){
+   return '<div class="rowitem"><span style="flex:1"><b>'+esc(names[EXAMS.findIndex(function(e){return e.id===h.id;})]||h.id)+'</b><span>'+new Date(h.ts).toLocaleDateString()+' · '+h.score+'/'+h.total+'</span></span><span class="end">'+h.pct+'%</span></div>';
+ }).join(""):'<p class="mut">'+S().noHistory+'</p>';
+ app.innerHTML=headerHTML()
+  +'<div style="flex:1;min-height:0;overflow-y:auto"><h2 style="margin:2px 0 4px;font-size:20px">📝 '+S().testTitle+'</h2>'
+  +'<p style="margin:0 0 8px;color:var(--mut);font-weight:700;font-size:13.5px;line-height:1.45">'+S().testSub+'</p>'
+  +cards+'<p style="color:var(--mut);font-weight:700;font-size:12.5px;line-height:1.5">'+S().sourceNote+'</p>'
+  +'<h3 style="margin:12px 0 4px">'+S().history+'</h3>'+hist+'</div>';
+}
+function startExam(idx){
+ state.exam={idx:idx,answers:EXAMS[idx].items.map(function(){return -1;}),cur:0,left:EXAMS[idx].min*60,done:false};
+ state.view={name:"exam"};render();
+ stopTimer();
+ examTimer=setInterval(function(){
+   if(!state.exam||state.exam.done){stopTimer();return;}
+   state.exam.left--;
+   var t=document.getElementById("timer");
+   if(t)t.textContent=fmtTime(state.exam.left);
+   if(state.exam.left<=0)submitExam();
+ },1000);
+}
+function fmtTime(s){s=Math.max(0,s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function examQText(idx,k){return examText(idx,k).q;}
+function examWhyText(idx,k){return examText(idx,k).why;}
+function examOpts(idx,k){return examText(idx,k).opts;}
+function renderExam(){
+ var ex=state.exam,e=EXAMS[ex.idx],names=EXAMNAMES[state.lang]||EXAMNAMES.en;
+ if(ex.done){renderExamResult();return;}
+ var item=e.items[ex.cur];
+ var answered=ex.answers.filter(function(a){return a>=0;}).length;
+ var opts=examOpts(ex.idx,ex.cur).map(function(o,k){
+   return '<button class="opt'+(ex.answers[ex.cur]===k?" sel":"")+'" onclick="pickExam('+k+')">'+esc(o)+'</button>';
+ }).join("");
+ var dots=e.items.map(function(_,k){
+   return '<button onclick="gotoExam('+k+')" aria-label="'+(k+1)+'" style="width:30px;height:30px;border-radius:50%;font-weight:900;font-size:12px;background:'+(k===ex.cur?"#ff9a3d":ex.answers[k]>=0?"#a5e3a1":"#e3eef7")+';color:'+(k===ex.cur?"#fff":"#17324f")+'">'+(k+1)+'</button>';
+ }).join("");
+ app.innerHTML='<div class="backrow"><button class="pillbtn" onclick="goTest()">← '+S().back+'</button><h2>'+esc(names[ex.idx])+'</h2>'
+  +'<span class="timer" style="margin-left:auto">⏱ <span id="timer">'+fmtTime(ex.left)+'</span></span></div>'
+  +'<div class="lesson"><div class="side"><div class="card" style="overflow-y:auto">'
+  +'<span class="src">'+esc(item.src)+'</span>'
+  +'<p class="mut">'+(ex.cur+1)+' / '+e.items.length+' · '+answered+' '+S().answered+' · '+(DOMAINS[state.lang]||DOMAINS.en)[item.d]+'</p>'
+  +'<p style="font-size:18px"><b>'+esc(examQText(ex.idx,ex.cur))+'</b></p><div class="opts">'+opts+'</div>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">'+dots+'</div></div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
+  +(ex.cur<e.items.length-1
+     ?'<button class="nextbtn" onclick="gotoExam('+(ex.cur+1)+')">'+S().next+' →</button>'
+     :'<button class="nextbtn" onclick="gotoExam(0)">↩ 1</button>')
+  +'<button class="nextbtn" style="background:linear-gradient(135deg,#7c5cff,#38b6ff)" onclick="submitExam()">'+S().submit+'</button>'
+  +'</div></div></div>';
+}
+function pickExam(k){state.exam.answers[state.exam.cur]=k;render();}
+function gotoExam(k){state.exam.cur=k;render();}
+function submitExam(){
+ var ex=state.exam;if(!ex||ex.done)return;
+ ex.done=true;stopTimer();
+ var e=EXAMS[ex.idx],score=0;
+ e.items.forEach(function(item,k){if(ex.answers[k]===item.a)score++;});
+ ex.score=score;
+ state.history.unshift({id:e.id,score:score,total:e.items.length,pct:Math.round(score/e.items.length*100),ts:Date.now()});
+ state.history=state.history.slice(0,30);
+ saveLocal();pushProgress();
+ render();
+}
+function renderExamResult(){
+ var ex=state.exam,e=EXAMS[ex.idx],names=EXAMNAMES[state.lang]||EXAMNAMES.en;
+ var pct=Math.round(ex.score/e.items.length*100);
+ var doms=[0,1,2,3,4].map(function(d){
+   var tot=0,ok=0;
+   e.items.forEach(function(item,k){if(item.d===d){tot++;if(ex.answers[k]===item.a)ok++;}});
+   if(!tot)return "";
+   var p=Math.round(ok/tot*100);
+   return '<div class="dombar"><span>'+(DOMAINS[state.lang]||DOMAINS.en)[d]+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span>'+ok+'/'+tot+'</span></div>'
+    +'<div style="font-size:11.5px;font-weight:900;color:'+(p<60?"#c2540a":"#0c6b3f")+'">'+(p<60?"▲ "+S().weak:"● "+S().strong)+'</div>';
+ }).join("");
+ var review=e.items.map(function(item,k){
+   var ok=ex.answers[k]===item.a;
+   return '<div class="rowitem" style="align-items:flex-start"><span style="font-size:20px">'+(ok?"✅":"❌")+'</span><span style="flex:1;min-width:0">'
+    +'<span class="src">'+esc(item.src)+'</span><b>'+(k+1)+'. '+esc(examQText(ex.idx,k))+'</b>'
+    +'<span>✔ '+esc(examOpts(ex.idx,k)[item.a])+(ok?"":" · ✘ "+esc(ex.answers[k]>=0?examOpts(ex.idx,k)[ex.answers[k]]:"—"))+'</span>'
+    +'<span>'+esc(examWhyText(ex.idx,k))+'</span></span></div>';
+ }).join("");
+ app.innerHTML='<div class="backrow"><button class="pillbtn" onclick="goTest()">← '+S().test+'</button><h2>'+esc(names[ex.idx])+'</h2></div>'
+  +'<div style="flex:1;min-height:0;overflow-y:auto"><div class="card" style="text-align:center"><p class="mut">'+S().score+'</p>'
+  +'<div class="resultbig">'+ex.score+' / '+e.items.length+' · '+pct+'%</div></div>'
+  +'<div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">'+S().domainReport+'</h3>'+doms+'</div>'
+  +'<h3 style="margin:14px 0 4px">'+S().review+'</h3>'+review
+  +'<button class="nextbtn" style="margin:10px 0" onclick="startExam('+ex.idx+')">↻ '+S().again+'</button></div>';
+}
+/* ---- sheets: theory, roadmap ---- */
+function openSheet(html){document.getElementById("sheet").innerHTML=html;document.getElementById("overlay").classList.add("open");}
+function closeSheet(){document.getElementById("overlay").classList.remove("open");}
+document.getElementById("overlay").addEventListener("click",function(ev){if(ev.target===this)closeSheet();});
+function openTheory(){
+ var i=state.unit,u=UNITS[i];
+ openSheet('<h2>'+esc(title(i))+'</h2><p class="mut">'+S().standard+': '+esc(stdLabel(i))+' · '+(DOMAINS[state.lang]||DOMAINS.en)[u[1]]+'</p>'
+  +'<div class="formula">'+esc(unitText(i).formula)+'</div><p>'+esc(CONCEPT[state.lang]||CONCEPT.en)+'</p>'
+  +'<p><b>'+S().example+':</b> '+esc(unitText(i).ex)+'</p>'
+  +'<button class="nextbtn" onclick="closeSheet()">'+S().next+'</button>');
+}
+function openRoadmap(){
+ var lvNames=[S().elem+" ("+S().grades1+")",S().mid+" ("+S().grades2+")",S().high+" ("+S().grades3+")"];
+ var html='<h2>🧭 '+S().roadTitle+'</h2><p class="mut">'+S().roadSub+'</p>';
+ for(var lv=0;lv<3;lv++){
+  html+='<h3>'+lvNames[lv]+'</h3>';
+  levelUnits(lv).forEach(function(i){
+   html+='<button class="rowitem" onclick="closeSheet();state.homeLv='+lv+';openUnit('+i+')"><span style="flex:1;min-width:0"><b>'+(i%18+1)+'. '+esc(title(i))+'</b><span>'+esc(stdLabel(i))+' · '+(DOMAINS[state.lang]||DOMAINS.en)[UNITS[i][1]]+'</span></span><span class="end">'+"★★★".slice(0,starsOf(i))+"☆☆☆".slice(0,3-starsOf(i))+'</span></button>';
+  });
+ }
+ html+='<p class="mut">'+S().sourceNote+'</p><button class="nextbtn" onclick="closeSheet()">'+S().home+'</button>';
+ openSheet(html);
+}
+/* swipe between lesson steps */
+var touchX=null;
+document.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+document.addEventListener("touchend",function(e){
+ if(touchX===null||state.view.name!=="lesson")return;
+ var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+ if(Math.abs(dx)<60)return;
+ if(dx<0&&state.step<2)setStep(state.step+1);
+ if(dx>0&&state.step>0)setStep(state.step-1);
+},{passive:true});
+/* ---- Firebase sync: shared project eiken-portal-29910, own collection mathProgress ---- */
+var FB_CONFIG={apiKey:"AIzaSyDNjzEIrQonWvX6j-5iZ5NK0Lgpx4tjwjg",authDomain:"eiken-portal-29910.firebaseapp.com",projectId:"eiken-portal-29910",storageBucket:"eiken-portal-29910.firebasestorage.app",messagingSenderId:"908426292431",appId:"1:908426292431:web:5ecac5bebc8a1ba8c61bba"};
+var fbAuth=null,fbDb=null;
+try{
+ if(window.firebase){firebase.initializeApp(FB_CONFIG);fbAuth=firebase.auth();fbDb=firebase.firestore();
+  fbAuth.onAuthStateChanged(function(user){state.user=user;if(user)pullProgress();});
+ }
+}catch(e){}
+function pullProgress(){
+ if(!fbDb||!state.user)return;
+ fbDb.collection("mathProgress").doc(state.user.uid).get().then(function(doc){
+  var changed=false;
+  if(doc.exists){
+   var data=doc.data();
+   if(data.progress){
+    for(var k in data.progress){if((data.progress[k]||0)>(state.progress[k]||0))state.progress[k]=data.progress[k];}
+    changed=true;
+   }
+   if(data.examHistory&&data.examHistory.length){
+    var seen={};state.history.forEach(function(h){seen[h.ts]=1;});
+    data.examHistory.forEach(function(h){if(!seen[h.ts])state.history.push(h);});
+    state.history.sort(function(a,b){return b.ts-a.ts;});
+    state.history=state.history.slice(0,30);changed=true;
+   }
+   saveLocal();
+  }
+  if(changed){render();toast(S().synced);}
+  pushProgress();
+ }).catch(function(){});
+}
+function pushProgress(){
+ if(!fbDb||!state.user)return;
+ var payload={progress:state.progress,examHistory:state.history.slice(0,30),updatedAt:Date.now()};
+ fbDb.collection("mathProgress").doc(state.user.uid).set(payload,{merge:true}).catch(function(){});
+}
+document.documentElement.lang=state.lang;
+render();
+try{
+ var _all=JSON.parse(localStorage.getItem(LS_PORTAL_PROG)||"{}")||{};
+ var _m=_all.math,_done=UNITS.filter(function(_,i){return starsOf(i)>0;}).length;
+ if(!_m||_m.done!==_done||_m.total!==54||_m.stars!==totalStars())writePortalSummary();
+}catch(e){writePortalSummary();}
+</script>
+</body>
+</html>
