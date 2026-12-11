@@ -489,6 +489,12 @@ h1,h2,h3{font-family:"Nunito","Nunito","Hiragino Maru Gothic ProN","Microsoft Ya
 .exam-tile-head b{font-size:19px;line-height:1.15}
 .exam-tile-head small{font-weight:800;color:var(--muted);font-size:13.5px;line-height:1.3}
 .exam-best{font-weight:900;margin-top:9px;color:#7c3aed}
+.exam-sets-label{font-weight:900;margin-top:12px;color:var(--ink);font-size:14.5px}
+.exam-sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
+.exam-set-btn{border:2.5px solid var(--line);border-radius:16px;background:#fff;padding:9px 8px;font-weight:900;font-size:14px;line-height:1.3;box-shadow:0 3px 0 var(--line);text-align:center}
+.exam-set-btn small{display:block;font-weight:800;color:var(--muted);font-size:12px}
+.exam-set-btn.done{background:#e6f9ec}
+.exam-set-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .exam-tile .cta-btn{margin-top:10px;min-height:54px;font-size:18px}
 .exam-h1{font-size:clamp(18px,5.2vw,23px) !important;line-height:1.12}
 .exam-timer{background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-weight:900;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.22);white-space:nowrap;flex:0 0 auto}
@@ -513,7 +519,7 @@ h1,h2,h3{font-family:"Nunito","Nunito","Hiragino Maru Gothic ProN","Microsoft Ya
 .exam-confirm-btns{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
 .exam-danger{background:var(--bad) !important;color:#fff !important}
 .exam-nav{display:flex;gap:9px;padding:10px 14px 15px;flex:0 0 auto}
-.exam-nav .cta-btn{min-height:56px;font-size:16.5px;padding:6px 8px;line-height:1.15}
+.exam-nav .cta-btn{min-height:56px;font-size:16.5px;padding:6px 8px;line-height:1.15;min-width:0;white-space:normal;overflow-wrap:break-word}
 .exam-nav-btn{flex:1.25}
 .exam-flag-btn{flex:1;background:rgba(255,255,255,.4);box-shadow:0 5px 0 rgba(0,0,0,.22)}
 .exam-flag-btn.on{background:linear-gradient(180deg,#ffb300,#ff7300)}
@@ -545,6 +551,7 @@ h1,h2,h3{font-family:"Nunito","Nunito","Hiragino Maru Gothic ProN","Microsoft Ya
 .rubric-btn{text-align:left;border:2.5px solid var(--line);background:var(--stage);color:var(--ink);border-radius:15px;padding:11px 14px;font-weight:800;font-size:14.5px;line-height:1.4;box-shadow:0 3px 0 var(--line)}
 .rubric-btn.on{background:var(--good);color:#fff}
 .rubric-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.exam-src{font-weight:800;font-size:12.5px;color:var(--muted);margin-top:6px}
 .exam-disclaimer{color:#fff;font-weight:800;font-size:13px;line-height:1.5;text-shadow:0 1.5px 3px rgba(0,0,0,.35);margin:2px 2px 0;flex:0 0 auto}
 .ach-exam-row{display:flex;align-items:center;gap:11px;padding:11px 4px;border-bottom:2px dashed #d7e5f2;font-weight:800}
 .ach-exam-row .a-name{flex:1;min-width:0}
@@ -2606,6 +2613,10 @@ var SPEECH_LANG=["vi-VN","en-US","zh-CN","ja-JP","ko-KR","es-ES","fr-FR","ru-RU"
 var langIdx=1, idx=0; /* default language: English (index 1); only the Portal's shared key can change this */
 var expState={}, stars={}, quizPick={}, selEl=8;
 var examBest={}; /* kind -> {pct,score,total,at} best practice-exam result */
+var examRecent={}; /* kind -> [question ids seen recently, oldest first] */
+var examHistory=[]; /* [{kind,pct,score,total,at,set}] newest last, capped */
+var examSets={}; /* "kind-setNo" -> {pct,score,total,attempts,at,lastAttemptAt} fixed-set progress */
+var EXAM_KIND_LIST=["elem","middle","regents","ap"];
 /* progress saved on this device (stars, language, current experiment) */
 var SAVE_KEY="chem-bear-lab-v1";
 /* Portal owns Settings: shared language + progress summary for all subject pages */
@@ -2628,7 +2639,7 @@ function writePortalSummary(){
 }
 var langUpdatedAt=0;
 function saveProgress(){
-  try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,langIdx:langIdx,idx:idx,langUpdatedAt:langUpdatedAt,examBest:examBest}));}catch(err){}
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,langIdx:langIdx,idx:idx,langUpdatedAt:langUpdatedAt,examBest:examBest,examRecent:examRecent,examHistory:examHistory,examSets:examSets}));}catch(err){}
   writePortalSummary();
   scheduleSync();
 }
@@ -2644,9 +2655,27 @@ function loadProgress(){
       if(typeof d.idx==="number")idx=Math.max(0,Math.min(EXPS.length-1,d.idx));
       if(typeof d.langUpdatedAt==="number")langUpdatedAt=d.langUpdatedAt;
       if(d.examBest&&typeof d.examBest==="object"){
-        ["regents","ap"].forEach(function(k){
+        EXAM_KIND_LIST.forEach(function(k){
           var b=d.examBest[k];
           if(b&&typeof b.pct==="number")examBest[k]={pct:b.pct,score:b.score||0,total:b.total||0,at:b.at||0};
+        });
+      }
+      if(d.examRecent&&typeof d.examRecent==="object"){
+        EXAM_KIND_LIST.forEach(function(k){
+          if(Array.isArray(d.examRecent[k]))
+            examRecent[k]=d.examRecent[k].filter(function(id){return typeof id==="string";}).slice(-200);
+        });
+      }
+      if(Array.isArray(d.examHistory)){
+        examHistory=d.examHistory.filter(function(h){
+          return h&&EXAM_KIND_LIST.indexOf(h.kind)>=0&&typeof h.pct==="number";
+        }).slice(-30);
+      }
+      if(d.examSets&&typeof d.examSets==="object"){
+        Object.keys(d.examSets).forEach(function(k){
+          var v=d.examSets[k];
+          if(v&&typeof v.pct==="number")
+            examSets[k]={pct:v.pct,score:v.score||0,total:v.total||0,attempts:v.attempts||1,at:v.at||0,lastAttemptAt:v.lastAttemptAt||0};
         });
       }
     }
@@ -2758,7 +2787,6 @@ function nextTarget(){
   return -1;
 }
 var UI4={
-  map:["Bản đồ","Map","地图","マップ","지도","Mapa","Carte","Карта"],
   mapBubble:["Chào bạn! Chọn một đảo, chạm vào điểm sáng để bắt đầu nhé!","Hi! Pick an island and tap the glowing spot to start!","你好！选一座岛，点发光的圆点开始吧！","やあ！島を選んで、光る丸をタップして始めよう！","안녕! 섬을 고르고 빛나는 점을 눌러 시작해요!","¡Hola! Elige una isla y toca el punto brillante para empezar.","Salut ! Choisis une île et touche le point brillant pour commencer !","Привет! Выбери остров и нажми светящуюся точку!"],
   mapDone:["Tuyệt vời! Bạn đã chinh phục cả 3 đảo!","Amazing! You conquered all 3 islands!","太棒了！你征服了全部3座岛！","すごい！3つの島すべてクリア！","대단해요! 세 섬을 모두 정복했어요!","¡Increíble! ¡Conquistaste las 3 islas!","Bravo ! Tu as conquis les 3 îles !","Потрясающе! Все 3 острова покорены!"],
   continueBtn:["Tiếp tục","Continue","继续","つづける","계속하기","Continuar","Continuer","Продолжить"],
@@ -2784,8 +2812,8 @@ var UI4={
   nextCard:["Tiếp theo →","Next →","下一张 →","次へ →","다음 →","Siguiente →","Suivant →","Далее →"],
   nextQ:["Câu tiếp theo →","Next question →","下一题 →","次の問題 →","다음 문제 →","Siguiente pregunta →","Question suivante →","Следующий вопрос →"],
   finishBtn:["Hoàn thành ★","Finish ★","完成 ★","完了 ★","완료 ★","Terminar ★","Terminer ★","Готово ★"],
-  backMap:["Về bản đồ 🗺","Back to map 🗺","回到地图 🗺","マップに戻る 🗺","지도로 돌아가기 🗺","Volver al mapa 🗺","Retour à la carte 🗺","На карту 🗺"],
-  wellDone:["Giỏi lắm! Bạn đã mở khóa bài tiếp theo trên bản đồ!","Great job! You unlocked the next level on the map!","太棒了！你在地图上解锁了下一关！","すごい！マップの次のレベルが開いたよ！","잘했어요! 지도에서 다음 단계가 열렸어요!","¡Muy bien! Desbloqueaste el siguiente nivel en el mapa.","Bravo ! Tu as débloqué le niveau suivant sur la carte !","Отлично! Следующий уровень на карте открыт!"],
+  backHome:["Về trang chủ 🏠","Back to Home 🏠","回到主页 🏠","ホームに戻る 🏠","홈으로 돌아가기 🏠","Volver a Inicio 🏠","Retour à l'accueil 🏠","На главную 🏠"],
+  wellDone:["Giỏi lắm! Bạn đã mở khóa bài tiếp theo ở trang chủ!","Great job! You unlocked the next level on Home!","太棒了！你在主页解锁了下一关！","すごい！ホームの次のレベルが開いたよ！","잘했어요! 홈에서 다음 단계가 열렸어요!","¡Muy bien! Desbloqueaste el siguiente nivel en Inicio.","Bravo ! Tu as débloqué le niveau suivant sur l'accueil !","Отлично! Следующий уровень на главной открыт!"],
   roadmap:["Lộ trình chương trình","Curriculum roadmap","课程路线图","カリキュラム地図","교육과정 로드맵","Ruta del programa","Parcours du programme","Учебная программа"],
   roadmapNote:["Cả 3 đảo đã full: Tiểu học đủ mạch PS1 lớp K–5 (2-PS1-1→4, 5-PS1-1→4), Trung học cơ sở đủ MS-PS1-1→6, Trung học phổ thông đủ HS-PS1-1→8 cộng phần mở rộng Chemistry/AP (mol, khí, dung dịch, redox, điện hóa, hữu cơ) theo NGSS (Mỹ). Mỗi chủ đề đều có Bài học → Thí nghiệm → Bài tập và đánh dấu Đã có.", "All three islands are complete: Elementary covers the NGSS K–5 PS1 strand (2-PS1-1→4, 5-PS1-1→4), Middle School the full MS-PS1-1→6, and High School the full HS-PS1-1→8 plus Chemistry/AP extensions (mole, gases, solutions, redox, electrochemistry, organic). Every topic has Learn → Experiment → Exercises and is marked Available.", "三个岛已完整：小学覆盖 NGSS K–5 PS1 主线（2-PS1-1→4、5-PS1-1→4），初中覆盖 MS-PS1-1→6 全主线，高中覆盖 HS-PS1-1→8 全主线加 Chemistry/AP 扩展（摩尔、气体、溶液、氧化还原、电化学、有机）。每个主题都有学习→实验→练习并标记为已开放。", "3つの島すべて完成：小学校はNGSS K–5のPS1（2-PS1-1→4、5-PS1-1→4）、中学校はMS-PS1-1→6、高校はHS-PS1-1→8にChemistry/AP発展（モル・気体・溶液・酸化還元・電気化学・有機）を加えた全範囲。各テーマに学ぶ→実験→練習があり「公開中」と表示されます。", "세 섬 모두 완성: 초등학교는 NGSS K–5 PS1(2-PS1-1→4, 5-PS1-1→4), 중학교는 MS-PS1-1→6 전체, 고등학교는 HS-PS1-1→8 전체에 Chemistry/AP 확장(몰, 기체, 용액, 산화환원, 전기화학, 유기)을 더했습니다. 모든 주제에 배우기→실험→연습이 있고 '공개 중'으로 표시됩니다.", "Las tres islas están completas: Primaria cubre la rama PS1 NGSS K–5 (2-PS1-1→4, 5-PS1-1→4), Secundaria todo MS-PS1-1→6 y Bachillerato todo HS-PS1-1→8 más extensiones Chemistry/AP (mol, gases, soluciones, redox, electroquímica, orgánica). Cada tema tiene Aprender → Experimento → Ejercicios y está marcado Disponible.", "Les trois îles sont complètes : Primaire couvre la branche PS1 du NGSS K–5 (2-PS1-1→4, 5-PS1-1→4), Collège tout MS-PS1-1→6 et Lycée tout HS-PS1-1→8 plus les extensions Chemistry/AP (mole, gaz, solutions, redox, électrochimie, organique). Chaque thème a Apprendre → Expérience → Exercices et est marqué Disponible.", "Все три острова завершены: начальная школа — линия PS1 NGSS K–5 (2-PS1-1→4, 5-PS1-1→4), средняя — вся MS-PS1-1→6, старшая — вся HS-PS1-1→8 плюс расширения Chemistry/AP (моль, газы, растворы, ОВР, электрохимия, органика). У каждой темы есть Учиться → Опыт → Задания и отметка «Доступно»."],
   comingSoon:["Sắp mở","Coming soon","即将开放","近日公開","곧 열려요","Próximamente","Bientôt","Скоро"],
@@ -3970,7 +3998,7 @@ function renderMap(){
       "<span class='n-num'>"+(levelIndex(i)+1)+"</span>"+EMOJI[e.id]+badge+"</button>"+
       "<span class='node-label lv"+e.level+(current?" current":"")+"' style='left:clamp(54px,"+NODE_POS[i][0]+"%,calc(100% - 54px));top:calc("+NODE_POS[i][1]+"% + "+(wide?30:24)+"px)'>"+Tx(e.t)+"</span>";
   }).join("");
-  var examBadge=(examBest.regents||examBest.ap)?"<span class='n-badge'>★</span>":"";
+  var examBadge=EXAM_KIND_LIST.some(function(k){return examBest[k];})?"<span class='n-badge'>★</span>":"";
   var challengeNode="<button class='node challenge' id='challengeNode' style='left:7.5%;top:88%' aria-label='"+T3("test")+" — "+T5("challenge")+"' title='"+T3("test")+" — "+T5("challenge")+"'>🏆"+examBadge+"</button>";
   var ctaTitle=target<0?T2("playAgain"):Tx(EXPS[target].t);
   var ctaHTML=(target<0?"":"<span class='cta-kicker'>▶ "+T4("continueBtn")+"</span>")+
@@ -3989,7 +4017,6 @@ function renderMap(){
     "<div class='map-foot'><div class='bear-mini'>"+bearSVG()+"</div>"+
       "<div class='bubble'>"+(target<0?T4("mapDone"):T4("mapBubble"))+
       "<button class='speak-btn' id='mapSpeak' aria-label='🔊'>"+ICON_SOUND+"</button></div>"+
-      "<button class='round-btn help' id='mapHelp' aria-label='?'>?</button>"+
     "</div>"+
     "<div class='map-cta'><button class='cta-btn map-continue"+ctaCls+"' id='mapCta'>"+ctaHTML+"</button>"+
     "<button class='cta-btn map-exam-btn' id='mapExamBtn'><span class='cta-ico' aria-hidden='true'>📝</span>"+
@@ -4005,7 +4032,6 @@ function renderMap(){
   $("mapCta").onclick=function(){openExp(target<0?0:target);};
   $("challengeNode").onclick=openExamHub;
   $("mapExamBtn").onclick=openExamHub;
-  $("mapHelp").onclick=openRoadmap;
   $("mapSpeak").onclick=function(){speak(target<0?T4("mapDone"):T4("mapBubble"));};
 }
 var lastMapWide=mapWide(),mapResizeTimer=null;
@@ -4062,7 +4088,10 @@ function renderChrome(){
   var themeLevel=view==="exam"?3:(view==="map"?(nextTarget()<0?3:EXPS[nextTarget()].level):e.level);
   $("phone").className="phone lv"+themeLevel+(view==="map"?" mapview":"");
   $("avatarBtn").innerHTML=bearAvatarSVG();
-  $("levelPill").innerHTML=view==="exam"?("📝 "+T3("test")):(view==="map"?("🗺 "+T4("map")):("★ "+lvName(e.level)));
+  var pillText=view==="exam"?T3("test"):(view==="map"?T3("home"):lvName(e.level));
+  $("levelPill").innerHTML=(view==="exam"?"📝 ":(view==="map"?"🏠 ":"★ "))+pillText;
+  $("levelPill").setAttribute("aria-label",pillText);
+  $("levelPill").setAttribute("title",pillText);
   $("heartPill").innerHTML="<span class='heart'>♥</span>"+starCount();
   var portalLink=$("portalLink");
   if(portalLink){
@@ -4071,7 +4100,7 @@ function renderChrome(){
   }
   $("progPrev").innerHTML=ICON_L; $("progNext").innerHTML=ICON_R;
   if(view==="exam"&&exam){
-    var exTotal=EXAMS[exam.kind].qs.length,exDone=examAnsweredCount();
+    var exTotal=exam.qs.length,exDone=examAnsweredCount();
     $("progPrev").disabled=exam.submitted||exam.q===0;
     $("progNext").disabled=exam.submitted||exam.q===exTotal-1;
     $("progFill").style.width=(exam.submitted?100:(exDone/exTotal*100))+"%";
@@ -4088,7 +4117,7 @@ function renderChrome(){
   var nav=[["home",ICON_HOME,T3("home")],["exps",ICON_EXP,T3("exps")],["test",ICON_TEST,T3("test")],["ach",ICON_TROPHY,T3("achievements")]];
   $("bottomNav").innerHTML=nav.map(function(n){
     var on=(n[0]==="home"&&view==="map")||(n[0]==="exps"&&view==="card")||(n[0]==="test"&&view==="exam");
-    return "<button class='nav-item"+(on?" on":"")+"' data-nav='"+n[0]+"'"+(on?" aria-current='page'":"")+">"+n[1]+"<span>"+n[2]+"</span></button>";
+    return "<button class='nav-item"+(on?" on":"")+"' data-nav='"+n[0]+"' aria-label='"+n[2]+"' title='"+n[2]+"'"+(on?" aria-current='page'":"")+">"+n[1]+"<span>"+n[2]+"</span></button>";
   }).join("");
   Array.prototype.forEach.call($("bottomNav").children,function(b){
     b.onclick=function(){
@@ -4182,7 +4211,7 @@ function renderCard(enterFrom){
       "</div>"+
     "</article>";
   }else{
-    var actionLabel=done?(isLast?T4("backMap"):T2("nextBtn")):T4("toExercise");
+    var actionLabel=done?(isLast?T4("backHome"):T2("nextBtn")):T4("toExercise");
     html="<article class='card' id='card'>"+
       "<div class='play-head'>"+
         "<button class='round-btn' id='backBtn' aria-label='"+T3("backCover")+"' title='"+T3("backCover")+"'>‹</button>"+
@@ -4200,7 +4229,7 @@ function renderCard(enterFrom){
         "<div class='stage' id='stage'></div>"+
         "<div class='controls' id='controls'>"+controlsHTML(e,s)+"</div>"+
       "</div>"+
-      "<div class='play-cta'><button class='cta-btn"+(done?" done":"")+"' id='actionBtn'>"+actionLabel+"</button></div>"+
+      "<div class='play-cta'><button class='cta-btn"+(done?" done":"")+"' id='actionBtn' aria-label='"+actionLabel+"' title='"+actionLabel+"'>"+actionLabel+"</button></div>"+
     "</article>";
   }
   $("deck").innerHTML=html;
@@ -4285,7 +4314,7 @@ function exerciseHTML(e){
       "</div></div>"+
       "<div class='ex-cta'>"+
         (nt>=0?"<button class='cta-btn done' id='exNextExp'>"+T2("nextBtn")+"</button>":"")+
-        "<button class='cta-btn' id='exToMap'>"+T4("backMap")+"</button>"+
+        "<button class='cta-btn' id='exToHome' aria-label='"+T4("backHome")+"' title='"+T4("backHome")+"'>"+T4("backHome")+"</button>"+
       "</div></article>";
   }
   var q=qs[st.q];
@@ -4385,7 +4414,7 @@ function wireCard(e,s){
     if(st.q>=qs.length){
       var nt=nextTarget();
       if(nt>=0)$("exNextExp").onclick=function(){openExp(nt);};
-      $("exToMap").onclick=showMap;
+      $("exToHome").onclick=showMap;
     }else{
       Array.prototype.forEach.call(document.querySelectorAll("[data-exopt]"),function(b){
         b.onclick=function(){
@@ -4589,44 +4618,9 @@ function openInfo(){
     "<div class='info-box'><h3>🏠 "+T4("lifeTitle")+"</h3><p>"+Tx(L.life)+"</p></div>"+
     "<div class='info-box'><h3>⚠️ "+T4("mythTitle")+"</h3><p>"+Tx(L.myth)+"</p></div>"+
     "<div class='info-box'><h3>❓ "+T4("thinkTitle")+"</h3><p>"+Tx(L.think)+"</p></div>"+
-    "<div class='info-box safety-box'><h3>⚠ "+T("safety")+"</h3><p>"+T(e.safety==="kid"?"safetyKid":"safetyVirtual")+"</p></div>"+
-    "<button class='cta-btn secondary' id='infoRoadBtn'>🗺 "+T4("roadmap")+"</button>";
+    "<div class='info-box safety-box'><h3>⚠ "+T("safety")+"</h3><p>"+T(e.safety==="kid"?"safetyKid":"safetyVirtual")+"</p></div>";
   wireClose($("infoSheet"));
-  $("infoRoadBtn").onclick=function(){closeSheets();openRoadmap();};
   $("infoWrap").classList.add("show");
-}
-function openRoadmap(){
-  var grad={1:"linear-gradient(180deg,#22c55e,#0da35a)",2:"linear-gradient(180deg,#a855f7,#7c3aed)",3:"linear-gradient(180deg,#ff8a3d,#f06400)"};
-  $("menuSheet").innerHTML=sheetHead("🗺 "+T4("roadmap"))+
-    "<p style='margin:0;font-weight:800;color:var(--muted);line-height:1.5'>"+T4("roadmapNote")+"</p>"+
-    ROADMAP.map(function(sec){
-      return "<div class='road-level'><div class='road-head' style='background:"+grad[sec.level]+"'>"+
-        "<span class='p-num'>"+sec.level+"</span><span><b>"+lvName(sec.level)+"</b>"+
-        "<small>"+T4("island"+sec.level)+" · "+lvGrades(sec.level)+" · US "+US_SHORT[sec.level-1]+"</small></span></div>"+
-        sec.topics.map(function(tp){
-          if(tp.exp){
-            var ico=tp.exp==="periodic"?"🧩":EMOJI[tp.exp];
-            var star=(tp.exp!=="periodic"&&stars[tp.exp])?" ★":"";
-            return "<button class='road-row avail' data-road='"+tp.exp+"'><span class='r-ico'>"+ico+"</span>"+
-              "<span class='r-name'>"+Tx(tp.t)+star+(tp.code?"<span class='r-code'>"+tp.code+" · "+T4("roadAssess")+"</span>":"")+"</span><span class='r-tag'>✓ "+T4("available")+"</span></button>";
-          }
-          return "<div class='road-row soon'><span class='r-ico'>🔒</span>"+
-            "<span class='r-name'>"+Tx(tp.t)+"</span><span class='r-tag'>"+T4("comingSoon")+"</span></div>";
-        }).join("")+"</div>";
-    }).join("");
-  wireClose($("menuSheet"));
-  Array.prototype.forEach.call($("menuSheet").querySelectorAll("[data-road]"),function(b){
-    b.onclick=function(){
-      var id=b.getAttribute("data-road");
-      closeSheets();
-      if(id==="periodic")openPeriodic();
-      else{
-        var i=expIndexById(id);
-        if(isUnlocked(i))openExp(i);else openLocked(i);
-      }
-    };
-  });
-  $("menuWrap").classList.add("show");
 }
 function confetti(){
   var card=$("card");if(!card)return;
@@ -4652,8 +4646,7 @@ function openExpList(){
         "<span class='t-meta'>"+lvName(e.level)+" · "+T3("expLabel")+" "+(levelIndex(i)+1)+"&nbsp;/&nbsp;"+levelCount(e.level)+(stars[e.id]?" · ★":"")+"</span>"+
       "</button>";
     }).join("")+"</div>"+
-    "<button class='cta-btn secondary' id='ptOpenBtn'>🧩 "+T("periodic")+"</button>"+
-    "<button class='cta-btn' id='roadOpenBtn' style='background:linear-gradient(180deg,#22c55e,#0da35a)'>🗺 "+T4("roadmap")+"</button>";
+    "<button class='cta-btn secondary' id='ptOpenBtn'>🧩 "+T("periodic")+"</button>";
   wireClose($("menuSheet"));
   Array.prototype.forEach.call($("menuSheet").querySelectorAll("[data-exp]"),function(b){
     b.onclick=function(){
@@ -4663,7 +4656,6 @@ function openExpList(){
     };
   });
   $("ptOpenBtn").onclick=function(){closeSheets();openPeriodic();};
-  $("roadOpenBtn").onclick=function(){closeSheets();openRoadmap();};
   $("menuWrap").classList.add("show");
 }
 function openAchievements(){
@@ -4677,20 +4669,18 @@ function openAchievements(){
         "<span class='a-name'>"+Tx(e.t)+"<br><small style='color:var(--muted)'>"+lvName(e.level)+" · "+lvGrades(e.level)+" · "+T3("expLabel")+" "+(levelIndex(i)+1)+"&nbsp;/&nbsp;"+levelCount(e.level)+(isUnlocked(i)?"":" · 🔒")+"</small></span>"+
         "<span class='a-star'>★</span></div>";
     }).join("")+
-    "<div class='settings-label' style='margin-top:18px'>📝 "+T3("test")+" · "+T5("examTitle")+" · "+lvName(3)+"</div>"+
-    ["regents","ap"].map(function(kind){
+    "<div class='settings-label' style='margin-top:18px'>📝 "+T3("test")+" · "+T5("examTitle")+"</div>"+
+    EXAM_KINDS.map(function(kind){
       return "<div class='ach-exam-row'><span class='a-emoji'>"+EXAMS[kind].icon+"</span>"+
-        "<span class='a-name'>"+T5(EXAMS[kind].nameKey)+"<br><small style='color:var(--muted)'>"+examBestText(kind)+"</small></span>"+
+        "<span class='a-name'>"+examKindName(kind)+"<br><small style='color:var(--muted)'>"+examBestText(kind)+"</small></span>"+
         "<button class='bucket-btn' data-ach-exam='"+kind+"'>"+((exam&&!exam.submitted&&exam.kind===kind)?T5("resume"):T5("start"))+"</button></div>";
     }).join("")+
-    "<button class='cta-btn secondary' id='achPtBtn'>🧩 "+T("periodic")+"</button>"+ 
-    "<button class='cta-btn' id='achRoadBtn' style='background:linear-gradient(180deg,#22c55e,#0da35a)'>🗺 "+T4("roadmap")+"</button>";
+    "<button class='cta-btn secondary' id='achPtBtn'>🧩 "+T("periodic")+"</button>";
   wireClose($("menuSheet"));
   Array.prototype.forEach.call($("menuSheet").querySelectorAll("[data-ach-exam]"),function(b){
     b.onclick=function(){closeSheets();startExam(b.getAttribute("data-ach-exam"));};
   });
   $("achPtBtn").onclick=function(){closeSheets();openPeriodic();};
-  $("achRoadBtn").onclick=function(){closeSheets();openRoadmap();};
   $("menuWrap").classList.add("show");
 }
 
@@ -4724,10 +4714,36 @@ function mergeRemote(d){
     EXPS.forEach(function(e){if(d.stars[e.id])stars[e.id]=true;});
   }
   if(d.examBest&&typeof d.examBest==="object"){
-    ["regents","ap"].forEach(function(k){
+    EXAM_KIND_LIST.forEach(function(k){
       var b=d.examBest[k];
       if(b&&typeof b.pct==="number"&&(!examBest[k]||b.pct>examBest[k].pct))
         examBest[k]={pct:b.pct,score:b.score||0,total:b.total||0,at:b.at||0};
+    });
+  }
+  if(d.examRecent&&typeof d.examRecent==="object"){
+    EXAM_KIND_LIST.forEach(function(k){
+      if(Array.isArray(d.examRecent[k])){
+        var merged=(examRecent[k]||[]).slice();
+        d.examRecent[k].forEach(function(id){if(typeof id==="string"&&merged.indexOf(id)<0)merged.push(id);});
+        examRecent[k]=merged.slice(-200);
+      }
+    });
+  }
+  if(Array.isArray(d.examHistory)){
+    var seen={};examHistory.forEach(function(h){seen[h.kind+"@"+h.at]=true;});
+    d.examHistory.forEach(function(h){
+      if(h&&EXAM_KIND_LIST.indexOf(h.kind)>=0&&typeof h.pct==="number"&&!seen[h.kind+"@"+h.at])
+        examHistory.push({kind:h.kind,pct:h.pct,score:h.score||0,total:h.total||0,at:h.at||0,set:h.set||0});
+    });
+    examHistory.sort(function(a,b){return a.at-b.at;});
+    examHistory=examHistory.slice(-30);
+  }
+  if(d.examSets&&typeof d.examSets==="object"){
+    Object.keys(d.examSets).forEach(function(k){
+      var v=d.examSets[k],cur=examSets[k];
+      if(v&&typeof v.pct==="number"&&(!cur||v.pct>cur.pct||(v.attempts||0)>(cur.attempts||0)))
+        examSets[k]={pct:Math.max(v.pct,cur?cur.pct:0),score:v.score||0,total:v.total||0,
+          attempts:Math.max(v.attempts||1,cur?cur.attempts:0),at:v.at||0,lastAttemptAt:v.lastAttemptAt||0};
     });
   }
   /* Language is NOT taken from the cloud: only the Portal's shared
@@ -4737,7 +4753,7 @@ function pushSync(){
   if(!fbReady||!fbUser||syncBusy)return Promise.resolve();
   syncBusy=true;setSyncState("syncing");
   return syncDocRef().set({
-    stars:stars,langIdx:langIdx,langUpdatedAt:langUpdatedAt,idx:idx,examBest:examBest,
+    stars:stars,langIdx:langIdx,langUpdatedAt:langUpdatedAt,idx:idx,examBest:examBest,examRecent:examRecent,examHistory:examHistory,examSets:examSets,
     app:"chemistry",updatedAt:Date.now()
   },{merge:true}).then(function(){
     syncBusy=false;lastSyncAt=Date.now();setSyncState("synced");
@@ -4750,7 +4766,7 @@ function pullMergePush(){
   setSyncState("syncing");
   return syncDocRef().get().then(function(snap){
     if(snap.exists)mergeRemote(snap.data());
-    try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,langIdx:langIdx,idx:idx,langUpdatedAt:langUpdatedAt,examBest:examBest}));}catch(err){}
+    try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,langIdx:langIdx,idx:idx,langUpdatedAt:langUpdatedAt,examBest:examBest,examRecent:examRecent,examHistory:examHistory,examSets:examSets}));}catch(err){}
     renderChrome();renderCard();
     return pushSync();
   }).catch(function(err){setSyncState("error",err);});
@@ -4801,12 +4817,12 @@ function openPeriodic(){
 
 /* ================= Thi thử cấp 3: Regents-style & AP-style (đề mô phỏng tự soạn) ================= */
 var UI5={
-  examTitle:["Thi thử cấp 3","High-school practice exams","高中模拟考试","高校模擬試験","고등학교 모의고사","Exámenes de práctica","Examens d'entraînement","Пробные экзамены"],
-  challenge:["Thử thách cuối đảo","Island final challenge","海岛终极挑战","島の最終チャレンジ","섬 최종 도전","Desafío final de la isla","Défi final de l'île","Финальный вызов острова"],
+  examTitle:["Bài kiểm tra","Practice tests","练习测试","練習テスト","연습 테스트","Pruebas de práctica","Tests d'entraînement","Пробные тесты"],
+  challenge:["Thử thách kiểm tra","Test challenge","测试挑战","テストチャレンジ","테스트 도전","Desafío de prueba","Défi test","Тестовый вызов"],
   challengeShort:["Kiểm tra","Test","测试","テスト","테스트","Prueba","Test","Тест"],
-  disclaimer:["Đề mô phỏng tự soạn theo dạng Regents Chemistry (New York) và AP Chemistry — không phải đề chính thức của NYSED hay College Board, không sao chép đề thật.","Original practice exams in the style of Regents Chemistry (New York) and AP Chemistry — not official NYSED or College Board exams, and no real exam questions are copied.","按纽约 Regents Chemistry 与 AP Chemistry 形式自编的模拟题——不是 NYSED 或 College Board 的官方试题，未复制真题。","ニューヨーク州 Regents Chemistry と AP Chemistry の形式で作成した模擬試験です。NYSED や College Board の公式問題ではなく、実問題の複写もありません。","뉴욕 Regents Chemistry와 AP Chemistry 형식으로 자체 제작한 모의고사입니다. NYSED나 College Board의 공식 시험이 아니며 실제 문제를 복사하지 않았습니다.","Exámenes originales al estilo de Regents Chemistry (Nueva York) y AP Chemistry: no son exámenes oficiales de NYSED ni de College Board y no copian preguntas reales.","Examens originaux dans le style Regents Chemistry (New York) et AP Chemistry — ce ne sont pas des examens officiels NYSED ou College Board, aucune question réelle n'est copiée.","Оригинальные пробные экзамены в стиле Regents Chemistry (Нью-Йорк) и AP Chemistry — не официальные экзамены NYSED или College Board, реальные вопросы не скопированы."],
-  regentsName:["Kiểu Regents Chemistry","Regents Chemistry style","Regents Chemistry 型","Regents Chemistry 形式","Regents Chemistry 형식","Estilo Regents Chemistry","Style Regents Chemistry","В стиле Regents Chemistry"],
-  apName:["Kiểu AP Chemistry","AP Chemistry style","AP Chemistry 型","AP Chemistry 形式","AP Chemistry 형식","Estilo AP Chemistry","Style AP Chemistry","В стиле AP Chemistry"],
+  disclaimer:["Ngân hàng 300 câu: 233 câu Adapted chuyển thể (đổi số/bối cảnh) từ đề NY đã công bố cụ thể — mỗi câu ghi tên đề, năm và số câu gốc (NY Regents Chemistry, NY Grade 4/5/8 Science); 7 câu Original practice; 60 câu AP-style tự soạn. Đây không phải đề chính thức của NYSED hay College Board.","A 300-question bank: 233 Adapted items reworked (numbers/context changed) from specific published NY exams — each labelled with exam, year and original question number (NY Regents Chemistry, NY Grade 4/5/8 Science); 7 Original practice items; 60 original AP-style items. These are not official NYSED or College Board exams.","300题题库：233道Adapted题改编（更换数字/情境）自具体已公布的纽约州试题——每题标注考试、年份和原题号（NY Regents Chemistry、NY Grade 4/5/8 Science）；7道Original practice；60道自编AP-style。这不是NYSED或College Board的官方考试。","300問バンク：233問は公表済みNY試験の具体的な問題を改変（数値・文脈変更）したAdaptedで、各問に試験名・年・元の問題番号を表示（NY Regents Chemistry、NY Grade 4/5/8 Science）。Original practice 7問、AP-styleオリジナル60問。NYSEDやCollege Boardの公式試験ではありません。","300문항 은행: 233문항은 공개된 NY 시험의 구체적인 문항을 변형(숫자/맥락 변경)한 Adapted로, 각 문항에 시험명·연도·원문항 번호를 표시해요(NY Regents Chemistry, NY Grade 4/5/8 Science). Original practice 7문항, AP-style 오리지널 60문항. NYSED나 College Board 공식 시험이 아니에요.","Banco de 300 preguntas: 233 Adapted reelaboradas (números/contexto cambiados) de exámenes NY publicados concretos, cada una con examen, año y número original (NY Regents Chemistry, NY Grade 4/5/8 Science); 7 Original practice; 60 AP-style originales. No son exámenes oficiales de NYSED ni College Board.","Banque de 300 questions : 233 Adapted retravaillées (nombres/contexte changés) d'examens NY publiés précis, chacune avec examen, année et numéro d'origine (NY Regents Chemistry, NY Grade 4/5/8 Science) ; 7 Original practice ; 60 AP-style originales. Ce ne sont pas des examens officiels NYSED ou College Board.","Банк из 300 вопросов: 233 Adapted переработаны (числа/контекст изменены) из конкретных опубликованных экзаменов NY — у каждого указаны экзамен, год и номер исходного вопроса (NY Regents Chemistry, NY Grade 4/5/8 Science); 7 Original practice; 60 оригинальных AP-style. Это не официальные экзамены NYSED или College Board."],
+  regentsName:["THPT · Kiểu Regents Chemistry","High school · Regents Chemistry style","高中 · Regents Chemistry 型","高校 · Regents Chemistry 形式","고등학교 · Regents Chemistry 형식","Bachillerato · Estilo Regents Chemistry","Lycée · Style Regents Chemistry","Старшая школа · В стиле Regents Chemistry"],
+  apName:["THPT nâng cao · Kiểu AP Chemistry","Advanced high school · AP Chemistry style","高中进阶 · AP Chemistry 型","高校発展 · AP Chemistry 形式","고등학교 심화 · AP Chemistry 형식","Bachillerato avanzado · Estilo AP Chemistry","Lycée avancé · Style AP Chemistry","Углублённая старшая школа · В стиле AP Chemistry"],
   regentsDesc:["20 trắc nghiệm + 5 trả lời ngắn/tính toán · 45 phút","20 multiple choice + 5 short answer/calculation · 45 minutes","20道选择题 + 5道简答/计算 · 45分钟","選択問題20問 + 短答・計算5問 · 45分","객관식 20문항 + 단답/계산 5문항 · 45분","20 de opción múltiple + 5 cortas/de cálculo · 45 minutos","20 QCM + 5 réponses courtes/calculs · 45 minutes","20 тестовых + 5 коротких/расчётных · 45 минут"],
   apDesc:["15 trắc nghiệm mức AP + 2 tự luận FRQ · 50 phút","15 AP-level multiple choice + 2 free-response (FRQ) · 50 minutes","15道 AP 水平选择题 + 2道自由作答 FRQ · 50分钟","APレベルの選択問題15問 + 自由記述FRQ 2問 · 50分","AP 수준 객관식 15문항 + 서술형 FRQ 2문항 · 50분","15 de opción múltiple nivel AP + 2 de respuesta libre (FRQ) · 50 minutos","15 QCM niveau AP + 2 réponses libres (FRQ) · 50 minutes","15 тестовых уровня AP + 2 развёрнутых ответа (FRQ) · 50 минут"],
   examRules:["Bấm giờ như thi thật: không gợi ý, không giải thích giữa chừng. Chuyển câu qua lại thoải mái, nộp bài mới chấm điểm.","Timed like a real exam: no hints and no explanations until you submit. Move between questions freely; grading happens after submission.","像真考试一样计时：中途无提示、无讲解。可自由切换题目，交卷后才评分。","本番のように時間制限あり。途中でヒントや解説はありません。問題間を自由に移動でき、採点は提出後です。","실제 시험처럼 시간 제한이 있고 중간 힌트나 해설은 없습니다. 문항 이동은 자유롭고 채점은 제출 후 합니다.","Con tiempo como un examen real: sin pistas ni explicaciones hasta entregar. Muévete entre preguntas; se califica al entregar.","Chronométré comme un vrai examen : aucun indice ni explication avant de rendre. Navigue librement entre les questions ; correction après remise.","С ограничением времени, как на настоящем экзамене: без подсказок и объяснений до сдачи. Между вопросами можно перемещаться свободно."],
@@ -4843,10 +4859,21 @@ var UI5={
   noAnswer:["(bỏ trống)","(blank)","（空白）","（空欄）","(빈칸)","(en blanco)","(vide)","(пусто)"],
   modelAns:["Đáp án mẫu","Model answer","参考答案","模範解答","모범 답안","Respuesta modelo","Réponse modèle","Образец ответа"],
   selfCheck:["Tự chấm FRQ: chạm vào từng ý bạn đã làm đúng trong bài viết.","Self-grade the FRQ: tap each point you actually earned in your writing.","自评 FRQ：点选你在作答中真正做对的每一点。","FRQ自己採点：自分の解答で実際にできた項目をタップしよう。","FRQ 자가 채점: 내 답안에서 실제로 맞힌 항목을 눌러요.","Autocalifica el FRQ: toca cada punto que realmente lograste.","Auto-corrige le FRQ : touche chaque point réellement réussi.","Самопроверка FRQ: отметь каждый пункт, который действительно выполнил."],
-  retake:["Thi lại đề này ↺","Retake this exam ↺","重做这套题 ↺","この試験をもう一度 ↺","이 시험 다시 보기 ↺","Repetir este examen ↺","Refaire cet examen ↺","Пройти ещё раз ↺"],
-  otherExam:["Thi đề còn lại","Try the other exam","做另一套题","もう一方の試験へ","다른 시험 보기","Probar el otro examen","Essayer l'autre examen","Другой экзамен"],
+  retake:["Bộ đề ngẫu nhiên mới ↺","New random set ↺","新随机题组 ↺","新しいランダムセット ↺","새 무작위 세트 ↺","Nuevo conjunto aleatorio ↺","Nouvel ensemble aléatoire ↺","Новый случайный набор ↺"],
+  otherExam:["Chọn bài kiểm tra khác","Choose another test","选择其他测试","別のテストを選ぶ","다른 테스트 고르기","Elegir otra prueba","Choisir un autre test","Выбрать другой тест"],
   newBest:["Kỷ lục mới! 🎉","New best score! 🎉","新纪录！🎉","新記録！🎉","새 최고 기록! 🎉","¡Nuevo récord! 🎉","Nouveau record ! 🎉","Новый рекорд! 🎉"],
-  examHubNote:["Thử thách cuối đảo cấp 3 — chọn một đề để bắt đầu.","Final challenge of the high-school island — pick an exam to start.","高中海岛的终极挑战——选一套题开始吧。","高校の島の最終チャレンジ — 試験を選んで始めよう。","고등학교 섬의 최종 도전 — 시험을 골라 시작해요.","Desafío final de la isla de bachillerato: elige un examen.","Défi final de l'île du lycée — choisis un examen.","Финальный вызов острова старшей школы — выбери экзамен."]
+  examHubNote:["Ngân hàng 300 câu theo cấp/chủ đề: thi Random bốc bộ mới mỗi lần, hoặc làm các bộ cố định đánh số không trùng nhau phủ kín 100% câu của cấp.","A 300-question bank by level and topic: take a fresh Random draw every attempt, or work through numbered fixed sets that never overlap and cover 100% of the level's questions.","按级别/主题的300题题库：每次Random抽取新题组，或按编号做互不重叠、覆盖该级别100%题目的固定题组。","レベル・テーマ別300問バンク：毎回Randomで新しいセット、または重複なしでそのレベルの100%をカバーする番号付き固定セット。","수준/주제별 300문항 은행: 매번 Random으로 새 세트를 뽑거나, 겹치지 않고 해당 수준 100%를 커버하는 번호 고정 세트를 풀어요.","Banco de 300 preguntas por nivel y tema: sorteo Random nuevo en cada intento, o series fijas numeradas sin solaparse que cubren el 100 % del nivel.","Banque de 300 questions par niveau et thème : tirage Random nouveau à chaque essai, ou séries fixes numérotées sans chevauchement couvrant 100 % du niveau.","Банк из 300 вопросов по уровням и темам: новый Random-набор в каждой попытке или пронумерованные фиксированные наборы без пересечений, покрывающие 100% уровня."],
+  originalPractice:["Câu gốc luyện tập","Original practice","原创练习","オリジナル練習","오리지널 연습","Práctica original","Entraînement original","Оригинальная тренировка"],
+  questionsWord:["câu","questions","题","問","문항","preguntas","questions","вопросов"],
+  bankWord:["Ngân hàng","Bank","题库","バンク","은행","Banco","Banque","Банк"],
+  history:["Lịch sử làm bài","Test history","做题历史","受験履歴","응시 기록","Historial de pruebas","Historique des tests","История тестов"],
+  noHistory:["Chưa có bài kiểm tra nào.","No tests taken yet.","尚未参加测试。","まだテストを受けていません。","아직 응시한 테스트가 없어요.","Aún no hay pruebas.","Aucun test pour le moment.","Тестов пока не было."],
+  randomDraw:["Bốc ngẫu nhiên, tránh lặp gần đây","Random draw, avoids recent repeats","随机抽取，避免近期重复","ランダム抽出、最近の繰り返し回避","무작위 추출, 최근 반복 회피","Sorteo aleatorio, sin repetir recientes","Tirage aléatoire, sans répétition récente","Случайный набор без недавних повторов"],
+  fixedSets:["Bộ cố định (không trùng, phủ 100%)","Fixed sets (no overlap, 100% coverage)","固定题组（不重叠，覆盖100%）","固定セット（重複なし・100%カバー）","고정 세트(겹침 없음, 100% 커버)","Series fijas (sin solapar, 100 %)","Séries fixes (sans chevauchement, 100 %)","Фиксированные наборы (без пересечений, 100%)"],
+  setWord:["Bộ","Set","题组","セット","세트","Serie","Série","Набор"],
+  setsDone:["Đã xong","Done","已完成","完了","완료","Hechas","Terminées","Готово"],
+  retakeSet:["Làm lại bộ này ↺","Retake this set ↺","重做本题组 ↺","このセットを再挑戦 ↺","이 세트 다시 하기 ↺","Repetir esta serie ↺","Refaire cette série ↺","Повторить этот набор ↺"],
+  attemptsWord:["lượt","attempts","次","回","회","intentos","essais","попыток"]
 };
 function T5(k){return UI5[k][langIdx];}
 var EXAM_TOPICS={
@@ -4861,7 +4888,21 @@ var EXAM_TOPICS={
   organic:{ngss:"HS-PS1 · AP",review:7,t:["Hóa hữu cơ cơ bản","Basic organic chemistry","有机化学基础","有機化学の基礎","기초 유기화학","Química orgánica básica","Chimie organique de base","Основы органической химии"]},
   thermo:{ngss:"HS-PS1-4",review:8,t:["Năng lượng & nhiệt","Energy & thermochemistry","能量与热化学","エネルギーと熱化学","에너지와 열화학","Energía y termoquímica","Énergie et thermochimie","Энергия и термохимия"]},
   kinetics:{ngss:"HS-PS1-5",review:8,t:["Tốc độ phản ứng","Reaction kinetics","反应速率","反応速度","반응 속도","Cinética química","Cinétique chimique","Скорость реакции"]},
-  gas:{ngss:"HS-PS1 · AP",review:11,t:["Khí & dung dịch","Gases & solutions","气体与溶液","気体と溶液","기체와 용액","Gases y disoluciones","Gaz et solutions","Газы и растворы"]}
+  gas:{ngss:"HS-PS1 · AP",review:11,t:["Khí & dung dịch","Gases & solutions","气体与溶液","気体と溶液","기체와 용액","Gases y disoluciones","Gaz et solutions","Газы и растворы"]},
+  states:{ngss:"2-PS1 · 5-PS1",review:1,t:["Trạng thái vật chất","States of matter","物态","物質の状態","물질의 상태","Estados de la materia","États de la matière","Состояния вещества"]},
+  dissolving:{ngss:"5-PS1-4",review:2,t:["Hòa tan","Dissolving","溶解","溶解","용해","Disolución","Dissolution","Растворение"]},
+  materials:{ngss:"2-PS1-1",review:4,t:["Vật liệu & tính chất","Materials & properties","材料与性质","材料と性質","재료와 성질","Materiales y propiedades","Matériaux et propriétés","Материалы и свойства"]},
+  changes:{ngss:"5-PS1-4",review:7,t:["Thay đổi vật lý/hóa học","Physical/chemical changes","物理/化学变化","物理・化学変化","물리/화학 변화","Cambios físicos/químicos","Changements physiques/chimiques","Физические/химические изменения"]},
+  mass1:{ngss:"5-PS1-2",review:11,t:["Bảo toàn khối lượng","Conservation of mass","质量守恒","質量保存","질량 보존","Conservación de la masa","Conservation de la masse","Сохранение массы"]},
+  separation:{ngss:"5-PS1-4",review:10,t:["Tách hỗn hợp","Separating mixtures","分离混合物","混合物の分離","혼합물 분리","Separar mezclas","Séparer les mélanges","Разделение смесей"]},
+  particles:{ngss:"MS-PS1-4",review:17,t:["Mô hình hạt","Particle model","粒子模型","粒のモデル","입자 모형","Modelo de partículas","Modèle de particules","Модель частиц"]},
+  classifyMatter:{ngss:"MS-PS1-1",review:19,t:["Nguyên tố/hợp chất/hỗn hợp","Element/compound/mixture","元素/化合物/混合物","元素・化合物・混合物","원소/화합물/혼합물","Elemento/compuesto/mezcla","Élément/composé/mélange","Элемент/соединение/смесь"]},
+  atomM:{ngss:"MS-PS1-1",review:15,t:["Cấu trúc nguyên tử","Atomic structure","原子结构","原子の構造","원자 구조","Estructura atómica","Structure atomique","Строение атома"]},
+  periodicM:{ngss:"MS-PS1-1",review:20,t:["Bảng tuần hoàn","Periodic table","元素周期表","周期表","주기율표","Tabla periódica","Tableau périodique","Периодическая таблица"]},
+  phM:{ngss:"MS-PS1-2",review:25,t:["Axit–bazơ & pH","Acids, bases & pH","酸碱与pH","酸・塩基とpH","산·염기와 pH","Ácidos, bases y pH","Acides, bases et pH","Кислоты, основания и pH"]},
+  balanceM:{ngss:"MS-PS1-5",review:16,t:["Cân bằng phương trình","Balancing equations","配平化学方程式","化学反応式の係数","화학 반응식 균형","Balanceo de ecuaciones","Équilibrer les équations","Уравнивание уравнений"]},
+  solutionM:{ngss:"MS-PS1-2",review:24,t:["Dung dịch","Solutions","溶液","溶液","용액","Disoluciones","Solutions","Растворы"]},
+  massM:{ngss:"MS-PS1-5",review:28,t:["Bảo toàn khối lượng","Conservation of mass","质量守恒","質量保存","질량 보존","Conservación de la masa","Conservation de la masse","Сохранение массы"]}
 };
 function MCQ(topic,q,opts,a,why){return {type:"mcq",topic:topic,q:q,opts:opts,a:a,why:why};}
 function SHORT(topic,q,ans,tol,unit,why){return {type:"short",topic:topic,q:q,ans:ans,tol:tol,unit:unit,why:why};}
@@ -5108,14 +5149,768 @@ FRQ("acidbase",
   ["(b) pH ≈ 7 kèm lý do muối trung tính","(b) pH ≈ 7 with neutral-salt reasoning","(b) pH ≈ 7 并说明中性盐理由","(b) pH ≈ 7 と中性塩の理由","(b) pH ≈ 7과 중성 염 이유","(b) pH ≈ 7 con razonamiento de sal neutra","(b) pH ≈ 7 avec raisonnement du sel neutre","(b) pH ≈ 7 с объяснением нейтральной соли"],
   ["(c) Cao hơn thật + giải thích thể tích ghi thừa","(c) Higher than true + over-recorded volume explained","(c) 比真实值高 + 说明体积记录偏大","(c) 真の値より高い + 体積の記録過大の説明","(c) 실제보다 높음 + 부피 과다 기록 설명","(c) Mayor que la real + volumen sobre-registrado explicado","(c) Plus haute que la vraie + volume surestimé expliqué","(c) Выше истинной + объяснение завышенного объёма"]])
 ];
-var EXAMS={
-  regents:{qs:REGENTS_QS,minutes:45,nameKey:"regentsName",descKey:"regentsDesc",icon:"🗽",short:"Regents"},
-  ap:{qs:AP_QS,minutes:50,nameKey:"apName",descKey:"apDesc",icon:"🎓",short:"AP"}
+/* ================= Ngân hàng Test Hóa: 300 câu theo cấp/chủ đề =================
+   Nguồn (kiểm chứng từng họ câu trong PDF chính thức nysedregents.org):
+   233 câu Adapted chuyển thể đổi số/bối cảnh từ đề NY đã công bố cụ thể
+   (Regents Chemistry Jan/Jun/Aug 2017-2024; Grade 4/5/8 Science), mỗi câu
+   ghi tên đề + năm + số câu gốc ở SRC_RANGES/SRC_ORIG bên dưới; 7 câu
+   Original practice không có nguồn cụ thể; 60 câu cấp AP ghi AP-style. */
+var W={
+ solid:["Chất rắn","Solid","固体","固体","고체","Sólido","Solide","Твёрдое"],
+ liquid:["Chất lỏng","Liquid","液体","液体","액체","Líquido","Liquide","Жидкое"],
+ gas:["Chất khí","Gas","气体","気体","기체","Gas","Gaz","Газ"],
+ plasma:["Plasma","Plasma","等离子体","プラズマ","플라즈마","Plasma","Plasma","Плазма"],
+ dissolves:["Tan trong nước","Dissolves in water","溶于水","水に溶ける","물에 녹아요","Se disuelve en agua","Se dissout dans l'eau","Растворяется в воде"],
+ notDissolve:["Không tan trong nước","Does not dissolve in water","不溶于水","水に溶けない","물에 녹지 않아요","No se disuelve en agua","Ne se dissout pas dans l'eau","Не растворяется в воде"],
+ melts:["Nóng chảy","Melts","熔化","溶ける（融解）","녹아요(융해)","Se funde","Fond","Плавится"],
+ evaporates:["Bay hơi","Evaporates","蒸发","蒸発する","증발해요","Se evapora","S'évapore","Испаряется"],
+ physical:["Thay đổi vật lý","Physical change","物理变化","物理変化","물리 변화","Cambio físico","Changement physique","Физическое изменение"],
+ chemical:["Thay đổi hóa học (chất mới)","Chemical change (new substance)","化学变化（新物质）","化学変化（新しい物質）","화학 변화(새 물질)","Cambio químico (sustancia nueva)","Changement chimique (nouvelle substance)","Химическое изменение (новое вещество)"],
+ element:["Nguyên tố","Element","元素","元素","원소","Elemento","Élément","Элемент"],
+ compound:["Hợp chất","Compound","化合物","化合物","화합물","Compuesto","Composé","Соединение"],
+ mixture:["Hỗn hợp","Mixture","混合物","混合物","혼합물","Mezcla","Mélange","Смесь"],
+ metal:["Kim loại","Metal","金属","金属","금속","Metal","Métal","Металл"],
+ nonmetal:["Phi kim","Nonmetal","非金属","非金属","비금속","No metal","Non-métal","Неметалл"],
+ metalloid:["Á kim","Metalloid","类金属","半金属","준금속","Metaloide","Métalloïde","Металлоид"],
+ acid:["Axit","Acidic","酸性","酸性","산성","Ácido","Acide","Кислотный"],
+ neutral:["Trung tính","Neutral","中性","中性","중성","Neutro","Neutre","Нейтральный"],
+ base:["Bazơ (kiềm)","Basic (alkaline)","碱性","塩基性","염기성","Básico (alcalino)","Basique (alcalin)","Щелочной"],
+ melting:["Nóng chảy","Melting","熔化","融解","융해","Fusión","Fusion","Плавление"],
+ freezing:["Đông đặc","Freezing","凝固","凝固","응고","Congelación","Congélation","Замерзание"],
+ evaporation:["Bay hơi","Evaporation","蒸发","蒸発","증발","Evaporación","Évaporation","Испарение"],
+ condensation:["Ngưng tụ","Condensation","凝结","凝結","응결","Condensación","Condensation","Конденсация"],
+ filter:["Lọc bằng giấy lọc/rây","Filter with paper or a strainer","用滤纸或筛子过滤","ろ紙やふるいでこす","거름종이나 체로 거르기","Filtrar con papel o colador","Filtrer avec papier ou passoire","Фильтровать бумагой или ситом"],
+ magnet:["Dùng nam châm","Use a magnet","用磁铁","磁石を使う","자석 사용","Usar un imán","Utiliser un aimant","Использовать магнит"],
+ evapTool:["Đun bay hơi nước","Evaporate the water","蒸发水分","水を蒸発させる","물을 증발시키기","Evaporar el agua","Évaporer l'eau","Выпарить воду"],
+ tweezers:["Gắp bằng nhíp","Pick out with tweezers","用镊子夹出","ピンセットで取る","핀셋으로 집어내기","Sacar con pinzas","Retirer à la pince","Вынуть пинцетом"],
+ plastic:["Nhựa","Plastic","塑料","プラスチック","플라스틱","Plástico","Plastique","Пластик"],
+ glass:["Thủy tinh","Glass","玻璃","ガラス","유리","Vidrio","Verre","Стекло"],
+ metalMat:["Kim loại","Metal","金属","金属","금속","Metal","Métal","Металл"],
+ cotton:["Bông/vải thấm","Cotton/absorbent cloth","棉/吸水布","綿・吸水性の布","솜/흡수 천","Algodón/tela absorbente","Coton/tissu absorbant","Хлопок/впитывающая ткань"],
+ rubber:["Cao su","Rubber","橡胶","ゴム","고무","Caucho","Caoutchouc","Резина"],
+ wood:["Gỗ","Wood","木材","木","나무","Madera","Bois","Дерево"],
+ paper:["Giấy","Paper","纸","紙","종이","Papel","Papier","Бумага"],
+ steel:["Thép","Steel","钢","鋼","강철","Acero","Acier","Сталь"],
+ hotter:["Nước nóng hơn","Hotter water","更热的水","より熱い水","더 뜨거운 물","Agua más caliente","Eau plus chaude","Более горячая вода"],
+ colder:["Nước lạnh hơn","Colder water","更冷的水","より冷たい水","더 차가운 물","Agua más fría","Eau plus froide","Более холодная вода"],
+ stirring:["Khuấy đều","Stirring","搅拌","かき混ぜる","젓기","Remover","Remuer","Перемешивание"],
+ smallGrains:["Hạt nhỏ/mịn hơn","Smaller/finer grains","更小的颗粒","より小さい粒","더 작은 알갱이","Granos más pequeños","Grains plus petits","Более мелкие крупинки"],
+ bigChunks:["Cục to hơn","Bigger chunks","更大的块","より大きな塊","더 큰 덩어리","Trozos más grandes","Plus gros morceaux","Более крупные куски"],
+ faster:["Nhanh hơn","Faster","更快","速くなる","빨라져요","Más rápido","Plus vite","Быстрее"],
+ slower:["Chậm hơn","Slower","更慢","遅くなる","느려져요","Más lento","Plus lentement","Медленнее"],
+ same:["Không đổi","No change","不变","変わらない","변하지 않아요","Sin cambio","Aucun changement","Без изменений"],
+ stops:["Dừng hẳn","Stops completely","完全停止","完全に止まる","완전히 멈춰요","Se detiene por completo","S'arrête complètement","Полностью останавливается"],
+ ionic:["Liên kết ion","Ionic bond","离子键","イオン結合","이온 결합","Enlace iónico","Liaison ionique","Ионная связь"],
+ covalent:["Liên kết cộng hóa trị","Covalent bond","共价键","共有結合","공유 결합","Enlace covalente","Liaison covalente","Ковалентная связь"],
+ metallic:["Liên kết kim loại","Metallic bond","金属键","金属結合","금속 결합","Enlace metálico","Liaison métallique","Металлическая связь"],
+ hydrogenBond:["Liên kết hiđro","Hydrogen bond","氢键","水素結合","수소 결합","Puente de hidrógeno","Liaison hydrogène","Водородная связь"],
+ increases:["Tăng","Increases","增大","増える","증가해요","Aumenta","Augmente","Увеличивается"],
+ decreases:["Giảm","Decreases","减小","減る","감소해요","Disminuye","Diminue","Уменьшается"],
+ exothermic:["Tỏa nhiệt","Exothermic","放热","発熱","발열","Exotérmica","Exothermique","Экзотермическая"],
+ endothermic:["Thu nhiệt","Endothermic","吸热","吸熱","흡열","Endotérmica","Endothermique","Эндотермическая"],
+ oxidation:["Sự oxi hóa","Oxidation","氧化","酸化","산화","Oxidación","Oxydation","Окисление"],
+ reduction:["Sự khử","Reduction","还原","還元","환원","Reducción","Réduction","Восстановление"],
+ anode:["Anot (oxi hóa)","Anode (oxidation)","阳极（氧化）","アノード（酸化）","양극(산화)","Ánodo (oxidación)","Anode (oxydation)","Анод (окисление)"],
+ cathode:["Catot (khử)","Cathode (reduction)","阴极（还原）","カソード（還元）","음극(환원)","Cátodo (reducción)","Cathode (réduction)","Катод (восстановление)"]
 };
+function WO(keys){return keys.map(function(k){return W[k];});}
+function F(arr,vals){return arr.map(function(s){return s.replace(/\{(\d+)\}/g,function(m,i){return vals[+i];});});}
+function fmtN(n){return String(Math.round(n*1000)/1000);}
+function numOpts(c,d1,d2,d3){return [fmtN(c),fmtN(c+d1),fmtN(c+d2),fmtN(c+d3)];}
+var BANK=[],bankSeq={};
+var STYLE_LABEL={elem:"Elementary science exam-style",middle:"Middle-school science exam-style",
+  regents:"Regents Chemistry exam-style",ap:"AP Chemistry exam-style"};
+function BQ(kind,topic,q,opts,a,why){
+  bankSeq[kind]=(bankSeq[kind]||0)+1;
+  BANK.push({id:kind+"-"+bankSeq[kind],kind:kind,type:"mcq",topic:topic,q:q,opts:opts,a:a,why:why,
+    srcName:STYLE_LABEL[kind],srcKind:kind==="ap"?"apstyle":"original"});
+}
+function srcLabel(q){
+  if(q.srcKind==="adapted")return q.srcName;
+  if(q.srcKind==="apstyle")return T5("originalPractice")+" · AP-style";
+  return T5("originalPractice")+" · "+q.srcName;
+}
+/* ---------- Tiểu học (70 câu) ---------- */
+(function(){
+ var Q_STATE=["Ở nhiệt độ phòng, {0} là trạng thái nào của vật chất?","At room temperature, {0} is which state of matter?","室温下，{0}属于哪种物态？","室温で{0}は物質のどの状態？","실온에서 {0}은(는) 어떤 상태인가요?","A temperatura ambiente, ¿en qué estado está {0}?","À température ambiante, {0} est dans quel état ?","При комнатной температуре {0} — это какое состояние вещества?"];
+ var WHY_STATE=["{0} giữ hình dạng/thể tích theo đúng tính chất của trạng thái này.","{0} keeps its shape/volume exactly as this state does.","{0}的形状/体积符合这一物态的性质。","{0}の形や体積はこの状態の性質どおりだよ。","{0}의 모양/부피는 이 상태의 성질과 같아요.","{0} mantiene su forma/volumen como corresponde a este estado.","{0} garde sa forme/son volume comme cet état.","{0} сохраняет форму/объём, как свойственно этому состоянию."];
+ var states=[
+  [["cục đá","an ice cube","冰块","氷","얼음 조각","un cubo de hielo","un glaçon","кубик льда"],0],
+  [["hơi nước trong không khí","water vapor in air","空气中的水蒸气","空気中の水蒸気","공기 중 수증기","el vapor de agua en el aire","la vapeur d'eau dans l'air","водяной пар в воздухе"],2],
+  [["sữa trong cốc","milk in a cup","杯中的牛奶","コップの牛乳","컵 속 우유","la leche en un vaso","le lait dans un verre","молоко в стакане"],1],
+  [["khí oxi trong bóng bay","oxygen gas in a balloon","气球中的氧气","風船の中の酸素","풍선 속 산소 기체","el oxígeno en un globo","l'oxygène dans un ballon","кислород в шарике"],2],
+  [["viên đá cuội","a pebble","小石子","小石","조약돌","una piedrita","un caillou","галька"],0],
+  [["dầu ăn trong chai","cooking oil in a bottle","瓶中的食用油","瓶の中の食用油","병 속 식용유","el aceite en una botella","l'huile dans une bouteille","масло в бутылке"],1],
+  [["khí heli trong bóng bay","helium in a balloon","气球中的氦气","風船の中のヘリウム","풍선 속 헬륨","el helio en un globo","l'hélium dans un ballon","гелий в шарике"],2],
+  [["thanh gỗ","a wooden stick","木棍","木の棒","나무 막대","un palo de madera","un bâton en bois","деревянная палочка"],0],
+  [["nước cam","orange juice","橙汁","オレンジジュース","오렌지 주스","el jugo de naranja","le jus d'orange","апельсиновый сок"],1],
+  [["khí cacbonic trong nước ngọt","carbon dioxide in soda","汽水中的二氧化碳","炭酸飲料の二酸化炭素","탄산음료 속 이산화탄소","el dióxido de carbono en el refresco","le dioxyde de carbone dans le soda","углекислый газ в газировке"],2],
+  [["cục sáp nến","a piece of candle wax","一块蜡","ろうそくのろう","양초 왁스 조각","un trozo de cera","un morceau de cire","кусок воска"],0],
+  [["mật ong","honey","蜂蜜","はちみつ","꿀","la miel","le miel","мёд"],1]];
+ states.forEach(function(it){BQ("elem","states",Q_STATE.map(function(s,i){return s.replace("{0}",it[0][i]);}),
+   WO(["solid","liquid","gas","plasma"]),it[1],WHY_STATE.map(function(s,i){return s.replace("{0}",it[0][i]);}));});
+
+ var Q_DIS=["Cho {0} vào nước và khuấy đều. Điều gì xảy ra?","Put {0} in water and stir well. What happens?","把{0}放入水中搅拌，会发生什么？","{0}を水に入れてよく混ぜるとどうなる？","{0}을(를) 물에 넣고 잘 저으면 어떻게 되나요?","Pon {0} en agua y remueve bien. ¿Qué pasa?","Mets {0} dans l'eau et remue bien. Que se passe-t-il ?","Положи {0} в воду и хорошо перемешай. Что произойдёт?"];
+ var WHY_DIS_Y=["{0} tách thành hạt cực nhỏ trộn đều trong nước.","{0} splits into tiny particles mixed evenly through the water.","{0}分散成微小颗粒均匀混在水中。","{0}は小さな粒になって水全体に均一に混ざるよ。","{0}은(는) 작은 입자로 나뉘어 물 전체에 고르게 섞여요.","{0} se divide en partículas diminutas mezcladas en el agua.","{0} se divise en minuscules particules mélangées à l'eau.","{0} делится на мелкие частицы, равномерно смешанные с водой."];
+ var WHY_DIS_N=["{0} không tách ra trong nước nên vẫn nhìn thấy riêng.","{0} does not break apart in water, so it stays visible separately.","{0}不会在水中分散，所以仍能单独看见。","{0}は水の中でばらばらにならないので、別に見えるよ。","{0}은(는) 물에서 나뉘지 않아 따로 보여요.","{0} no se deshace en el agua y sigue viéndose aparte.","{0} ne se défait pas dans l'eau et reste visible à part.","{0} не распадается в воде и остаётся виден отдельно."];
+ var dis=[
+  [["đường","sugar","糖","砂糖","설탕","azúcar","du sucre","сахар"],0],
+  [["cát","sand","沙子","砂","모래","arena","du sable","песок"],1],
+  [["muối ăn","table salt","食盐","食塩","소금","sal de mesa","du sel de table","поваренную соль"],0],
+  [["dầu ăn","cooking oil","食用油","食用油","식용유","aceite de cocina","de l'huile de cuisine","растительное масло"],1],
+  [["baking soda","baking soda","小苏打","重曹","베이킹소다","bicarbonato","du bicarbonate","пищевую соду"],0],
+  [["sỏi nhỏ","small pebbles","小石子","小石","작은 조약돌","piedritas","des cailloux","мелкую гальку"],1],
+  [["mật ong","honey","蜂蜜","はちみつ","꿀","miel","du miel","мёд"],0],
+  [["mạt sắt","iron filings","铁屑","鉄粉","철가루","limaduras de hierro","de la limaille de fer","железные опилки"],1],
+  [["giấm","vinegar","醋","酢","식초","vinagre","du vinaigre","уксус"],0],
+  [["phấn viết bảng nghiền nhỏ","crushed chalk","碾碎的粉笔","砕いたチョーク","으깬 분필","tiza triturada","de la craie écrasée","измельчённый мел"],1]];
+ dis.forEach(function(it){BQ("elem","dissolving",Q_DIS.map(function(s,i){return s.replace("{0}",it[0][i]);}),
+   WO(["dissolves","notDissolve","melts","evaporates"]),it[1],
+   (it[1]===0?WHY_DIS_Y:WHY_DIS_N).map(function(s,i){return s.replace("{0}",it[0][i]);}));});
+
+ var matQ=[
+  [["Vật liệu nào tốt nhất làm áo mưa vì không thấm nước?","Which material is best for a raincoat because it is waterproof?","哪种材料最适合做雨衣，因为它防水？","防水なのでレインコートに最適な材料は？","방수가 되어 우비에 가장 좋은 재료는?","¿Qué material es mejor para un impermeable porque no deja pasar el agua?","Quel matériau convient le mieux à un imperméable car il est imperméable ?","Какой материал лучше для дождевика, потому что не пропускает воду?"],"plastic",["paper","cotton","wood"]],
+  [["Vật liệu nào tốt nhất làm cửa sổ vì trong suốt?","Which material is best for a window because it is transparent?","哪种材料最适合做窗户，因为它透明？","透明なので窓に最適な材料は？","투명해서 창문에 가장 좋은 재료는?","¿Qué material es mejor para una ventana porque es transparente?","Quel matériau convient le mieux à une fenêtre car il est transparent ?","Какой материал лучше для окна, потому что он прозрачный?"],"glass",["wood","steel","rubber"]],
+  [["Vật liệu nào tốt nhất làm chảo vì dẫn nhiệt tốt?","Which material is best for a frying pan because it conducts heat well?","哪种材料最适合做煎锅，因为它导热好？","熱をよく伝えるのでフライパンに最適な材料は？","열을 잘 전달해 프라이팬에 가장 좋은 재료는?","¿Qué material es mejor para una sartén porque conduce bien el calor?","Quel matériau convient le mieux à une poêle car il conduit bien la chaleur ?","Какой материал лучше для сковороды, потому что хорошо проводит тепло?"],"metalMat",["plastic","wood","paper"]],
+  [["Vật liệu nào tốt nhất làm khăn tắm vì thấm nước?","Which material is best for a towel because it absorbs water?","哪种材料最适合做毛巾，因为它吸水？","水を吸うのでタオルに最適な材料は？","물을 흡수해 수건에 가장 좋은 재료는?","¿Qué material es mejor para una toalla porque absorbe agua?","Quel matériau convient le mieux à une serviette car il absorbe l'eau ?","Какой материал лучше для полотенца, потому что впитывает воду?"],"cotton",["glass","plastic","steel"]],
+  [["Vật liệu nào tốt nhất làm bóng bay vì co giãn?","Which material is best for a balloon because it stretches?","哪种材料最适合做气球，因为它有弹性？","伸びるので風船に最適な材料は？","늘어나서 풍선에 가장 좋은 재료는?","¿Qué material es mejor para un globo porque se estira?","Quel matériau convient le mieux à un ballon car il s'étire ?","Какой материал лучше для шарика, потому что тянется?"],"rubber",["glass","wood","paper"]],
+  [["Vật liệu nào tốt nhất làm cầu vì rất chắc và cứng?","Which material is best for a bridge because it is very strong and stiff?","哪种材料最适合造桥，因为它非常坚固？","とても強く硬いので橋に最適な材料は？","매우 강하고 단단해 다리에 가장 좋은 재료는?","¿Qué material es mejor para un puente porque es muy fuerte y rígido?","Quel matériau convient le mieux à un pont car il est très solide et rigide ?","Какой материал лучше для моста, потому что он очень прочный и жёсткий?"],"steel",["paper","rubber","cotton"]],
+  [["Vật liệu nào tốt nhất làm thìa khuấy trong nồi nóng mà tay cầm không nóng?","Which material is best for a spoon handle that must not get hot in a hot pot?","哪种材料最适合做热锅里不烫手的勺柄？","熱い鍋でも熱くならないスプーンの柄に最適な材料は？","뜨거운 냄비에서도 뜨거워지지 않는 숟가락 손잡이에 가장 좋은 재료는?","¿Qué material es mejor para el mango de una cuchara que no debe calentarse?","Quel matériau convient le mieux au manche d'une cuillère qui ne doit pas chauffer ?","Какой материал лучше для ручки ложки, которая не должна нагреваться?"],"wood",["metalMat","glass","steel"]],
+  [["Vật liệu nào tốt nhất làm chai nước nhẹ, khó vỡ?","Which material is best for a light water bottle that does not break easily?","哪种材料最适合做轻便不易碎的水瓶？","軽くて割れにくい水筒に最適な材料は？","가볍고 잘 깨지지 않는 물병에 가장 좋은 재료는?","¿Qué material es mejor para una botella ligera que no se rompe fácil?","Quel matériau convient le mieux à une gourde légère qui ne casse pas facilement ?","Какой материал лучше для лёгкой бутылки, которая не бьётся?"],"plastic",["glass","paper","cotton"]],
+  [["Vật liệu nào tốt nhất làm lốp xe vì bám đường và co giãn?","Which material is best for tires because it grips and stretches?","哪种材料最适合做轮胎，因为它抓地且有弹性？","グリップして伸びるのでタイヤに最適な材料は？","접지력과 탄성이 있어 타이어에 가장 좋은 재료는?","¿Qué material es mejor para neumáticos porque agarra y se estira?","Quel matériau convient le mieux aux pneus car il adhère et s'étire ?","Какой материал лучше для шин, потому что цепляется и тянется?"],"rubber",["glass","paper","wood"]],
+  [["Vật liệu nào tốt nhất viết và vẽ lên vì phẳng, nhẹ?","Which material is best to write and draw on because it is flat and light?","哪种材料最适合书写绘画，因为它平整轻便？","平らで軽いので書いたり描いたりするのに最適な材料は？","평평하고 가벼워 쓰고 그리기에 가장 좋은 재료는?","¿Qué material es mejor para escribir y dibujar porque es plano y ligero?","Quel matériau convient le mieux pour écrire et dessiner car il est plat et léger ?","Какой материал лучше для письма и рисования, потому что он плоский и лёгкий?"],"paper",["steel","glass","rubber"]]];
+ var WHY_MAT=["Tính chất của vật liệu này phù hợp nhất với công việc đó.","This material's property fits the job best.","这种材料的性质最适合这项用途。","この材料の性質がその仕事に一番合っているよ。","이 재료의 성질이 그 일에 가장 잘 맞아요.","La propiedad de este material es la que mejor encaja.","La propriété de ce matériau convient le mieux.","Свойство этого материала лучше всего подходит для задачи."];
+ matQ.forEach(function(it){BQ("elem","materials",it[0],WO([it[1]].concat(it[2])),0,WHY_MAT);});
+
+ var chgQ=[
+  [["Đá trong cốc nước ấm dần thành nước lỏng. Đó là quá trình nào?","Ice in a warm drink slowly becomes liquid water. Which process is this?","温饮料中的冰慢慢变成液态水，这是哪种过程？","温かい飲み物の中の氷が液体の水になるのはどの過程？","따뜻한 음료 속 얼음이 액체 물이 되는 과정은?","El hielo en una bebida tibia se vuelve agua líquida. ¿Qué proceso es?","La glace dans une boisson tiède devient de l'eau liquide. Quel processus ?","Лёд в тёплом напитке становится жидкой водой. Какой это процесс?"],0],
+  [["Nước trong ấm đun sôi thành hơi bay lên. Đó là quá trình nào?","Water in a boiling kettle turns into rising vapor. Which process is this?","水壶中沸腾的水变成上升的水汽，这是哪种过程？","沸騰したやかんの水が蒸気になるのはどの過程？","끓는 주전자의 물이 수증기가 되는 과정은?","El agua hirviendo se convierte en vapor que sube. ¿Qué proceso es?","L'eau bouillante devient de la vapeur qui monte. Quel processus ?","Кипящая вода превращается в поднимающийся пар. Какой это процесс?"],2],
+  [["Giọt nước xuất hiện ngoài thành cốc nước đá lạnh. Đó là quá trình nào?","Droplets appear on the outside of a cold iced drink. Which process is this?","冷饮杯外壁出现水珠，这是哪种过程？","冷たい飲み物のコップの外に水滴がつくのはどの過程？","차가운 음료 컵 겉면에 물방울이 생기는 과정은?","Aparecen gotas fuera de un vaso frío. ¿Qué proceso es?","Des gouttelettes apparaissent sur un verre froid. Quel processus ?","Капли появляются снаружи холодного стакана. Какой это процесс?"],3],
+  [["Nước trong khay để tủ đông thành đá. Đó là quá trình nào?","Water in a tray in the freezer becomes ice. Which process is this?","冷冻室托盘中的水变成冰，这是哪种过程？","冷凍庫のトレーの水が氷になるのはどの過程？","냉동실 틀 속 물이 얼음이 되는 과정은?","El agua en una bandeja del congelador se vuelve hielo. ¿Qué proceso es?","L'eau dans un bac au congélateur devient de la glace. Quel processus ?","Вода в форме в морозилке становится льдом. Какой это процесс?"],1],
+  [["Sô-cô-la để ngoài nắng mềm và chảy ra. Đó là quá trình nào?","Chocolate left in the sun softens and flows. Which process is this?","放在阳光下的巧克力变软流动，这是哪种过程？","日に置いたチョコレートが柔らかく流れるのはどの過程？","햇볕에 둔 초콜릿이 부드러워져 흐르는 과정은?","El chocolate al sol se ablanda y fluye. ¿Qué proceso es?","Le chocolat au soleil ramollit et coule. Quel processus ?","Шоколад на солнце размягчается и течёт. Какой это процесс?"],0],
+  [["Vũng nước trên sân biến mất vào buổi chiều nắng. Đó là quá trình nào?","A puddle on the ground disappears on a sunny afternoon. Which process is this?","晴天下午地上的水洼消失了，这是哪种过程？","晴れた午後に水たまりが消えるのはどの過程？","맑은 오후에 물웅덩이가 사라지는 과정은?","Un charco desaparece en una tarde soleada. ¿Qué proceso es?","Une flaque disparaît un après-midi ensoleillé. Quel processus ?","Лужа исчезает солнечным днём. Какой это процесс?"],2],
+  [["Sương đọng trên lá vào buổi sáng sớm. Đó là quá trình nào?","Dew forms on leaves early in the morning. Which process is this?","清晨叶子上形成露水，这是哪种过程？","早朝、葉に露がつくのはどの過程？","이른 아침 잎에 이슬이 맺히는 과정은?","Se forma rocío en las hojas al amanecer. ¿Qué proceso es?","La rosée se forme sur les feuilles le matin. Quel processus ?","Утром на листьях образуется роса. Какой это процесс?"],3],
+  [["Bơ trong chảo nóng chảy thành chất lỏng. Đó là quá trình nào?","Butter in a hot pan becomes liquid. Which process is this?","热锅中的黄油变成液体，这是哪种过程？","熱いフライパンのバターが液体になるのはどの過程？","뜨거운 팬 속 버터가 액체가 되는 과정은?","La mantequilla en una sartén caliente se vuelve líquida. ¿Qué proceso es?","Le beurre dans une poêle chaude devient liquide. Quel processus ?","Масло на горячей сковороде становится жидким. Какой это процесс?"],0]];
+ var WHY_CHG=["Đó là tên gọi của sự chuyển trạng thái được mô tả.","That is the name of the state change described.","这正是所描述状态变化的名称。","それが説明された状態変化の名前だよ。","설명된 상태 변화의 이름이에요.","Ese es el nombre del cambio de estado descrito.","C'est le nom du changement d'état décrit.","Это название описанного изменения состояния."];
+ chgQ.forEach(function(it){BQ("elem","changes",it[0],WO(["melting","freezing","evaporation","condensation"]),it[1],WHY_CHG);});
+
+ [40,60,80,100,120,150,200,250].forEach(function(m){
+  BQ("elem","mass1",
+   F(["Một túi kín chứa {0} g đá. Đá tan hết thành nước trong túi kín. Khối lượng nước là bao nhiêu?","A sealed bag holds {0} g of ice. The ice melts completely inside the sealed bag. What is the mass of the water?","密封袋中有{0} g冰，冰在袋中完全融化，水的质量是多少？","密閉袋に{0} gの氷が入っている。袋の中で全部溶けたら水の質量は？","밀봉 봉지에 얼음 {0} g이 있어요. 봉지 안에서 다 녹으면 물의 질량은?","Una bolsa sellada tiene {0} g de hielo que se funde por completo. ¿Cuál es la masa del agua?","Un sac scellé contient {0} g de glace qui fond entièrement. Quelle est la masse de l'eau ?","В закрытом пакете {0} г льда полностью растаял. Какова масса воды?"],[m]),
+   numOpts(m,10,-10,-m).map(function(x){return x+" g";}),0,
+   F(["Trong túi kín không có gì thoát ra, khối lượng giữ nguyên {0} g.","Nothing escapes the sealed bag, so the mass stays {0} g.","密封袋中没有物质逸出，质量保持{0} g。","密閉袋から何も出ないので質量は{0} gのまま。","밀봉 봉지에서 아무것도 나가지 않아 질량은 {0} g 그대로예요.","Nada sale de la bolsa sellada: la masa sigue siendo {0} g.","Rien ne sort du sac scellé : la masse reste {0} g.","Из закрытого пакета ничего не выходит: масса остаётся {0} г."],[m]));
+ });
+
+ var sepQ=[
+  [["Tách cát ra khỏi nước tốt nhất bằng cách nào?","What is the best way to separate sand from water?","分离沙子和水的最好方法是什么？","砂と水を分ける一番よい方法は？","모래와 물을 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar arena del agua?","Quelle est la meilleure façon de séparer le sable de l'eau ?","Как лучше отделить песок от воды?"],0],
+  [["Tách mạt sắt trộn trong cát tốt nhất bằng cách nào?","What is the best way to separate iron filings mixed with sand?","分离混在沙中的铁屑的最好方法是什么？","砂に混ざった鉄粉を分ける一番よい方法は？","모래에 섞인 철가루를 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar limaduras de hierro de la arena?","Quelle est la meilleure façon de séparer la limaille de fer du sable ?","Как лучше отделить железные опилки от песка?"],1],
+  [["Lấy lại muối từ nước muối tốt nhất bằng cách nào?","What is the best way to get salt back from salt water?","从盐水中取回盐的最好方法是什么？","塩水から塩を取り戻す一番よい方法は？","소금물에서 소금을 되찾는 가장 좋은 방법은?","¿Cuál es la mejor forma de recuperar la sal del agua salada?","Quelle est la meilleure façon de récupérer le sel de l'eau salée ?","Как лучше вернуть соль из солёной воды?"],2],
+  [["Tách mì đã luộc ra khỏi nước tốt nhất bằng cách nào?","What is the best way to separate cooked pasta from water?","分离煮好的面条和水的最好方法是什么？","ゆでたパスタと水を分ける一番よい方法は？","삶은 파스타와 물을 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar la pasta cocida del agua?","Quelle est la meilleure façon de séparer les pâtes cuites de l'eau ?","Как лучше отделить варёные макароны от воды?"],0],
+  [["Tách gạo ra khỏi nước vo gạo tốt nhất bằng cách nào?","What is the best way to separate rice from rinse water?","分离大米和淘米水的最好方法是什么？","米ととぎ汁を分ける一番よい方法は？","쌀과 쌀뜨물을 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar el arroz del agua de enjuague?","Quelle est la meilleure façon de séparer le riz de l'eau de rinçage ?","Как лучше отделить рис от воды после промывки?"],0],
+  [["Tách kẹp giấy sắt ra khỏi hộp hạt đậu tốt nhất bằng cách nào?","What is the best way to separate steel paper clips from a box of beans?","从一盒豆子中分离钢回形针的最好方法是什么？","豆の箱から鋼のクリップを分ける一番よい方法は？","콩 상자에서 강철 클립을 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar clips de acero de una caja de frijoles?","Quelle est la meilleure façon de séparer des trombones en acier d'une boîte de haricots ?","Как лучше отделить стальные скрепки от коробки фасоли?"],1],
+  [["Tách bã trà ra khỏi nước trà tốt nhất bằng cách nào?","What is the best way to separate tea leaves from tea?","分离茶叶和茶水的最好方法是什么？","茶葉とお茶を分ける一番よい方法は？","찻잎과 차를 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar las hojas de té del té?","Quelle est la meilleure façon de séparer les feuilles de thé du thé ?","Как лучше отделить чайные листья от чая?"],0],
+  [["Lấy lại đường đã tan trong nước tốt nhất bằng cách nào?","What is the best way to get dissolved sugar back from water?","取回溶于水的糖的最好方法是什么？","水に溶けた砂糖を取り戻す一番よい方法は？","물에 녹은 설탕을 되찾는 가장 좋은 방법은?","¿Cuál es la mejor forma de recuperar el azúcar disuelto en agua?","Quelle est la meilleure façon de récupérer le sucre dissous dans l'eau ?","Как лучше вернуть растворённый в воде сахар?"],2],
+  [["Tách sỏi to ra khỏi cát mịn tốt nhất bằng cách nào?","What is the best way to separate large pebbles from fine sand?","分离大石子和细沙的最好方法是什么？","大きな小石と細かい砂を分ける一番よい方法は？","큰 조약돌과 고운 모래를 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar piedras grandes de arena fina?","Quelle est la meilleure façon de séparer de gros cailloux du sable fin ?","Как лучше отделить крупные камни от мелкого песка?"],0],
+  [["Tách đinh sắt rơi trong hộp gỗ vụn tốt nhất bằng cách nào?","What is the best way to separate iron nails dropped in wood shavings?","分离掉进木屑中的铁钉的最好方法是什么？","木くずに落ちた鉄の釘を分ける一番よい方法は？","나무 부스러기에 떨어진 철못을 분리하는 가장 좋은 방법은?","¿Cuál es la mejor forma de separar clavos de hierro de virutas de madera?","Quelle est la meilleure façon de séparer des clous en fer de copeaux de bois ?","Как лучше отделить железные гвозди от древесной стружки?"],1]];
+ var WHY_SEP=["Cách này dùng đúng tính chất khác nhau của hai chất trong hỗn hợp.","This uses the different property of the two substances in the mixture.","这种方法利用了混合物中两种物质的不同性质。","混合物の2つの物質の性質の違いを使う方法だよ。","혼합물 속 두 물질의 서로 다른 성질을 이용하는 방법이에요.","Esto usa la propiedad diferente de las dos sustancias.","Cela utilise la propriété différente des deux substances.","Здесь используется различное свойство двух веществ смеси."];
+ sepQ.forEach(function(it){BQ("elem","separation",it[0],WO(["filter","magnet","evapTool","tweezers"]),it[1],WHY_SEP);});
+
+ var pcQ=[
+  [["Cắt giấy thành mảnh nhỏ là thay đổi nào?","Cutting paper into small pieces is which kind of change?","把纸剪成小片是哪种变化？","紙を小さく切るのはどの変化？","종이를 작게 자르는 것은 어떤 변화인가요?","Cortar papel en trozos pequeños es un cambio…","Découper du papier en petits morceaux est un changement…","Разрезать бумагу на мелкие кусочки — какое это изменение?"],0],
+  [["Đốt gỗ thành tro và khói là thay đổi nào?","Burning wood into ash and smoke is which kind of change?","把木头烧成灰和烟是哪种变化？","木を燃やして灰と煙にするのはどの変化？","나무를 태워 재와 연기가 되는 것은 어떤 변화인가요?","Quemar madera hasta ceniza y humo es un cambio…","Brûler du bois en cendre et fumée est un changement…","Сжечь дерево в пепел и дым — какое это изменение?"],1],
+  [["Đá tan thành nước là thay đổi nào?","Ice melting into water is which kind of change?","冰融化成水是哪种变化？","氷が水に溶けるのはどの変化？","얼음이 물로 녹는 것은 어떤 변화인가요?","El hielo que se funde en agua es un cambio…","La glace qui fond en eau est un changement…","Лёд, тающий в воду, — какое это изменение?"],0],
+  [["Sắt để lâu ngoài trời gỉ sét là thay đổi nào?","Iron left outdoors rusting is which kind of change?","铁久置户外生锈是哪种变化？","外に置いた鉄がさびるのはどの変化？","밖에 둔 철이 녹스는 것은 어떤 변화인가요?","El hierro que se oxida al aire libre es un cambio…","Le fer qui rouille dehors est un changement…","Железо, ржавеющее на улице, — какое это изменение?"],1],
+  [["Hòa tan đường vào nước là thay đổi nào?","Dissolving sugar in water is which kind of change?","把糖溶于水是哪种变化？","砂糖を水に溶かすのはどの変化？","설탕을 물에 녹이는 것은 어떤 변화인가요?","Disolver azúcar en agua es un cambio…","Dissoudre du sucre dans l'eau est un changement…","Растворить сахар в воде — какое это изменение?"],0],
+  [["Trộn giấm với baking soda sủi bọt khí là thay đổi nào?","Mixing vinegar with baking soda fizzing with gas is which kind of change?","醋与小苏打混合冒气泡是哪种变化？","酢と重曹を混ぜて泡が出るのはどの変化？","식초와 베이킹소다를 섞어 거품이 나는 것은 어떤 변화인가요?","Mezclar vinagre con bicarbonato con burbujas es un cambio…","Mélanger vinaigre et bicarbonate avec des bulles est un changement…","Смешать уксус с содой с шипением — какое это изменение?"],1],
+  [["Bẻ đôi thanh phấn là thay đổi nào?","Breaking a chalk stick in half is which kind of change?","把粉笔掰成两半是哪种变化？","チョークを半分に折るのはどの変化？","분필을 반으로 부러뜨리는 것은 어떤 변화인가요?","Romper una tiza por la mitad es un cambio…","Casser une craie en deux est un changement…","Разломить мел пополам — какое это изменение?"],0],
+  [["Sữa để lâu bị chua là thay đổi nào?","Milk turning sour after a long time is which kind of change?","牛奶久置变酸是哪种变化？","長く置いた牛乳が酸っぱくなるのはどの変化？","오래 둔 우유가 시어지는 것은 어떤 변화인가요?","La leche que se agria con el tiempo es un cambio…","Le lait qui tourne avec le temps est un changement…","Молоко, скисающее со временем, — какое это изменение?"],1],
+  [["Nước bốc hơi thành hơi nước là thay đổi nào?","Water evaporating into vapor is which kind of change?","水蒸发成水蒸气是哪种变化？","水が蒸発して水蒸気になるのはどの変化？","물이 증발해 수증기가 되는 것은 어떤 변화인가요?","El agua que se evapora es un cambio…","L'eau qui s'évapore est un changement…","Вода, испаряющаяся в пар, — какое это изменение?"],0],
+  [["Nướng bánh mì thành bánh chín thơm là thay đổi nào?","Baking dough into fragrant bread is which kind of change?","把面团烤成香面包是哪种变化？","生地を焼いて香ばしいパンにするのはどの変化？","반죽을 구워 향긋한 빵이 되는 것은 어떤 변화인가요?","Hornear masa hasta pan fragante es un cambio…","Cuire la pâte en pain parfumé est un changement…","Выпечь тесто в ароматный хлеб — какое это изменение?"],1],
+  [["Nghiền đá thành bột đá là thay đổi nào?","Grinding rock into rock powder is which kind of change?","把岩石磨成石粉是哪种变化？","岩を砕いて粉にするのはどの変化？","바위를 갈아 가루로 만드는 것은 어떤 변화인가요?","Moler roca hasta polvo es un cambio…","Broyer une roche en poudre est un changement…","Размолоть камень в порошок — какое это изменение?"],0],
+  [["Pháo hoa nổ sáng rực trên trời là thay đổi nào?","Fireworks exploding brightly in the sky is which kind of change?","烟花在空中绚烂爆炸是哪种变化？","花火が空で明るく爆発するのはどの変化？","불꽃놀이가 하늘에서 밝게 터지는 것은 어떤 변화인가요?","Los fuegos artificiales que explotan son un cambio…","Les feux d'artifice qui explosent sont un changement…","Ярко взрывающийся фейерверк — какое это изменение?"],1]];
+ var WHY_PC_P=["Vẫn là chất cũ, chỉ đổi hình dạng hoặc trạng thái.","It is still the same substance, only shape or state changed.","仍是原来的物质，只是形状或状态改变。","同じ物質のままで、形や状態が変わっただけだよ。","같은 물질 그대로 모양이나 상태만 바뀌었어요.","Sigue siendo la misma sustancia; solo cambió forma o estado.","C'est toujours la même substance ; seule la forme ou l'état change.","Вещество то же, изменились только форма или состояние."];
+ var WHY_PC_C=["Đã tạo thành chất mới với tính chất khác hẳn.","A new substance with different properties has formed.","已形成性质完全不同的新物质。","性質の違う新しい物質ができたよ。","성질이 다른 새 물질이 생겼어요.","Se formó una sustancia nueva con propiedades distintas.","Une nouvelle substance aux propriétés différentes s'est formée.","Образовалось новое вещество с другими свойствами."];
+ pcQ.forEach(function(it){BQ("elem","changes",it[0],WO(["physical","chemical","melting","evaporation"]),it[1],it[1]===0?WHY_PC_P:WHY_PC_C);});
+})();
+/* ---------- Trung học cơ sở (80 câu) ---------- */
+(function(){
+ var partQ=[
+  [["Đun nóng một chất khí trong bình kín, các hạt chuyển động thế nào?","Heating a gas in a sealed container makes its particles move how?","加热密封容器中的气体，粒子运动如何变化？","密閉容器の気体を温めると粒の動きはどうなる？","밀폐 용기 속 기체를 가열하면 입자 운동은 어떻게 되나요?","Al calentar un gas en un recipiente sellado, sus partículas se mueven…","En chauffant un gaz dans un récipient scellé, ses particules bougent…","При нагревании газа в закрытом сосуде его частицы движутся…"],0],
+  [["Làm lạnh một chất lỏng, các hạt chuyển động thế nào?","Cooling a liquid makes its particles move how?","冷却液体时，粒子运动如何变化？","液体を冷やすと粒の動きはどうなる？","액체를 냉각하면 입자 운동은 어떻게 되나요?","Al enfriar un líquido, sus partículas se mueven…","En refroidissant un liquide, ses particules bougent…","При охлаждении жидкости её частицы движутся…"],1],
+  [["Ở trạng thái nào các hạt ở xa nhau nhất và chuyển động tự do nhất?","In which state are particles farthest apart and moving most freely?","哪种状态下粒子相距最远、运动最自由？","粒が最も離れて自由に動く状態は？","입자가 가장 멀리 떨어져 가장 자유롭게 움직이는 상태는?","¿En qué estado las partículas están más separadas y libres?","Dans quel état les particules sont-elles les plus éloignées et libres ?","В каком состоянии частицы дальше всего друг от друга и свободнее всего движутся?"],2],
+  [["Ở trạng thái nào các hạt rung tại chỗ theo hàng cố định?","In which state do particles vibrate in fixed positions?","哪种状态下粒子在固定位置振动？","粒が決まった位置で振動する状態は？","입자가 고정된 자리에서 진동하는 상태는?","¿En qué estado las partículas vibran en posiciones fijas?","Dans quel état les particules vibrent-elles à des positions fixes ?","В каком состоянии частицы колеблются на фиксированных местах?"],0],
+  [["Vì sao chất lỏng chảy được nhưng thể tích không đổi?","Why can a liquid flow yet keep the same volume?","为什么液体能流动但体积不变？","液体が流れるのに体積が変わらないのはなぜ？","액체는 흐르면서도 부피가 변하지 않는 이유는?","¿Por qué un líquido fluye pero mantiene su volumen?","Pourquoi un liquide coule-t-il en gardant le même volume ?","Почему жидкость течёт, но сохраняет объём?"],1],
+  [["Mùi nước hoa lan khắp phòng nhanh nhất nhờ hạt ở trạng thái nào?","Perfume smell spreads across a room fastest because its particles are in which state?","香水味迅速扩散到整个房间，是因为其粒子处于哪种状态？","香水の香りが部屋に速く広がるのは粒がどの状態だから？","향수 냄새가 방에 빨리 퍼지는 것은 입자가 어떤 상태이기 때문인가요?","El perfume se extiende rápido porque sus partículas están en estado…","Le parfum se répand vite car ses particules sont à l'état…","Запах духов быстро распространяется, потому что его частицы в каком состоянии?"],2],
+  [["Nén một chất khí vào bình nhỏ hơn dễ hơn nén chất lỏng vì sao?","Why is a gas easier to compress into a smaller container than a liquid?","为什么气体比液体更容易压缩到更小的容器中？","気体が液体より小さい容器に圧縮しやすいのはなぜ？","기체가 액체보다 작은 용기에 압축하기 쉬운 이유는?","¿Por qué un gas se comprime más fácil que un líquido?","Pourquoi un gaz se comprime-t-il plus facilement qu'un liquide ?","Почему газ легче сжать в меньший сосуд, чем жидкость?"],0],
+  [["Khi nước đá tan, các hạt nước thay đổi điều gì?","When ice melts, what changes about the water particles?","冰融化时，水粒子发生了什么变化？","氷が溶けるとき水の粒は何が変わる？","얼음이 녹을 때 물 입자는 무엇이 변하나요?","Cuando el hielo se funde, ¿qué cambia en las partículas de agua?","Quand la glace fond, qu'est-ce qui change pour les particules d'eau ?","Когда лёд тает, что меняется у частиц воды?"],1]];
+ var partOpts=[
+  WO(["faster","slower","same","stops"]),WO(["faster","slower","same","stops"]),
+  WO(["solid","liquid","gas","plasma"]),WO(["solid","liquid","gas","plasma"]),
+  [["Hạt trượt qua nhau nhưng vẫn gần nhau","Particles slide past each other but stay close","粒子相互滑动但仍靠得很近","粒が滑り合うが近くにとどまる","입자가 서로 미끄러지지만 가까이 있어요","Las partículas se deslizan pero siguen cerca","Les particules glissent les unes sur les autres en restant proches","Частицы скользят друг мимо друга, оставаясь близко"],
+   ["Hạt biến mất khi chảy","Particles disappear when flowing","粒子流动时消失","粒が流れると消える","입자가 흐르면 사라져요","Las partículas desaparecen al fluir","Les particules disparaissent en coulant","Частицы исчезают при течении"],
+   ["Hạt nở to ra","Particles grow bigger","粒子变大","粒が大きくなる","입자가 커져요","Las partículas crecen","Les particules grossissent","Частицы увеличиваются"],
+   ["Hạt ngừng chuyển động","Particles stop moving","粒子停止运动","粒が止まる","입자가 멈춰요","Las partículas se detienen","Les particules s'arrêtent","Частицы останавливаются"]],
+  WO(["solid","liquid","gas","plasma"]),
+  [["Giữa các hạt khí có nhiều khoảng trống","There is much empty space between gas particles","气体粒子之间有大量空隙","気体の粒の間には大きなすき間がある","기체 입자 사이에는 빈 공간이 많아요","Hay mucho espacio vacío entre partículas de gas","Il y a beaucoup d'espace vide entre les particules de gaz","Между частицами газа много пустого места"],
+   ["Hạt khí nhẹ hơn hạt lỏng","Gas particles are lighter than liquid particles","气体粒子比液体粒子轻","気体の粒は液体の粒より軽い","기체 입자가 액체 입자보다 가벼워요","Las partículas de gas son más ligeras","Les particules de gaz sont plus légères","Частицы газа легче частиц жидкости"],
+   ["Hạt khí không chuyển động","Gas particles do not move","气体粒子不运动","気体の粒は動かない","기체 입자는 움직이지 않아요","Las partículas de gas no se mueven","Les particules de gaz ne bougent pas","Частицы газа не движутся"],
+   ["Hạt khí dính chặt nhau","Gas particles stick tightly together","气体粒子紧紧粘在一起","気体の粒はしっかりくっつく","기체 입자가 단단히 붙어 있어요","Las partículas de gas se pegan fuerte","Les particules de gaz collent fort","Частицы газа крепко слипаются"]],
+  [["Hạt chuyển động tự do hơn, vẫn là phân tử nước","Particles move more freely, still water molecules","粒子运动更自由，仍是水分子","粒が自由に動くようになるが、水分子のまま","입자가 더 자유롭게 움직이지만 여전히 물 분자예요","Las partículas se mueven más libres, siguen siendo agua","Les particules bougent plus librement, toujours de l'eau","Частицы движутся свободнее, оставаясь молекулами воды"],
+   ["Phân tử nước biến thành phân tử khác","Water molecules turn into different molecules","水分子变成其他分子","水分子が別の分子になる","물 분자가 다른 분자로 바뀌어요","Las moléculas de agua se vuelven otras","Les molécules d'eau deviennent autres","Молекулы воды превращаются в другие"],
+   ["Hạt nước biến mất một phần","Some water particles disappear","一部分水粒子消失","水の粒の一部が消える","물 입자 일부가 사라져요","Algunas partículas desaparecen","Certaines particules disparaissent","Часть частиц исчезает"],
+   ["Hạt nước to lên gấp đôi","Water particles double in size","水粒子变大一倍","水の粒が2倍大きくなる","물 입자가 두 배 커져요","Las partículas duplican su tamaño","Les particules doublent de taille","Частицы увеличиваются вдвое"]]];
+ var WHY_PART=["Mô hình hạt giải thích đúng hiện tượng này.","The particle model explains this correctly.","粒子模型正确解释了这一现象。","粒のモデルがこの現象を正しく説明するよ。","입자 모형이 이 현상을 올바르게 설명해요.","El modelo de partículas lo explica correctamente.","Le modèle de particules l'explique correctement.","Модель частиц верно объясняет это явление."];
+ partQ.forEach(function(it,i){BQ("middle","particles",it[0],partOpts[i],it[1],WHY_PART);});
+
+ var Q_CLASS=["{0} là nguyên tố, hợp chất hay hỗn hợp?","Is {0} an element, a compound, or a mixture?","{0}是元素、化合物还是混合物？","{0}は元素・化合物・混合物のどれ？","{0}은(는) 원소, 화합물, 혼합물 중 무엇인가요?","¿{0} es un elemento, un compuesto o una mezcla?","{0} est-il un élément, un composé ou un mélange ?","{0} — это элемент, соединение или смесь?"];
+ var WHY_CLASS=["Thành phần của {0} cho thấy đúng loại chất này.","The makeup of {0} shows exactly this kind of substance.","{0}的组成正说明它属于这一类物质。","{0}の構成がこの種類の物質であることを示すよ。","{0}의 구성이 이 종류의 물질임을 보여줘요.","La composición de {0} muestra este tipo de sustancia.","La composition de {0} montre ce type de substance.","Состав вещества {0} показывает именно этот тип."];
+ var classItems=[
+  [["khí oxi (O₂)","oxygen gas (O₂)","氧气（O₂）","酸素（O₂）","산소 기체(O₂)","el oxígeno (O₂)","l'oxygène (O₂)","кислород (O₂)"],0],
+  [["nước (H₂O)","water (H₂O)","水（H₂O）","水（H₂O）","물(H₂O)","el agua (H₂O)","l'eau (H₂O)","вода (H₂O)"],1],
+  [["không khí","air","空气","空気","공기","el aire","l'air","воздух"],2],
+  [["khí cacbonic (CO₂)","carbon dioxide (CO₂)","二氧化碳（CO₂）","二酸化炭素（CO₂）","이산화탄소(CO₂)","el dióxido de carbono (CO₂)","le dioxyde de carbone (CO₂)","углекислый газ (CO₂)"],1],
+  [["sắt (Fe)","iron (Fe)","铁（Fe）","鉄（Fe）","철(Fe)","el hierro (Fe)","le fer (Fe)","железо (Fe)"],0],
+  [["nước muối","salt water","盐水","塩水","소금물","el agua salada","l'eau salée","солёная вода"],2],
+  [["muối ăn (NaCl)","table salt (NaCl)","食盐（NaCl）","食塩（NaCl）","소금(NaCl)","la sal de mesa (NaCl)","le sel de table (NaCl)","поваренная соль (NaCl)"],1],
+  [["khí heli (He)","helium (He)","氦气（He）","ヘリウム（He）","헬륨(He)","el helio (He)","l'hélium (He)","гелий (He)"],0],
+  [["salad trộn","a mixed salad","混合沙拉","ミックスサラダ","혼합 샐러드","una ensalada mixta","une salade mélangée","смешанный салат"],2],
+  [["khí metan (CH₄)","methane (CH₄)","甲烷（CH₄）","メタン（CH₄）","메탄(CH₄)","el metano (CH₄)","le méthane (CH₄)","метан (CH₄)"],1],
+  [["đồng (Cu)","copper (Cu)","铜（Cu）","銅（Cu）","구리(Cu)","el cobre (Cu)","le cuivre (Cu)","медь (Cu)"],0],
+  [["đất trồng cây","garden soil","园土","園芸用の土","정원 흙","la tierra de jardín","la terre de jardin","садовая земля"],2]];
+ classItems.forEach(function(it){BQ("middle","classifyMatter",Q_CLASS.map(function(s,i){return s.replace("{0}",it[0][i]);}),
+   WO(["element","compound","mixture","plasma"]),it[1],WHY_CLASS.map(function(s,i){return s.replace("{0}",it[0][i]);}));});
+
+ /* atom arithmetic variants */
+ [[11,12,10],[17,18,18],[8,8,10],[20,20,18],[13,14,13],[6,7,6]].forEach(function(v){
+  var p=v[0],n=v[1],e=v[2],ch=p-e;
+  BQ("middle","atomM",
+   F(["Một hạt có {0} proton, {1} neutron và {2} electron. Điện tích của hạt là bao nhiêu?","A particle has {0} protons, {1} neutrons and {2} electrons. What is its charge?","某粒子有{0}个质子、{1}个中子和{2}个电子，其电荷是多少？","陽子{0}個、中性子{1}個、電子{2}個の粒子の電荷は？","양성자 {0}개, 중성자 {1}개, 전자 {2}개인 입자의 전하는?","Una partícula tiene {0} protones, {1} neutrones y {2} electrones. ¿Cuál es su carga?","Une particule a {0} protons, {1} neutrons et {2} électrons. Quelle est sa charge ?","У частицы {0} протонов, {1} нейтронов и {2} электронов. Каков её заряд?"],[p,n,e]),
+   numOpts(ch,1,-1,2).map(function(x){return (+x>0?"+":"")+x;}),0,
+   F(["Điện tích = proton − electron = {0} − {1} = {2}.","Charge = protons − electrons = {0} − {1} = {2}.","电荷 = 质子 − 电子 = {0} − {1} = {2}。","電荷 = 陽子 − 電子 = {0} − {1} = {2}。","전하 = 양성자 − 전자 = {0} − {1} = {2}.","Carga = protones − electrones = {0} − {1} = {2}.","Charge = protons − électrons = {0} − {1} = {2}.","Заряд = протоны − электроны = {0} − {1} = {2}."],[p,e,(ch>0?"+":"")+ch]));
+ });
+ [[12,6],[23,11],[40,20],[27,13],[16,8],[35,17]].forEach(function(v){
+  var A=v[0],Z=v[1],n=A-Z;
+  BQ("middle","atomM",
+   F(["Một nguyên tử có số khối {0} và số hiệu nguyên tử {1}. Nó có bao nhiêu neutron?","An atom has mass number {0} and atomic number {1}. How many neutrons does it have?","某原子质量数为{0}，原子序数为{1}，它有多少个中子？","質量数{0}、原子番号{1}の原子の中性子は何個？","질량수 {0}, 원자번호 {1}인 원자의 중성자는 몇 개?","Un átomo tiene número másico {0} y número atómico {1}. ¿Cuántos neutrones tiene?","Un atome a un nombre de masse {0} et un numéro atomique {1}. Combien de neutrons ?","У атома массовое число {0} и атомный номер {1}. Сколько у него нейтронов?"],[A,Z]),
+   numOpts(n,1,-1,2),0,
+   F(["Neutron = số khối − số hiệu = {0} − {1} = {2}.","Neutrons = mass number − atomic number = {0} − {1} = {2}.","中子数 = 质量数 − 原子序数 = {0} − {1} = {2}。","中性子 = 質量数 − 原子番号 = {0} − {1} = {2}。","중성자 = 질량수 − 원자번호 = {0} − {1} = {2}.","Neutrones = número másico − número atómico = {0} − {1} = {2}.","Neutrons = nombre de masse − numéro atomique = {0} − {1} = {2}.","Нейтроны = массовое число − атомный номер = {0} − {1} = {2}."],[A,Z,n]));
+ });
+
+ var Q_PER=["Nguyên tố {0} thuộc loại nào trong bảng tuần hoàn?","Element {0} belongs to which group in the periodic table?","元素{0}在周期表中属于哪一类？","元素{0}は周期表でどの分類？","원소 {0}은(는) 주기율표에서 어떤 분류인가요?","¿A qué grupo pertenece el elemento {0}?","À quel groupe appartient l'élément {0} ?","К какой группе относится элемент {0}?"];
+ var WHY_PER=["Vị trí của {0} trong bảng tuần hoàn cho thấy loại này.","The position of {0} in the periodic table shows this group.","{0}在周期表中的位置说明它属于这一类。","周期表での{0}の位置がこの分類を示すよ。","주기율표에서 {0}의 위치가 이 분류를 보여줘요.","La posición de {0} en la tabla muestra este grupo.","La position de {0} dans le tableau montre ce groupe.","Положение элемента {0} в таблице показывает эту группу."];
+ [["Na",0],["O",1],["Si",2],["Fe",0],["Cl",1],["Cu",0],["B",2],["S",1],["Al",0],["Ne",1]].forEach(function(it){
+  BQ("middle","periodicM",F(Q_PER,[it[0]]),WO(["metal","nonmetal","metalloid","plasma"]),it[1],F(WHY_PER,[it[0]]));
+ });
+
+ [2,4,6,8,10,12,7,3,9,5].forEach(function(ph){
+  var a=ph<7?0:(ph===7?1:2);
+  BQ("middle","phM",
+   F(["Một dung dịch có pH = {0}. Dung dịch này có tính chất gì?","A solution has pH = {0}. What is it?","某溶液 pH = {0}，它是什么性质？","pH = {0} の溶液はどんな性質？","pH = {0}인 용액은 어떤 성질인가요?","Una disolución tiene pH = {0}. ¿Qué es?","Une solution a un pH = {0}. Qu'est-elle ?","У раствора pH = {0}. Какой он?"],[ph]),
+   WO(["acid","neutral","base","plasma"]),a,
+   F(["pH nhỏ hơn 7 là axit, bằng 7 trung tính, lớn hơn 7 là bazơ. pH = {0} thuộc nhóm này.","pH below 7 is acidic, 7 is neutral, above 7 is basic. pH = {0} fits this group.","pH小于7为酸性，等于7中性，大于7为碱性。pH = {0}属于这一组。","pHが7未満は酸性、7は中性、7より大きいと塩基性。pH = {0}はこのグループ。","pH 7 미만은 산성, 7은 중성, 7 초과는 염기성이에요. pH = {0}은 이 그룹이에요.","pH menor que 7 es ácido, 7 neutro, mayor que 7 básico. pH = {0} encaja aquí.","pH inférieur à 7 acide, 7 neutre, supérieur à 7 basique. pH = {0} est dans ce groupe.","pH ниже 7 — кислотный, 7 — нейтральный, выше 7 — щелочной. pH = {0} относится к этой группе."],[ph]));
+ });
+
+ var balQ=[
+  ["2H₂ + O₂ → ?H₂O. Hệ số trước H₂O là bao nhiêu?","2H₂ + O₂ → ?H₂O. What is the coefficient before H₂O?","2H₂ + O₂ → ?H₂O，H₂O前的系数是多少？","2H₂ + O₂ → ?H₂O、H₂Oの前の係数は？","2H₂ + O₂ → ?H₂O에서 H₂O 앞 계수는?","2H₂ + O₂ → ?H₂O. ¿Cuál es el coeficiente antes de H₂O?","2H₂ + O₂ → ?H₂O. Quel est le coefficient devant H₂O ?","2H₂ + O₂ → ?H₂O. Какой коэффициент перед H₂O?"],
+  ["CH₄ + ?O₂ → CO₂ + 2H₂O. Hệ số trước O₂ là bao nhiêu?","CH₄ + ?O₂ → CO₂ + 2H₂O. What is the coefficient before O₂?","CH₄ + ?O₂ → CO₂ + 2H₂O，O₂前的系数是多少？","CH₄ + ?O₂ → CO₂ + 2H₂O、O₂の前の係数は？","CH₄ + ?O₂ → CO₂ + 2H₂O에서 O₂ 앞 계수는?","CH₄ + ?O₂ → CO₂ + 2H₂O. ¿Cuál es el coeficiente antes de O₂?","CH₄ + ?O₂ → CO₂ + 2H₂O. Quel est le coefficient devant O₂ ?","CH₄ + ?O₂ → CO₂ + 2H₂O. Какой коэффициент перед O₂?"],
+  ["?H₂O₂ → 2H₂O + O₂. Hệ số trước H₂O₂ là bao nhiêu?","?H₂O₂ → 2H₂O + O₂. What is the coefficient before H₂O₂?","?H₂O₂ → 2H₂O + O₂，H₂O₂前的系数是多少？","?H₂O₂ → 2H₂O + O₂、H₂O₂の前の係数は？","?H₂O₂ → 2H₂O + O₂에서 H₂O₂ 앞 계수는?","?H₂O₂ → 2H₂O + O₂. ¿Cuál es el coeficiente antes de H₂O₂?","?H₂O₂ → 2H₂O + O₂. Quel est le coefficient devant H₂O₂ ?","?H₂O₂ → 2H₂O + O₂. Какой коэффициент перед H₂O₂?"],
+  ["Zn + ?HCl → ZnCl₂ + H₂. Hệ số trước HCl là bao nhiêu?","Zn + ?HCl → ZnCl₂ + H₂. What is the coefficient before HCl?","Zn + ?HCl → ZnCl₂ + H₂，HCl前的系数是多少？","Zn + ?HCl → ZnCl₂ + H₂、HClの前の係数は？","Zn + ?HCl → ZnCl₂ + H₂에서 HCl 앞 계수는?","Zn + ?HCl → ZnCl₂ + H₂. ¿Cuál es el coeficiente antes de HCl?","Zn + ?HCl → ZnCl₂ + H₂. Quel est le coefficient devant HCl ?","Zn + ?HCl → ZnCl₂ + H₂. Какой коэффициент перед HCl?"],
+  ["?Na + Cl₂ → 2NaCl. Hệ số trước Na là bao nhiêu?","?Na + Cl₂ → 2NaCl. What is the coefficient before Na?","?Na + Cl₂ → 2NaCl，Na前的系数是多少？","?Na + Cl₂ → 2NaCl、Naの前の係数は？","?Na + Cl₂ → 2NaCl에서 Na 앞 계수는?","?Na + Cl₂ → 2NaCl. ¿Cuál es el coeficiente antes de Na?","?Na + Cl₂ → 2NaCl. Quel est le coefficient devant Na ?","?Na + Cl₂ → 2NaCl. Какой коэффициент перед Na?"],
+  ["C₃H₈ + ?O₂ → 3CO₂ + 4H₂O. Hệ số trước O₂ là bao nhiêu?","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O. What is the coefficient before O₂?","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O，O₂前的系数是多少？","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O、O₂の前の係数は？","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O에서 O₂ 앞 계수는?","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O. ¿Cuál es el coeficiente antes de O₂?","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O. Quel est le coefficient devant O₂ ?","C₃H₈ + ?O₂ → 3CO₂ + 4H₂O. Какой коэффициент перед O₂?"],
+  ["?Al + 3O₂ → 2Al₂O₃. Hệ số trước Al là bao nhiêu?","?Al + 3O₂ → 2Al₂O₃. What is the coefficient before Al?","?Al + 3O₂ → 2Al₂O₃，Al前的系数是多少？","?Al + 3O₂ → 2Al₂O₃、Alの前の係数は？","?Al + 3O₂ → 2Al₂O₃에서 Al 앞 계수는?","?Al + 3O₂ → 2Al₂O₃. ¿Cuál es el coeficiente antes de Al?","?Al + 3O₂ → 2Al₂O₃. Quel est le coefficient devant Al ?","?Al + 3O₂ → 2Al₂O₃. Какой коэффициент перед Al?"],
+  ["Fe₂O₃ + ?CO → 2Fe + 3CO₂. Hệ số trước CO là bao nhiêu?","Fe₂O₃ + ?CO → 2Fe + 3CO₂. What is the coefficient before CO?","Fe₂O₃ + ?CO → 2Fe + 3CO₂，CO前的系数是多少？","Fe₂O₃ + ?CO → 2Fe + 3CO₂、COの前の係数は？","Fe₂O₃ + ?CO → 2Fe + 3CO₂에서 CO 앞 계수는?","Fe₂O₃ + ?CO → 2Fe + 3CO₂. ¿Cuál es el coeficiente antes de CO?","Fe₂O₃ + ?CO → 2Fe + 3CO₂. Quel est le coefficient devant CO ?","Fe₂O₃ + ?CO → 2Fe + 3CO₂. Какой коэффициент перед CO?"],
+  ["?NH₃ + 3O₂ → 2N₂ + 6H₂O. Hệ số trước NH₃ là bao nhiêu?","?NH₃ + 3O₂ → 2N₂ + 6H₂O. What is the coefficient before NH₃?","?NH₃ + 3O₂ → 2N₂ + 6H₂O，NH₃前的系数是多少？","?NH₃ + 3O₂ → 2N₂ + 6H₂O、NH₃の前の係数は？","?NH₃ + 3O₂ → 2N₂ + 6H₂O에서 NH₃ 앞 계수는?","?NH₃ + 3O₂ → 2N₂ + 6H₂O. ¿Cuál es el coeficiente antes de NH₃?","?NH₃ + 3O₂ → 2N₂ + 6H₂O. Quel est le coefficient devant NH₃ ?","?NH₃ + 3O₂ → 2N₂ + 6H₂O. Какой коэффициент перед NH₃?"],
+  ["CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O. Hệ số trước HCl là bao nhiêu?","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O. What is the coefficient before HCl?","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O，HCl前的系数是多少？","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O、HClの前の係数は？","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O에서 HCl 앞 계수는?","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O. ¿Cuál es el coeficiente antes de HCl?","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O. Quel est le coefficient devant HCl ?","CaCO₃ + ?HCl → CaCl₂ + CO₂ + H₂O. Какой коэффициент перед HCl?"]];
+ var balA=[2,2,2,2,2,5,4,3,4,2];
+ var WHY_BAL=["Đếm nguyên tử mỗi nguyên tố hai vế: hệ số này làm hai vế bằng nhau.","Count atoms of each element on both sides: this coefficient balances them.","数两边每种元素的原子数：这个系数使两边相等。","両辺の各元素の原子数を数えると、この係数で等しくなるよ。","양쪽 각 원소의 원자 수를 세면 이 계수에서 같아져요.","Cuenta los átomos de cada elemento: este coeficiente iguala ambos lados.","Compte les atomes de chaque élément : ce coefficient équilibre.","Посчитай атомы каждого элемента: этот коэффициент уравнивает стороны."];
+ balQ.forEach(function(q,i){BQ("middle","balanceM",q,numOpts(balA[i],1,-1,2),0,WHY_BAL);});
+
+ var solQ=[
+  [["Cách nào làm đường tan nhanh nhất trong nước?","Which makes sugar dissolve fastest in water?","哪种方法使糖在水中溶解最快？","砂糖が水に最も速く溶けるのはどれ？","설탕이 물에 가장 빨리 녹는 방법은?","¿Qué hace que el azúcar se disuelva más rápido?","Qu'est-ce qui dissout le sucre le plus vite ?","Что быстрее всего растворяет сахар в воде?"],0],
+  [["Cách nào làm muối tan chậm nhất?","Which makes salt dissolve slowest?","哪种方法使盐溶解最慢？","塩が最も遅く溶けるのはどれ？","소금이 가장 느리게 녹는 방법은?","¿Qué hace que la sal se disuelva más lento?","Qu'est-ce qui dissout le sel le plus lentement ?","Что медленнее всего растворяет соль?"],1],
+  [["Khuấy dung dịch ảnh hưởng tốc độ tan thế nào?","How does stirring affect dissolving speed?","搅拌如何影响溶解速度？","かき混ぜると溶ける速さはどうなる？","저으면 녹는 속도는 어떻게 되나요?","¿Cómo afecta remover a la velocidad de disolución?","Comment remuer affecte-t-il la vitesse de dissolution ?","Как перемешивание влияет на скорость растворения?"],0],
+  [["Nghiền chất rắn thành bột mịn ảnh hưởng tốc độ tan thế nào?","Grinding a solid into fine powder affects dissolving speed how?","把固体磨成细粉如何影响溶解速度？","固体を細かい粉にすると溶ける速さはどうなる？","고체를 고운 가루로 갈면 녹는 속도는 어떻게 되나요?","Moler un sólido a polvo fino afecta la disolución…","Réduire un solide en poudre fine affecte la dissolution…","Измельчение твёрдого вещества в порошок влияет на растворение…"],0],
+  [["Dùng nước lạnh thay nước nóng làm đường tan thế nào?","Using cold instead of hot water makes sugar dissolve…","用冷水代替热水使糖溶解…","熱い水の代わりに冷たい水を使うと砂糖は…","뜨거운 물 대신 찬물을 쓰면 설탕은…","Usar agua fría en vez de caliente hace que el azúcar se disuelva…","Utiliser de l'eau froide au lieu de chaude dissout le sucre…","Холодная вода вместо горячей растворяет сахар…"],1],
+  [["Trong dung dịch nước muối, chất tan là gì?","In a salt-water solution, what is the solute?","盐水溶液中溶质是什么？","塩水溶液で溶質は何？","소금물 용액에서 용질은 무엇인가요?","En una disolución de agua salada, ¿cuál es el soluto?","Dans une solution d'eau salée, quel est le soluté ?","В растворе солёной воды что является растворённым веществом?"],0],
+  [["Trong dung dịch nước đường, dung môi là gì?","In a sugar-water solution, what is the solvent?","糖水溶液中溶剂是什么？","砂糖水溶液で溶媒は何？","설탕물 용액에서 용매는 무엇인가요?","En una disolución de agua con azúcar, ¿cuál es el disolvente?","Dans une solution d'eau sucrée, quel est le solvant ?","В растворе сахарной воды что является растворителем?"],1],
+  [["Thêm nhiều muối hơn vào cùng lượng nước làm dung dịch thế nào?","Adding more salt to the same amount of water makes the solution…","向相同量的水中加更多盐，溶液会…","同じ量の水に塩を多く入れると溶液は…","같은 양의 물에 소금을 더 넣으면 용액은…","Añadir más sal a la misma agua hace la disolución…","Ajouter plus de sel à la même eau rend la solution…","Добавление большего количества соли в ту же воду делает раствор…"],0]];
+ var solOpts=[
+  WO(["hotter","colder","bigChunks","same"]),WO(["hotter","colder","stirring","smallGrains"]),
+  WO(["faster","slower","same","stops"]),WO(["faster","slower","same","stops"]),
+  WO(["faster","slower","same","stops"]),
+  [["Muối","Salt","盐","塩","소금","La sal","Le sel","Соль"],["Nước","Water","水","水","물","El agua","L'eau","Вода"],
+   ["Cốc","The cup","杯子","コップ","컵","El vaso","Le verre","Стакан"],["Không khí","Air","空气","空気","공기","El aire","L'air","Воздух"]],
+  [["Đường","Sugar","糖","砂糖","설탕","El azúcar","Le sucre","Сахар"],["Nước","Water","水","水","물","El agua","L'eau","Вода"],
+   ["Thìa","The spoon","勺子","スプーン","숟가락","La cuchara","La cuillère","Ложка"],["Hơi nước","Steam","水蒸气","蒸気","수증기","El vapor","La vapeur","Пар"]],
+  [["Đậm đặc hơn","More concentrated","更浓","より濃くなる","더 진해져요","Más concentrada","Plus concentrée","Более концентрированным"],
+   ["Loãng hơn","More dilute","更稀","より薄くなる","더 묽어져요","Más diluida","Plus diluée","Менее концентрированным"],
+   ["Không đổi","Unchanged","不变","変わらない","변하지 않아요","Sin cambio","Inchangée","Без изменений"],
+   ["Thành axit","Turns into acid","变成酸","酸になる","산이 돼요","Se vuelve ácido","Devient acide","Становится кислотой"]]];
+ var WHY_SOL=["Nhiệt độ, khuấy và kích thước hạt đều đổi tốc độ tan; chất tan/dung môi xác định theo vai trò trong dung dịch.","Temperature, stirring and grain size change dissolving speed; solute/solvent are set by their roles.","温度、搅拌和颗粒大小改变溶解速度；溶质/溶剂由其角色决定。","温度・かき混ぜ・粒の大きさが溶ける速さを変え、溶質・溶媒は役割で決まるよ。","온도, 젓기, 알갱이 크기가 녹는 속도를 바꾸고 용질/용매는 역할로 정해져요.","Temperatura, remover y tamaño de grano cambian la disolución; soluto/disolvente se definen por su papel.","Température, remuage et taille des grains changent la dissolution ; soluté/solvant selon leur rôle.","Температура, перемешивание и размер крупинок меняют растворение; вещество/растворитель — по роли."];
+ solQ.forEach(function(it,i){BQ("middle","solutionM",it[0],solOpts[i],it[1],WHY_SOL);});
+
+ [[10,5],[24,16],[7,9],[50,32],[3.2,1.6],[100,44],[18,12],[6,11],[45,27],[9,15]].forEach(function(v){
+  var total=v[0]+v[1];
+  BQ("middle","massM",
+   F(["Trong bình kín, {0} g chất A phản ứng với {1} g chất B tạo thành sản phẩm, không gì thoát ra. Tổng khối lượng sản phẩm là bao nhiêu?","In a sealed flask, {0} g of A reacts with {1} g of B to form products; nothing escapes. What is the total mass of products?","密封瓶中{0} g A与{1} g B反应生成产物，无物质逸出，产物总质量是多少？","密閉フラスコで{0} gのAと{1} gのBが反応し、何も出ない。生成物の総質量は？","밀폐 플라스크에서 A {0} g과 B {1} g이 반응하고 아무것도 나가지 않아요. 생성물 총 질량은?","En un frasco sellado, {0} g de A reaccionan con {1} g de B sin que escape nada. ¿Masa total de productos?","Dans un flacon scellé, {0} g de A réagissent avec {1} g de B, rien ne s'échappe. Masse totale des produits ?","В закрытой колбе {0} г A реагируют с {1} г B, ничего не выходит. Какова общая масса продуктов?"],[v[0],v[1]]),
+   numOpts(total,2,-2,10).map(function(x){return x+" g";}),0,
+   F(["Bảo toàn khối lượng: {0} + {1} = {2} g.","Conservation of mass: {0} + {1} = {2} g.","质量守恒：{0} + {1} = {2} g。","質量保存：{0} + {1} = {2} g。","질량 보존: {0} + {1} = {2} g.","Conservación de la masa: {0} + {1} = {2} g.","Conservation de la masse : {0} + {1} = {2} g.","Сохранение массы: {0} + {1} = {2} г."],[v[0],v[1],fmtN(total)]));
+ });
+})();
+/* ---------- THPT Regents-style mới (65 câu; cộng 25 câu sẵn có = 90) ---------- */
+(function(){
+ /* atomic: isotopes / ions / electron config */
+ [[26,30],[19,20],[35,45],[14,14],[29,34],[47,61]].forEach(function(v){
+  var Z=v[0],n=v[1],A=Z+n;
+  BQ("regents","atomic",
+   F(["Một nguyên tử có {0} proton và {1} neutron. Số khối của nó là bao nhiêu?","An atom has {0} protons and {1} neutrons. What is its mass number?","某原子有{0}个质子和{1}个中子，其质量数是多少？","陽子{0}個、中性子{1}個の原子の質量数は？","양성자 {0}개, 중성자 {1}개인 원자의 질량수는?","Un átomo tiene {0} protones y {1} neutrones. ¿Cuál es su número másico?","Un atome a {0} protons et {1} neutrons. Quel est son nombre de masse ?","У атома {0} протонов и {1} нейтронов. Каково его массовое число?"],[Z,n]),
+   numOpts(A,1,-1,2),0,
+   F(["Số khối = proton + neutron = {0} + {1} = {2}.","Mass number = protons + neutrons = {0} + {1} = {2}.","质量数 = 质子 + 中子 = {0} + {1} = {2}。","質量数 = 陽子 + 中性子 = {0} + {1} = {2}。","질량수 = 양성자 + 중성자 = {0} + {1} = {2}.","Número másico = protones + neutrones = {0} + {1} = {2}.","Nombre de masse = protons + neutrons = {0} + {1} = {2}.","Массовое число = протоны + нейтроны = {0} + {1} = {2}."],[Z,n,A]));
+ });
+ [["Mg²⁺",12,10],["Cl⁻",17,18],["Al³⁺",13,10],["O²⁻",8,10],["Ca²⁺",20,18],["S²⁻",16,18]].forEach(function(v){
+  BQ("regents","atomic",
+   F(["Ion {0} có bao nhiêu electron? (Số hiệu nguyên tử = {1})","How many electrons does the {0} ion have? (Atomic number = {1})","{0}离子有多少个电子？（原子序数 = {1}）","{0}イオンの電子は何個？（原子番号 = {1}）","{0} 이온의 전자는 몇 개? (원자번호 = {1})","¿Cuántos electrones tiene el ion {0}? (Número atómico = {1})","Combien d'électrons a l'ion {0} ? (Numéro atomique = {1})","Сколько электронов у иона {0}? (Атомный номер = {1})"],[v[0],v[1]]),
+   numOpts(v[2],1,-1,2),0,
+   F(["Ion dương mất electron, ion âm nhận thêm electron: {0} có {1} electron.","Positive ions lose electrons and negative ions gain them: {0} has {1} electrons.","正离子失去电子，负离子得到电子：{0}有{1}个电子。","陽イオンは電子を失い、陰イオンは得る。{0}は電子{1}個。","양이온은 전자를 잃고 음이온은 얻어요. {0}은 전자 {1}개예요.","Los iones positivos pierden electrones y los negativos ganan: {0} tiene {1}.","Les ions positifs perdent des électrons, les négatifs en gagnent : {0} en a {1}.","Положительные ионы теряют электроны, отрицательные получают: у {0} их {1}."],[v[0],v[2]]));
+ });
+
+ /* periodic trends */
+ var trendQ=[
+  [["Trong cùng một chu kỳ từ trái sang phải, bán kính nguyên tử thường thế nào?","Across a period from left to right, atomic radius generally…","同一周期从左到右，原子半径通常…","同じ周期で左から右へ、原子半径は一般に…","같은 주기에서 왼쪽에서 오른쪽으로 원자 반지름은 대체로…","En un período de izquierda a derecha, el radio atómico generalmente…","Dans une période de gauche à droite, le rayon atomique en général…","В периоде слева направо атомный радиус обычно…"],1],
+  [["Đi xuống một nhóm, bán kính nguyên tử thường thế nào?","Down a group, atomic radius generally…","沿族向下，原子半径通常…","族を下へ行くと原子半径は一般に…","족을 아래로 내려가면 원자 반지름은 대체로…","Al bajar en un grupo, el radio atómico generalmente…","En descendant un groupe, le rayon atomique en général…","Вниз по группе атомный радиус обычно…"],0],
+  [["Nguyên tố nào có độ âm điện lớn nhất?","Which element has the greatest electronegativity?","哪种元素的电负性最大？","電気陰性度が最も大きい元素は？","전기음성도가 가장 큰 원소는?","¿Qué elemento tiene la mayor electronegatividad?","Quel élément a la plus grande électronégativité ?","У какого элемента наибольшая электроотрицательность?"],0],
+  [["Kim loại kiềm nhóm 1 phản ứng với nước thế nào so với kim loại nhóm 2 cùng chu kỳ?","How do Group 1 alkali metals react with water compared with Group 2 metals in the same period?","第1族碱金属与水的反应与同周期第2族金属相比如何？","1族アルカリ金属の水との反応は同じ周期の2族金属と比べて？","1족 알칼리 금속의 물 반응은 같은 주기 2족 금속과 비교해 어떤가요?","¿Cómo reaccionan los metales alcalinos del grupo 1 con agua frente al grupo 2?","Comment les métaux alcalins du groupe 1 réagissent-ils avec l'eau face au groupe 2 ?","Как металлы 1-й группы реагируют с водой по сравнению со 2-й группой?"],0],
+  [["Khí hiếm nhóm 18 ít phản ứng vì sao?","Why do Group 18 noble gases react very little?","为什么第18族稀有气体很少反应？","18族の希ガスがほとんど反応しないのはなぜ？","18족 비활성 기체가 거의 반응하지 않는 이유는?","¿Por qué los gases nobles del grupo 18 reaccionan poco?","Pourquoi les gaz nobles du groupe 18 réagissent-ils peu ?","Почему благородные газы 18-й группы почти не реагируют?"],0],
+  [["Trong cùng chu kỳ, năng lượng ion hóa thứ nhất thường thế nào từ trái sang phải?","Across a period, first ionization energy generally… from left to right.","同一周期从左到右，第一电离能通常…","同じ周期で左から右へ第一イオン化エネルギーは一般に…","같은 주기에서 왼쪽에서 오른쪽으로 첫 이온화 에너지는 대체로…","En un período, la primera energía de ionización generalmente…","Dans une période, la première énergie d'ionisation en général…","В периоде первая энергия ионизации обычно…"],0],
+  [["Nguyên tố halogen nhóm 17 thường tạo ion có điện tích nào?","Group 17 halogens typically form ions with which charge?","第17族卤素通常形成什么电荷的离子？","17族ハロゲンが作るイオンの電荷は？","17족 할로젠이 만드는 이온의 전하는?","Los halógenos del grupo 17 forman iones con carga…","Les halogènes du groupe 17 forment des ions de charge…","Галогены 17-й группы образуют ионы с зарядом…"],1],
+  [["Nguyên tố nào là kim loại chuyển tiếp?","Which element is a transition metal?","哪种元素是过渡金属？","遷移金属はどれ？","전이 금속은 무엇인가요?","¿Qué elemento es un metal de transición?","Quel élément est un métal de transition ?","Какой элемент — переходный металл?"],0]];
+ var trendOpts=[
+  WO(["increases","decreases","same","stops"]),WO(["increases","decreases","same","stops"]),
+  ["F","Na","Fe","He"],
+  [["Mạnh hơn","More vigorously","更剧烈","より激しい","더 격렬해요","Más vigorosamente","Plus vigoureusement","Более бурно"],
+   ["Yếu hơn","Less vigorously","更弱","より弱い","더 약해요","Menos vigorosamente","Moins vigoureusement","Менее бурно"],
+   ["Không phản ứng","No reaction","不反应","反応しない","반응하지 않아요","Sin reacción","Aucune réaction","Без реакции"],
+   ["Giống hệt","Exactly the same","完全相同","まったく同じ","똑같아요","Exactamente igual","Exactement pareil","Совершенно одинаково"]],
+  [["Lớp electron ngoài cùng đã đầy","Their outer electron shell is full","最外层电子已填满","最外殻が満ちている","바깥 전자 껍질이 가득 찼어요","Su capa externa está llena","Leur couche externe est pleine","Внешняя оболочка заполнена"],
+   ["Chúng quá nặng","They are too heavy","它们太重","重すぎる","너무 무거워요","Son demasiado pesados","Ils sont trop lourds","Они слишком тяжёлые"],
+   ["Chúng không có electron","They have no electrons","它们没有电子","電子がない","전자가 없어요","No tienen electrones","Ils n'ont pas d'électrons","У них нет электронов"],
+   ["Chúng là chất lỏng","They are liquids","它们是液体","液体である","액체예요","Son líquidos","Ce sont des liquides","Они жидкости"]],
+  WO(["increases","decreases","same","stops"]),
+  ["+1","−1","+2","−2"],["Fe","Na","Cl","He"]];
+ var WHY_TREND=["Xu hướng tuần hoàn này do điện tích hạt nhân hiệu dụng và số lớp electron quyết định.","This periodic trend follows from effective nuclear charge and electron shells.","这一周期趋势由有效核电荷和电子层决定。","この周期性は有効核電荷と電子殻で決まるよ。","이 주기적 경향은 유효 핵전하와 전자 껍질로 결정돼요.","Esta tendencia sigue la carga nuclear efectiva y las capas.","Cette tendance suit la charge nucléaire effective et les couches.","Эта тенденция следует из эффективного заряда ядра и оболочек."];
+ trendQ.forEach(function(it,i){BQ("regents","periodic",it[0],trendOpts[i],it[1],WHY_TREND);});
+
+ /* bonding / formulas */
+ var bondQ=[
+  [["Liên kết giữa Na và Cl trong NaCl là loại nào?","The bond between Na and Cl in NaCl is which type?","NaCl中Na与Cl之间的键是哪种？","NaClのNaとClの結合はどの種類？","NaCl에서 Na와 Cl 사이 결합은 어떤 종류인가요?","El enlace entre Na y Cl en NaCl es de tipo…","La liaison entre Na et Cl dans NaCl est de type…","Связь между Na и Cl в NaCl — какого типа?"],0],
+  [["Liên kết giữa hai nguyên tử H trong H₂ là loại nào?","The bond between the two H atoms in H₂ is which type?","H₂中两个H原子之间的键是哪种？","H₂の2つのH原子の結合はどの種類？","H₂에서 두 H 원자 사이 결합은 어떤 종류인가요?","El enlace entre los dos H en H₂ es de tipo…","La liaison entre les deux H dans H₂ est de type…","Связь между двумя атомами H в H₂ — какого типа?"],1],
+  [["Liên kết giữ các nguyên tử đồng trong thanh đồng là loại nào?","The bonding holding copper atoms in a copper rod is which type?","铜棒中连接铜原子的键是哪种？","銅の棒で銅原子をつなぐ結合はどの種類？","구리 막대에서 구리 원자를 붙잡는 결합은 어떤 종류인가요?","El enlace que une átomos de cobre en una barra es de tipo…","La liaison entre atomes de cuivre dans une tige est de type…","Связь между атомами меди в медном стержне — какого типа?"],2],
+  [["Công thức đúng của hợp chất giữa Mg²⁺ và Cl⁻ là gì?","What is the correct formula for the compound of Mg²⁺ and Cl⁻?","Mg²⁺与Cl⁻化合物的正确化学式是什么？","Mg²⁺とCl⁻の化合物の正しい化学式は？","Mg²⁺과 Cl⁻ 화합물의 올바른 화학식은?","¿Cuál es la fórmula correcta del compuesto de Mg²⁺ y Cl⁻?","Quelle est la formule correcte du composé de Mg²⁺ et Cl⁻ ?","Какова правильная формула соединения Mg²⁺ и Cl⁻?"],0],
+  [["Công thức đúng của hợp chất giữa Al³⁺ và O²⁻ là gì?","What is the correct formula for the compound of Al³⁺ and O²⁻?","Al³⁺与O²⁻化合物的正确化学式是什么？","Al³⁺とO²⁻の化合物の正しい化学式は？","Al³⁺과 O²⁻ 화합물의 올바른 화학식은?","¿Cuál es la fórmula correcta del compuesto de Al³⁺ y O²⁻?","Quelle est la formule correcte du composé de Al³⁺ et O²⁻ ?","Какова правильная формула соединения Al³⁺ и O²⁻?"],0],
+  [["Công thức đúng của hợp chất giữa Ca²⁺ và NO₃⁻ là gì?","What is the correct formula for the compound of Ca²⁺ and NO₃⁻?","Ca²⁺与NO₃⁻化合物的正确化学式是什么？","Ca²⁺とNO₃⁻の化合物の正しい化学式は？","Ca²⁺과 NO₃⁻ 화합물의 올바른 화학식은?","¿Cuál es la fórmula correcta del compuesto de Ca²⁺ y NO₃⁻?","Quelle est la formule correcte du composé de Ca²⁺ et NO₃⁻ ?","Какова правильная формула соединения Ca²⁺ и NO₃⁻?"],0],
+  [["Phân tử nào có liên kết phân cực nhất?","Which molecule has the most polar bond?","哪种分子的键极性最强？","最も極性のある結合を持つ分子は？","가장 극성인 결합을 가진 분자는?","¿Qué molécula tiene el enlace más polar?","Quelle molécule a la liaison la plus polaire ?","У какой молекулы самая полярная связь?"],0],
+  [["Chất nào dẫn điện khi nóng chảy nhưng không dẫn khi rắn?","Which substance conducts electricity when molten but not as a solid?","哪种物质熔融时导电但固态不导电？","溶けると電気を通すが固体では通さない物質は？","녹으면 전기가 통하지만 고체에서는 통하지 않는 물질은?","¿Qué sustancia conduce fundida pero no sólida?","Quelle substance conduit fondue mais pas solide ?","Какое вещество проводит ток в расплаве, но не в твёрдом виде?"],0],
+  [["Hình dạng phân tử CH₄ là gì?","What is the shape of a CH₄ molecule?","CH₄分子的形状是什么？","CH₄分子の形は？","CH₄ 분자의 모양은?","¿Cuál es la forma de la molécula CH₄?","Quelle est la forme de la molécule CH₄ ?","Какова форма молекулы CH₄?"],0],
+  [["Hình dạng phân tử H₂O là gì?","What is the shape of an H₂O molecule?","H₂O分子的形状是什么？","H₂O分子の形は？","H₂O 분자의 모양은?","¿Cuál es la forma de la molécula H₂O?","Quelle est la forme de la molécule H₂O ?","Какова форма молекулы H₂O?"],0]];
+ var bondOpts=[
+  WO(["ionic","covalent","metallic","hydrogenBond"]),WO(["ionic","covalent","metallic","hydrogenBond"]),
+  WO(["ionic","covalent","metallic","hydrogenBond"]),
+  ["MgCl₂","MgCl","Mg₂Cl","Mg₂Cl₃"],["Al₂O₃","AlO","Al₃O₂","Al₂O"],
+  ["Ca(NO₃)₂","CaNO₃","Ca₂NO₃","Ca(NO₃)"],
+  ["HF","H₂","Cl₂","CH₄"],["NaCl","Diamond (C)","Sugar (C₁₂H₂₂O₁₁)","Ice (H₂O)"],
+  [["Tứ diện","Tetrahedral","四面体","四面体","사면체","Tetraédrica","Tétraédrique","Тетраэдрическая"],
+   ["Thẳng","Linear","直线形","直線形","직선형","Lineal","Linéaire","Линейная"],
+   ["Tam giác phẳng","Trigonal planar","平面三角形","平面三角形","평면 삼각형","Trigonal plana","Trigonal plane","Плоская треугольная"],
+   ["Gấp khúc","Bent","弯曲形","折れ線形","굽은형","Angular","Coudée","Угловая"]],
+  [["Gấp khúc","Bent","弯曲形","折れ線形","굽은형","Angular","Coudée","Угловая"],
+   ["Thẳng","Linear","直线形","直線形","직선형","Lineal","Linéaire","Линейная"],
+   ["Tứ diện","Tetrahedral","四面体","四面体","사면체","Tetraédrica","Tétraédrique","Тетраэдрическая"],
+   ["Tam giác phẳng","Trigonal planar","平面三角形","平面三角形","평면 삼각형","Trigonal plana","Trigonal plane","Плоская треугольная"]]];
+ var WHY_BOND=["Đáp án đúng theo bản chất liên kết/cân bằng điện tích/hình dạng phân tử.","This follows from bond type, charge balance, or molecular shape.","这由键的类型、电荷平衡或分子形状决定。","結合の種類・電荷のつり合い・分子の形から決まるよ。","결합 종류, 전하 균형, 분자 모양으로 결정돼요.","Sigue del tipo de enlace, balance de carga o forma molecular.","Cela suit le type de liaison, l'équilibre de charge ou la forme.","Это следует из типа связи, баланса зарядов или формы молекулы."];
+ bondQ.forEach(function(it,i){BQ("regents","bonding",it[0],bondOpts[i],it[1],WHY_BOND);});
+
+ /* mole calculations */
+ [[18,36],[44,88],[58.5,117],[16,8],[2,10],[40,20]].forEach(function(v){
+  var mol=v[1]/v[0];
+  BQ("regents","mole",
+   F(["Một chất có khối lượng mol {0} g/mol. {1} g chất này là bao nhiêu mol?","A substance has molar mass {0} g/mol. How many moles are in {1} g?","某物质摩尔质量为{0} g/mol，{1} g是多少摩尔？","モル質量{0} g/molの物質{1} gは何mol？","몰 질량 {0} g/mol인 물질 {1} g은 몇 몰인가요?","Una sustancia tiene masa molar {0} g/mol. ¿Cuántos moles hay en {1} g?","Une substance a une masse molaire de {0} g/mol. Combien de moles dans {1} g ?","Молярная масса вещества {0} г/моль. Сколько молей в {1} г?"],[v[0],v[1]]),
+   numOpts(mol,mol,-mol/2,mol*2).map(function(x){return x+" mol";}),0,
+   F(["Số mol = khối lượng ÷ khối lượng mol = {0} ÷ {1} = {2} mol.","Moles = mass ÷ molar mass = {0} ÷ {1} = {2} mol.","摩尔数 = 质量 ÷ 摩尔质量 = {0} ÷ {1} = {2} mol。","mol = 質量 ÷ モル質量 = {0} ÷ {1} = {2} mol。","몰수 = 질량 ÷ 몰 질량 = {0} ÷ {1} = {2} mol.","Moles = masa ÷ masa molar = {0} ÷ {1} = {2} mol.","Moles = masse ÷ masse molaire = {0} ÷ {1} = {2} mol.","Моли = масса ÷ молярная масса = {0} ÷ {1} = {2} моль."],[v[1],v[0],fmtN(mol)]));
+ });
+ [[0.5,18],[2,44],[0.25,16],[3,2],[1.5,40],[0.1,58.5]].forEach(function(v){
+  var mass=v[0]*v[1];
+  BQ("regents","mole",
+   F(["{0} mol một chất có khối lượng mol {1} g/mol nặng bao nhiêu gam?","What is the mass in grams of {0} mol of a substance with molar mass {1} g/mol?","{0} mol摩尔质量为{1} g/mol的物质重多少克？","モル質量{1} g/molの物質{0} molの質量は何g？","몰 질량 {1} g/mol인 물질 {0} 몰의 질량은 몇 g인가요?","¿Cuál es la masa en gramos de {0} mol con masa molar {1} g/mol?","Quelle est la masse en grammes de {0} mol de masse molaire {1} g/mol ?","Какова масса в граммах {0} моль вещества с молярной массой {1} г/моль?"],[v[0],v[1]]),
+   numOpts(mass,mass,-mass/2,mass*2).map(function(x){return x+" g";}),0,
+   F(["Khối lượng = số mol × khối lượng mol = {0} × {1} = {2} g.","Mass = moles × molar mass = {0} × {1} = {2} g.","质量 = 摩尔数 × 摩尔质量 = {0} × {1} = {2} g。","質量 = mol × モル質量 = {0} × {1} = {2} g。","질량 = 몰수 × 몰 질량 = {0} × {1} = {2} g.","Masa = moles × masa molar = {0} × {1} = {2} g.","Masse = moles × masse molaire = {0} × {1} = {2} g.","Масса = моли × молярная масса = {0} × {1} = {2} г."],[v[0],v[1],fmtN(mass)]));
+ });
+
+ /* stoichiometry */
+ [[2,4],[3,6],[0.5,1],[5,10]].forEach(function(v){
+  BQ("regents","reactions",
+   F(["Phản ứng 2H₂ + O₂ → 2H₂O. Đốt cháy hoàn toàn {0} mol H₂ tạo ra bao nhiêu mol H₂O?","For 2H₂ + O₂ → 2H₂O, burning {0} mol H₂ completely makes how many moles of H₂O?","反应2H₂ + O₂ → 2H₂O，完全燃烧{0} mol H₂生成多少摩尔H₂O？","2H₂ + O₂ → 2H₂Oで{0} molのH₂を完全燃焼するとH₂Oは何mol？","2H₂ + O₂ → 2H₂O에서 H₂ {0} 몰을 완전 연소하면 H₂O는 몇 몰?","En 2H₂ + O₂ → 2H₂O, quemar {0} mol de H₂ produce cuántos moles de H₂O?","Pour 2H₂ + O₂ → 2H₂O, brûler {0} mol de H₂ produit combien de moles de H₂O ?","В реакции 2H₂ + O₂ → 2H₂O сжигание {0} моль H₂ даёт сколько молей H₂O?"],[v[0]]),
+   numOpts(v[0],v[0],-v[0]/2,v[0]*2).map(function(x){return x+" mol";}),0,
+   F(["Tỉ lệ mol H₂ : H₂O = 1 : 1 nên tạo {0} mol H₂O.","The H₂ : H₂O mole ratio is 1 : 1, so {0} mol H₂O forms.","H₂与H₂O摩尔比为1:1，生成{0} mol H₂O。","H₂とH₂Oのmol比は1:1なので{0} molできる。","H₂와 H₂O 몰비는 1:1이라 {0} 몰이 생겨요.","La relación H₂ : H₂O es 1 : 1, se forman {0} mol.","Le rapport H₂ : H₂O est 1 : 1, donc {0} mol se forment.","Соотношение H₂ : H₂O равно 1 : 1, образуется {0} моль."],[v[0]]));
+ });
+ [[1,2],[2,4],[0.5,1],[4,8]].forEach(function(v){
+  BQ("regents","reactions",
+   F(["Phản ứng CH₄ + 2O₂ → CO₂ + 2H₂O. Đốt {0} mol CH₄ cần bao nhiêu mol O₂?","For CH₄ + 2O₂ → CO₂ + 2H₂O, burning {0} mol CH₄ needs how many moles of O₂?","反应CH₄ + 2O₂ → CO₂ + 2H₂O，燃烧{0} mol CH₄需要多少摩尔O₂？","CH₄ + 2O₂ → CO₂ + 2H₂Oで{0} molのCH₄を燃やすのにO₂は何mol必要？","CH₄ + 2O₂ → CO₂ + 2H₂O에서 CH₄ {0} 몰 연소에 O₂ 몇 몰이 필요한가요?","En CH₄ + 2O₂ → CO₂ + 2H₂O, quemar {0} mol de CH₄ necesita cuántos moles de O₂?","Pour CH₄ + 2O₂ → CO₂ + 2H₂O, brûler {0} mol de CH₄ demande combien de moles de O₂ ?","В реакции CH₄ + 2O₂ → CO₂ + 2H₂O для сжигания {0} моль CH₄ нужно сколько молей O₂?"],[v[0]]),
+   numOpts(v[1],v[1],-v[1]/2,v[1]*2).map(function(x){return x+" mol";}),0,
+   F(["Tỉ lệ CH₄ : O₂ = 1 : 2 nên cần {0} mol O₂.","The CH₄ : O₂ ratio is 1 : 2, so {0} mol O₂ is needed.","CH₄与O₂之比为1:2，需要{0} mol O₂。","CH₄とO₂の比は1:2なので{0} mol必要。","CH₄와 O₂ 비는 1:2라 {0} 몰이 필요해요.","La relación CH₄ : O₂ es 1 : 2, se necesitan {0} mol.","Le rapport CH₄ : O₂ est 1 : 2, donc {0} mol.","Соотношение CH₄ : O₂ равно 1 : 2, нужно {0} моль."],[v[1]]));
+ });
+
+ /* gas laws */
+ [[2,4,1],[3,6,1.5],[1,8,2],[4,2,8],[5,10,2.5]].forEach(function(v){
+  BQ("regents","gas",
+   F(["Khí ở áp suất {0} atm, thể tích {1} L, nhiệt độ không đổi. Nén tới thể tích bằng một nửa thì áp suất mới là bao nhiêu?","A gas at {0} atm and {1} L at constant temperature is compressed to half its volume. What is the new pressure?","气体在{0} atm、{1} L、温度不变时压缩到一半体积，新压强是多少？","{0} atm、{1} Lの気体を温度一定で体積半分に圧縮すると新しい圧力は？","{0} atm, {1} L 기체를 온도 일정하게 부피 절반으로 압축하면 새 압력은?","Un gas a {0} atm y {1} L a temperatura constante se comprime a la mitad. ¿Nueva presión?","Un gaz à {0} atm et {1} L à température constante est comprimé à moitié. Nouvelle pression ?","Газ при {0} атм и {1} л при постоянной температуре сжат вдвое. Новое давление?"],[v[0],v[1]]),
+   numOpts(v[2],v[2],-v[2]/2,v[2]*2).map(function(x){return x+" atm";}),0,
+   F(["Định luật Boyle: thể tích giảm một nửa thì áp suất tăng gấp đôi thành {0} atm.","Boyle's law: halving volume doubles pressure to {0} atm.","玻意耳定律：体积减半，压强加倍为{0} atm。","ボイルの法則：体積半分で圧力は2倍の{0} atm。","보일 법칙: 부피 절반이면 압력은 두 배인 {0} atm이에요.","Ley de Boyle: mitad de volumen, doble presión: {0} atm.","Loi de Boyle : volume moitié, pression double : {0} atm.","Закон Бойля: объём вдвое меньше — давление вдвое больше: {0} атм."],[v[2]]));
+ });
+ [[300,600,4,8],[273,546,5,10],[200,400,3,6]].forEach(function(v){
+  BQ("regents","gas",
+   F(["Khí có thể tích {2} L ở {0} K, áp suất không đổi. Đun tới {1} K thì thể tích mới là bao nhiêu?","A gas has volume {2} L at {0} K at constant pressure. Heated to {1} K, what is the new volume?","气体在{0} K时体积{2} L，压强不变，加热到{1} K新体积是多少？","{0} Kで{2} Lの気体を圧力一定で{1} Kに温めると新しい体積は？","{0} K에서 {2} L인 기체를 압력 일정하게 {1} K로 가열하면 새 부피는?","Un gas tiene {2} L a {0} K a presión constante. Calentado a {1} K, ¿nuevo volumen?","Un gaz a {2} L à {0} K à pression constante. Chauffé à {1} K, nouveau volume ?","Газ объёмом {2} л при {0} К и постоянном давлении нагрет до {1} К. Новый объём?"],[v[0],v[1],v[2]]),
+   numOpts(v[3],v[3],-v[3]/2,v[3]*2).map(function(x){return x+" L";}),0,
+   F(["Định luật Charles: nhiệt độ tuyệt đối gấp đôi thì thể tích gấp đôi thành {0} L.","Charles's law: doubling absolute temperature doubles volume to {0} L.","查理定律：绝对温度加倍，体积加倍为{0} L。","シャルルの法則：絶対温度2倍で体積も2倍の{0} L。","샤를 법칙: 절대온도 두 배면 부피도 두 배인 {0} L예요.","Ley de Charles: doble temperatura absoluta, doble volumen: {0} L.","Loi de Charles : température absolue double, volume double : {0} L.","Закон Шарля: абсолютная температура вдвое выше — объём вдвое больше: {0} л."],[v[3]]));
+ });
+
+ /* acid-base */
+ [[2,"0.01"],["3","0.001"],["1","0.1"],["4","0.0001"]].forEach(function(v){
+  var ph=+v[0];
+  BQ("regents","acidbase",
+   F(["Dung dịch có [H⁺] = {0} M. pH của dung dịch là bao nhiêu?","A solution has [H⁺] = {0} M. What is its pH?","溶液[H⁺] = {0} M，其pH是多少？","[H⁺] = {0} Mの溶液のpHは？","[H⁺] = {0} M인 용액의 pH는?","Una disolución tiene [H⁺] = {0} M. ¿Cuál es su pH?","Une solution a [H⁺] = {0} M. Quel est son pH ?","У раствора [H⁺] = {0} М. Каков его pH?"],[v[1]]),
+   numOpts(ph,1,-1,2),0,
+   F(["pH = −log[H⁺] = {0}.","pH = −log[H⁺] = {0}.","pH = −log[H⁺] = {0}。","pH = −log[H⁺] = {0}。","pH = −log[H⁺] = {0}.","pH = −log[H⁺] = {0}.","pH = −log[H⁺] = {0}.","pH = −log[H⁺] = {0}."],[ph]));
+ });
+ [[25,0.1,25],[10,0.2,20],[50,0.1,25]].forEach(function(v){
+  var ml=v[2];
+  BQ("regents","acidbase",
+   F(["Chuẩn độ {0} mL HCl bằng NaOH {1} M cần {2} mL NaOH. Nồng độ HCl là bao nhiêu?","Titrating {0} mL HCl with {1} M NaOH needs {2} mL NaOH. What is the HCl concentration?","用{1} M NaOH滴定{0} mL HCl需{2} mL NaOH，HCl浓度是多少？","{0} mLのHClを{1} M NaOHで滴定すると{2} mL必要。HCl濃度は？","HCl {0} mL를 {1} M NaOH로 적정하면 {2} mL가 필요해요. HCl 농도는?","Titular {0} mL de HCl con NaOH {1} M necesita {2} mL. ¿Concentración del HCl?","Titrer {0} mL de HCl avec NaOH {1} M demande {2} mL. Concentration du HCl ?","На титрование {0} мл HCl раствором NaOH {1} М нужно {2} мл. Концентрация HCl?"],[v[0],v[1],v[2]]),
+   numOpts(v[1]*v[2]/v[0],v[1]*v[2]/v[0],-(v[1]*v[2]/v[0])/2,(v[1]*v[2]/v[0])*2).map(function(x){return x+" M";}),0,
+   F(["Tại điểm tương đương mol axit = mol bazơ: C = {0} × {1} ÷ {2} = {3} M.","At equivalence moles acid = moles base: C = {0} × {1} ÷ {2} = {3} M.","等当点酸碱摩尔相等：C = {0} × {1} ÷ {2} = {3} M。","当量点で酸と塩基のmolが等しい：C = {0} × {1} ÷ {2} = {3} M。","당량점에서 산과 염기 몰수가 같아요: C = {0} × {1} ÷ {2} = {3} M.","En equivalencia moles ácido = moles base: C = {0} × {1} ÷ {2} = {3} M.","À l'équivalence moles acide = moles base : C = {0} × {1} ÷ {2} = {3} M.","В точке эквивалентности моли кислоты = моли основания: C = {0} × {1} ÷ {2} = {3} М."],[v[1],v[2],v[0],fmtN(v[1]*v[2]/v[0])]));
+ });
+})();
+/* ---------- AP-style mới (43 câu; cộng 17 câu sẵn có = 60) ---------- */
+(function(){
+ /* equilibrium 10 */
+ [[0.2,0.1,2],[0.5,0.25,2],[0.1,0.4,4],[0.3,0.3,1],[0.8,0.2,0.25]].forEach(function(v){
+  BQ("ap","equilibrium",
+   F(["Phản ứng A ⇌ B ở cân bằng có [A] = {0} M và [B] = {1} M. Hằng số cân bằng Kc là bao nhiêu?","For A ⇌ B at equilibrium with [A] = {0} M and [B] = {1} M, what is Kc?","反应A ⇌ B平衡时[A] = {0} M、[B] = {1} M，Kc是多少？","A ⇌ Bの平衡で[A] = {0} M、[B] = {1} MのときKcは？","A ⇌ B 평형에서 [A] = {0} M, [B] = {1} M일 때 Kc는?","Para A ⇌ B en equilibrio con [A] = {0} M y [B] = {1} M, ¿cuánto vale Kc?","Pour A ⇌ B à l'équilibre avec [A] = {0} M et [B] = {1} M, que vaut Kc ?","Для A ⇌ B в равновесии при [A] = {0} М и [B] = {1} М чему равна Kc?"],[v[0],v[1]]),
+   numOpts(v[2],v[2],-v[2]/2,v[2]*2),0,
+   F(["Kc = [B]/[A] = {0}/{1} = {2}.","Kc = [B]/[A] = {0}/{1} = {2}.","Kc = [B]/[A] = {0}/{1} = {2}。","Kc = [B]/[A] = {0}/{1} = {2}。","Kc = [B]/[A] = {0}/{1} = {2}.","Kc = [B]/[A] = {0}/{1} = {2}.","Kc = [B]/[A] = {0}/{1} = {2}.","Kc = [B]/[A] = {0}/{1} = {2}."],[v[1],v[0],v[2]]));
+ });
+ var leQ=[
+  [["N₂ + 3H₂ ⇌ 2NH₃ (tỏa nhiệt). Tăng áp suất làm cân bằng dịch chuyển thế nào?","N₂ + 3H₂ ⇌ 2NH₃ (exothermic). Increasing pressure shifts equilibrium which way?","N₂ + 3H₂ ⇌ 2NH₃（放热），增大压强平衡如何移动？","N₂ + 3H₂ ⇌ 2NH₃（発熱）で圧力を上げると平衡はどちらへ？","N₂ + 3H₂ ⇌ 2NH₃(발열)에서 압력을 높이면 평형은 어느 쪽으로 이동하나요?","N₂ + 3H₂ ⇌ 2NH₃ (exotérmica). Aumentar la presión desplaza el equilibrio…","N₂ + 3H₂ ⇌ 2NH₃ (exothermique). Augmenter la pression déplace l'équilibre…","N₂ + 3H₂ ⇌ 2NH₃ (экзотермическая). Повышение давления смещает равновесие…"],0],
+  [["N₂ + 3H₂ ⇌ 2NH₃ (tỏa nhiệt). Tăng nhiệt độ làm cân bằng dịch chuyển thế nào?","N₂ + 3H₂ ⇌ 2NH₃ (exothermic). Increasing temperature shifts equilibrium which way?","N₂ + 3H₂ ⇌ 2NH₃（放热），升高温度平衡如何移动？","N₂ + 3H₂ ⇌ 2NH₃（発熱）で温度を上げると平衡はどちらへ？","N₂ + 3H₂ ⇌ 2NH₃(발열)에서 온도를 높이면 평형은 어느 쪽으로 이동하나요?","N₂ + 3H₂ ⇌ 2NH₃ (exotérmica). Aumentar la temperatura desplaza el equilibrio…","N₂ + 3H₂ ⇌ 2NH₃ (exothermique). Augmenter la température déplace l'équilibre…","N₂ + 3H₂ ⇌ 2NH₃ (экзотермическая). Повышение температуры смещает равновесие…"],1],
+  [["Thêm chất xúc tác vào hệ cân bằng làm vị trí cân bằng thế nào?","Adding a catalyst to an equilibrium system does what to the equilibrium position?","向平衡体系加入催化剂对平衡位置有何影响？","平衡系に触媒を加えると平衡位置はどうなる？","평형계에 촉매를 넣으면 평형 위치는 어떻게 되나요?","Añadir un catalizador a un equilibrio hace que la posición…","Ajouter un catalyseur à un équilibre fait que la position…","Добавление катализатора к равновесной системе делает положение…"],2],
+  [["H₂ + I₂ ⇌ 2HI. Thêm H₂ vào hệ cân bằng làm cân bằng dịch chuyển thế nào?","H₂ + I₂ ⇌ 2HI. Adding H₂ shifts equilibrium which way?","H₂ + I₂ ⇌ 2HI，加入H₂平衡如何移动？","H₂ + I₂ ⇌ 2HIにH₂を加えると平衡はどちらへ？","H₂ + I₂ ⇌ 2HI에 H₂를 넣으면 평형은 어느 쪽으로 이동하나요?","H₂ + I₂ ⇌ 2HI. Añadir H₂ desplaza el equilibrio…","H₂ + I₂ ⇌ 2HI. Ajouter H₂ déplace l'équilibre…","H₂ + I₂ ⇌ 2HI. Добавление H₂ смещает равновесие…"],0],
+  [["Nếu Q < K, phản ứng ròng diễn ra theo chiều nào?","If Q < K, in which direction does the net reaction proceed?","若Q < K，净反应向哪个方向进行？","Q < Kのとき正味の反応はどちらへ進む？","Q < K이면 알짜 반응은 어느 방향으로 진행되나요?","Si Q < K, ¿en qué dirección avanza la reacción neta?","Si Q < K, dans quel sens avance la réaction nette ?","Если Q < K, в каком направлении идёт суммарная реакция?"],0]];
+ var leOpts=[
+  [["Sang phải (tạo NH₃)","Right (toward NH₃)","向右（生成NH₃）","右へ（NH₃生成）","오른쪽(NH₃ 생성)","Derecha (hacia NH₃)","Droite (vers NH₃)","Вправо (к NH₃)"],
+   ["Sang trái","Left","向左","左へ","왼쪽","Izquierda","Gauche","Влево"],
+   ["Không đổi","No shift","不移动","移動しない","이동 없음","Sin desplazamiento","Aucun déplacement","Без смещения"],
+   ["Dừng hẳn","Stops","停止","止まる","멈춤","Se detiene","S'arrête","Останавливается"]],
+  [["Sang phải (tạo NH₃)","Right (toward NH₃)","向右（生成NH₃）","右へ（NH₃生成）","오른쪽(NH₃ 생성)","Derecha (hacia NH₃)","Droite (vers NH₃)","Вправо (к NH₃)"],
+   ["Sang trái","Left","向左","左へ","왼쪽","Izquierda","Gauche","Влево"],
+   ["Không đổi","No shift","不移动","移動しない","이동 없음","Sin desplazamiento","Aucun déplacement","Без смещения"],
+   ["Dừng hẳn","Stops","停止","止まる","멈춤","Se detiene","S'arrête","Останавливается"]],
+  [["Sang phải","Right","向右","右へ","오른쪽","Derecha","Droite","Вправо"],
+   ["Sang trái","Left","向左","左へ","왼쪽","Izquierda","Gauche","Влево"],
+   ["Không đổi, chỉ đạt cân bằng nhanh hơn","No shift, equilibrium is reached faster","不移动，只是更快达到平衡","移動せず、平衡に速く達するだけ","이동 없이 평형에 빨리 도달해요","Sin desplazamiento, se alcanza antes","Aucun déplacement, équilibre plus rapide","Без смещения, равновесие достигается быстрее"],
+   ["K tăng gấp đôi","K doubles","K加倍","Kが2倍になる","K가 두 배가 돼요","K se duplica","K double","K удваивается"]],
+  [["Sang phải (tạo HI)","Right (toward HI)","向右（生成HI）","右へ（HI生成）","오른쪽(HI 생성)","Derecha (hacia HI)","Droite (vers HI)","Вправо (к HI)"],
+   ["Sang trái","Left","向左","左へ","왼쪽","Izquierda","Gauche","Влево"],
+   ["Không đổi","No shift","不移动","移動しない","이동 없음","Sin desplazamiento","Aucun déplacement","Без смещения"],
+   ["Dừng hẳn","Stops","停止","止まる","멈춤","Se detiene","S'arrête","Останавливается"]],
+  [["Chiều thuận (tạo sản phẩm)","Forward (toward products)","正向（生成产物）","正方向（生成物へ）","정방향(생성물 쪽)","Directa (hacia productos)","Directe (vers les produits)","Прямая (к продуктам)"],
+   ["Chiều nghịch","Reverse","逆向","逆方向","역방향","Inversa","Inverse","Обратная"],
+   ["Đã cân bằng","Already at equilibrium","已平衡","すでに平衡","이미 평형","Ya en equilibrio","Déjà à l'équilibre","Уже в равновесии"],
+   ["Không xác định được","Cannot be determined","无法确定","決められない","알 수 없어요","No se puede saber","Impossible à déterminer","Нельзя определить"]]];
+ var WHY_LE=["Nguyên lý Le Chatelier / so sánh Q với K cho đúng chiều dịch chuyển.","Le Chatelier's principle / comparing Q with K gives this direction.","勒夏特列原理/Q与K比较给出这一方向。","ルシャトリエの原理／QとKの比較でこの方向になる。","르샤틀리에 원리/Q와 K 비교로 이 방향이에요.","Le Chatelier / comparar Q con K da esta dirección.","Le Chatelier / comparer Q à K donne ce sens.","Принцип Ле Шателье / сравнение Q с K даёт это направление."];
+ leQ.forEach(function(it,i){BQ("ap","equilibrium",it[0],leOpts[i],it[1],WHY_LE);});
+
+ /* kinetics 8 */
+ [[2,4,2],[2,2,1],[3,9,2],[2,8,3]].forEach(function(v){
+  BQ("ap","kinetics",
+   F(["Tăng nồng độ A gấp {0} lần (giữ nguyên chất khác) làm tốc độ tăng gấp {1} lần. Bậc phản ứng theo A là bao nhiêu?","Multiplying [A] by {0} (others constant) multiplies the rate by {1}. What is the order in A?","[A]增大{0}倍（其他不变）速率增大{1}倍，对A的级数是多少？","[A]を{0}倍（他は一定）にすると速度が{1}倍。Aについての次数は？","[A]를 {0}배(다른 조건 일정)로 하면 속도가 {1}배예요. A에 대한 차수는?","Multiplicar [A] por {0} multiplica la velocidad por {1}. ¿Orden respecto a A?","Multiplier [A] par {0} multiplie la vitesse par {1}. Ordre par rapport à A ?","Увеличение [A] в {0} раза увеличивает скорость в {1} раза. Порядок по A?"],[v[0],v[1]]),
+   numOpts(v[2],1,-1,2),0,
+   F(["Tốc độ tỉ lệ [A]^{0} vì {1}^{0} = {2}.","Rate ∝ [A]^{0} because {1}^{0} = {2}.","速率∝[A]^{0}，因为{1}^{0} = {2}。","速度∝[A]^{0}、なぜなら{1}^{0} = {2}。","속도∝[A]^{0}, {1}^{0} = {2}이기 때문이에요.","Velocidad ∝ [A]^{0} porque {1}^{0} = {2}.","Vitesse ∝ [A]^{0} car {1}^{0} = {2}.","Скорость ∝ [A]^{0}, потому что {1}^{0} = {2}."],[v[2],v[0],v[1]]));
+ });
+ var kinQ=[
+  [["Chất xúc tác làm tăng tốc độ phản ứng bằng cách nào?","How does a catalyst increase reaction rate?","催化剂如何提高反应速率？","触媒はどのように反応速度を上げる？","촉매는 어떻게 반응 속도를 높이나요?","¿Cómo aumenta un catalizador la velocidad?","Comment un catalyseur augmente-t-il la vitesse ?","Как катализатор увеличивает скорость реакции?"],0],
+  [["Tăng nhiệt độ thường làm tốc độ phản ứng thế nào?","Raising temperature generally does what to reaction rate?","升高温度通常对反应速率有何影响？","温度を上げると反応速度は一般にどうなる？","온도를 높이면 반응 속도는 대체로 어떻게 되나요?","Subir la temperatura generalmente hace que la velocidad…","Élever la température fait généralement que la vitesse…","Повышение температуры обычно делает скорость…"],0],
+  [["Phản ứng bậc một có chu kỳ bán hủy phụ thuộc nồng độ đầu thế nào?","How does the half-life of a first-order reaction depend on initial concentration?","一级反应的半衰期如何依赖初始浓度？","一次反応の半減期は初濃度にどう依存する？","1차 반응의 반감기는 초기 농도에 어떻게 의존하나요?","¿Cómo depende la vida media de primer orden de la concentración inicial?","Comment la demi-vie d'ordre 1 dépend-elle de la concentration initiale ?","Как период полураспада первого порядка зависит от начальной концентрации?"],2],
+  [["Đơn vị của hằng số tốc độ k cho phản ứng bậc hai tổng thể là gì?","What are the units of k for an overall second-order reaction?","总二级反应的速率常数k单位是什么？","全体で二次反応の速度定数kの単位は？","전체 2차 반응 속도상수 k의 단위는?","¿Cuáles son las unidades de k para orden total dos?","Quelles sont les unités de k pour un ordre global deux ?","Каковы единицы k для реакции суммарного второго порядка?"],0]];
+ var kinOpts=[
+  [["Giảm năng lượng hoạt hóa","Lowering activation energy","降低活化能","活性化エネルギーを下げる","활성화 에너지를 낮춰요","Bajando la energía de activación","En abaissant l'énergie d'activation","Снижая энергию активации"],
+   ["Tăng ΔH phản ứng","Increasing ΔH","增大ΔH","ΔHを増やす","ΔH를 키워요","Aumentando ΔH","En augmentant ΔH","Увеличивая ΔH"],
+   ["Đổi vị trí cân bằng","Shifting equilibrium","移动平衡","平衡を移動させる","평형을 이동시켜요","Desplazando el equilibrio","En déplaçant l'équilibre","Смещая равновесие"],
+   ["Tăng khối lượng chất phản ứng","Increasing reactant mass","增加反应物质量","反応物の質量を増やす","반응물 질량을 늘려요","Aumentando la masa","En augmentant la masse","Увеличивая массу"]],
+  WO(["faster","slower","same","stops"]),
+  WO(["increases","decreases","same","stops"]),
+  ["M⁻¹·s⁻¹","s⁻¹","M·s⁻¹","mol·s⁻¹"]];
+ var WHY_KIN=["Đây là kết luận chuẩn của động học hóa học cho tình huống này.","This is the standard kinetics conclusion for this situation.","这是该情形下化学动力学的标准结论。","この状況での反応速度論の標準的な結論だよ。","이 상황에 대한 반응속도론의 표준 결론이에요.","Es la conclusión estándar de cinética aquí.","C'est la conclusion standard de cinétique ici.","Это стандартный вывод химической кинетики здесь."];
+ kinQ.forEach(function(it,i){BQ("ap","kinetics",it[0],kinOpts[i],it[1],WHY_KIN);});
+
+ /* thermo 8 */
+ [[100,4.18,10,4180],[50,4.18,20,4180],[200,4.18,5,4180],[10,4.18,30,1254]].forEach(function(v){
+  BQ("ap","thermo",
+   F(["Đun {0} g nước (c = {1} J/g·°C) tăng {2} °C cần bao nhiêu nhiệt lượng?","How much heat warms {0} g of water (c = {1} J/g·°C) by {2} °C?","加热{0} g水（c = {1} J/g·°C）升高{2} °C需要多少热量？","{0} gの水（c = {1} J/g·°C）を{2} °C温める熱量は？","물 {0} g(c = {1} J/g·°C)을 {2} °C 데우는 데 필요한 열량은?","¿Cuánto calor calienta {0} g de agua (c = {1} J/g·°C) en {2} °C?","Quelle chaleur réchauffe {0} g d'eau (c = {1} J/g·°C) de {2} °C ?","Сколько тепла нагреет {0} г воды (c = {1} Дж/г·°C) на {2} °C?"],[v[0],v[1],v[2]]),
+   numOpts(v[3],v[3],-v[3]/2,v[3]*2).map(function(x){return x+" J";}),0,
+   F(["q = mcΔT = {0} × {1} × {2} = {3} J.","q = mcΔT = {0} × {1} × {2} = {3} J.","q = mcΔT = {0} × {1} × {2} = {3} J。","q = mcΔT = {0} × {1} × {2} = {3} J。","q = mcΔT = {0} × {1} × {2} = {3} J.","q = mcΔT = {0} × {1} × {2} = {3} J.","q = mcΔT = {0} × {1} × {2} = {3} J.","q = mcΔT = {0} × {1} × {2} = {3} Дж."],[v[0],v[1],v[2],v[3]]));
+ });
+ var thQ=[
+  [["Phản ứng có ΔH âm là phản ứng nào?","A reaction with negative ΔH is…","ΔH为负的反应是…","ΔHが負の反応は…","ΔH가 음수인 반응은…","Una reacción con ΔH negativo es…","Une réaction avec ΔH négatif est…","Реакция с отрицательным ΔH — …"],0],
+  [["Phản ứng có ΔH dương là phản ứng nào?","A reaction with positive ΔH is…","ΔH为正的反应是…","ΔHが正の反応は…","ΔH가 양수인 반응은…","Una reacción con ΔH positivo es…","Une réaction avec ΔH positif est…","Реакция с положительным ΔH — …"],1],
+  [["Đảo ngược một phản ứng làm ΔH thế nào?","Reversing a reaction does what to ΔH?","逆转反应对ΔH有何影响？","反応を逆にするとΔHはどうなる？","반응을 뒤집으면 ΔH는 어떻게 되나요?","Invertir una reacción hace que ΔH…","Inverser une réaction fait que ΔH…","Обращение реакции делает ΔH…"],0],
+  [["Nhân hệ số phương trình với 2 làm ΔH thế nào?","Multiplying a reaction equation by 2 does what to ΔH?","方程式系数乘2对ΔH有何影响？","反応式を2倍するとΔHはどうなる？","반응식을 2배 하면 ΔH는 어떻게 되나요?","Multiplicar la ecuación por 2 hace que ΔH…","Multiplier l'équation par 2 fait que ΔH…","Умножение уравнения на 2 делает ΔH…"],0]];
+ var thOpts=[
+  WO(["exothermic","endothermic","same","stops"]),WO(["exothermic","endothermic","same","stops"]),
+  [["Đổi dấu","Changes sign","变号","符号が変わる","부호가 바뀌어요","Cambia de signo","Change de signe","Меняет знак"],
+   ["Giữ nguyên","Stays the same","不变","変わらない","그대로예요","Queda igual","Reste pareil","Остаётся тем же"],
+   ["Gấp đôi","Doubles","加倍","2倍になる","두 배가 돼요","Se duplica","Double","Удваивается"],
+   ["Bằng 0","Becomes zero","变为0","0になる","0이 돼요","Se vuelve cero","Devient zéro","Становится нулём"]],
+  [["Gấp đôi","Doubles","加倍","2倍になる","두 배가 돼요","Se duplica","Double","Удваивается"],
+   ["Giữ nguyên","Stays the same","不变","変わらない","그대로예요","Queda igual","Reste pareil","Остаётся тем же"],
+   ["Đổi dấu","Changes sign","变号","符号が変わる","부호가 바뀌어요","Cambia de signo","Change de signe","Меняет знак"],
+   ["Chia đôi","Halves","减半","半分になる","절반이 돼요","Se reduce a la mitad","Est divisé par deux","Уменьшается вдвое"]]];
+ var WHY_TH=["Quy ước dấu ΔH và định luật Hess cho kết quả này.","The ΔH sign convention and Hess's law give this result.","ΔH符号约定和盖斯定律给出这一结果。","ΔHの符号の約束とヘスの法則でこの結果になる。","ΔH 부호 약속과 헤스 법칙으로 이 결과가 나와요.","La convención de signo de ΔH y la ley de Hess dan esto.","La convention de signe de ΔH et la loi de Hess donnent ceci.","Знак ΔH и закон Гесса дают этот результат."];
+ thQ.forEach(function(it,i){BQ("ap","thermo",it[0],thOpts[i],it[1],WHY_TH);});
+
+ /* electrochem / redox 9 */
+ [[0.34,-0.76,1.10],[0.80,-0.76,1.56],[0.34,-0.44,0.78],[-0.13,-0.76,0.63]].forEach(function(v){
+  BQ("ap","electro",
+   F(["Pin galvanic có E° catot = {0} V và E° anot = {1} V. E° pin là bao nhiêu?","A galvanic cell has E° cathode = {0} V and E° anode = {1} V. What is E° cell?","原电池E°阴极 = {0} V，E°阳极 = {1} V，E°电池是多少？","ガルバニ電池でE°カソード = {0} V、E°アノード = {1} VのときE°電池は？","갈바니 전지에서 E° 음극 = {0} V, E° 양극 = {1} V일 때 E° 전지는?","Una celda galvánica tiene E° cátodo = {0} V y E° ánodo = {1} V. ¿E° celda?","Une pile galvanique a E° cathode = {0} V et E° anode = {1} V. E° pile ?","У гальванического элемента E° катода = {0} В и E° анода = {1} В. E° элемента?"],[v[0],v[1]]),
+   numOpts(v[2],0.42,-0.42,1).map(function(x){return x+" V";}),0,
+   F(["E° pin = E° catot − E° anot = {0} − ({1}) = {2} V.","E° cell = E° cathode − E° anode = {0} − ({1}) = {2} V.","E°电池 = E°阴极 − E°阳极 = {0} − ({1}) = {2} V。","E°電池 = E°カソード − E°アノード = {0} − ({1}) = {2} V。","E° 전지 = E° 음극 − E° 양극 = {0} − ({1}) = {2} V.","E° celda = E° cátodo − E° ánodo = {0} − ({1}) = {2} V.","E° pile = E° cathode − E° anode = {0} − ({1}) = {2} V.","E° элемента = E° катода − E° анода = {0} − ({1}) = {2} В."],[v[0],v[1],fmtN(v[2])]));
+ });
+ var elQ=[
+  [["Số oxi hóa của S trong H₂SO₄ là bao nhiêu?","What is the oxidation number of S in H₂SO₄?","H₂SO₄中S的氧化数是多少？","H₂SO₄のSの酸化数は？","H₂SO₄에서 S의 산화수는?","¿Cuál es el número de oxidación del S en H₂SO₄?","Quel est le nombre d'oxydation de S dans H₂SO₄ ?","Какова степень окисления S в H₂SO₄?"],0],
+  [["Số oxi hóa của Mn trong KMnO₄ là bao nhiêu?","What is the oxidation number of Mn in KMnO₄?","KMnO₄中Mn的氧化数是多少？","KMnO₄のMnの酸化数は？","KMnO₄에서 Mn의 산화수는?","¿Cuál es el número de oxidación del Mn en KMnO₄?","Quel est le nombre d'oxydation de Mn dans KMnO₄ ?","Какова степень окисления Mn в KMnO₄?"],0],
+  [["Trong pin galvanic, sự oxi hóa xảy ra ở điện cực nào?","In a galvanic cell, oxidation occurs at which electrode?","原电池中氧化发生在哪个电极？","ガルバニ電池で酸化が起こる電極は？","갈바니 전지에서 산화가 일어나는 전극은?","En una celda galvánica, la oxidación ocurre en…","Dans une pile galvanique, l'oxydation a lieu à…","В гальваническом элементе окисление происходит на…"],0],
+  [["Chất mất electron trong phản ứng oxi hóa–khử trải qua quá trình nào?","A substance that loses electrons in a redox reaction undergoes…","氧化还原反应中失去电子的物质经历…","酸化還元反応で電子を失う物質は…","산화환원 반응에서 전자를 잃는 물질은…","Una sustancia que pierde electrones en redox sufre…","Une substance qui perd des électrons en redox subit…","Вещество, теряющее электроны в ОВР, подвергается…"],0],
+  [["Chất nhận electron trong phản ứng oxi hóa–khử trải qua quá trình nào?","A substance that gains electrons in a redox reaction undergoes…","氧化还原反应中得到电子的物质经历…","酸化還元反応で電子を得る物質は…","산화환원 반응에서 전자를 얻는 물질은…","Una sustancia que gana electrones en redox sufre…","Une substance qui gagne des électrons en redox subit…","Вещество, получающее электроны в ОВР, подвергается…"],1]];
+ var elOpts=[["+6","+4","+2","−2"],["+7","+5","+3","+1"],WO(["anode","cathode","same","stops"]),
+  WO(["oxidation","reduction","melting","evaporation"]),WO(["oxidation","reduction","melting","evaporation"])];
+ var WHY_EL=["Quy tắc số oxi hóa / định nghĩa anot–catot cho đáp án này.","Oxidation-number rules / anode–cathode definitions give this answer.","氧化数规则/阳极阴极定义给出这一答案。","酸化数の規則／アノード・カソードの定義でこの答えになる。","산화수 규칙/양극·음극 정의로 이 답이 나와요.","Las reglas de oxidación / ánodo–cátodo dan esta respuesta.","Les règles d'oxydation / anode–cathode donnent cette réponse.","Правила степеней окисления / анод–катод дают этот ответ."];
+ elQ.forEach(function(it,i){BQ("ap","electro",it[0],elOpts[i],it[1],WHY_EL);});
+
+ /* atomic / IMF 8 */
+ var apQ=[
+  [["Chất nào có nhiệt độ sôi cao nhất nhờ liên kết hiđro?","Which substance has the highest boiling point due to hydrogen bonding?","哪种物质因氢键沸点最高？","水素結合により沸点が最も高い物質は？","수소 결합으로 끓는점이 가장 높은 물질은?","¿Qué sustancia tiene el punto de ebullición más alto por puentes de hidrógeno?","Quelle substance a le point d'ébullition le plus haut par liaisons hydrogène ?","У какого вещества самая высокая температура кипения из-за водородных связей?"],0],
+  [["Lực liên phân tử mạnh nhất trong CH₄ lỏng là gì?","What is the strongest intermolecular force in liquid CH₄?","液态CH₄中最强的分子间力是什么？","液体CH₄で最も強い分子間力は？","액체 CH₄에서 가장 강한 분자간 힘은?","¿Cuál es la fuerza intermolecular más fuerte en CH₄ líquido?","Quelle est la force intermoléculaire la plus forte dans CH₄ liquide ?","Какая межмолекулярная сила самая сильная в жидком CH₄?"],0],
+  [["Phổ quang electron (PES) của một nguyên tố cho biết điều gì?","Photoelectron spectroscopy (PES) of an element shows what?","元素的光电子能谱（PES）显示什么？","元素の光電子分光（PES）は何を示す？","원소의 광전자 분광(PES)은 무엇을 보여주나요?","La espectroscopía fotoelectrónica (PES) muestra…","La spectroscopie photoélectronique (PES) montre…","Фотоэлектронная спектроскопия (PES) показывает…"],0],
+  [["Electron ở lớp vỏ nào bị loại bỏ dễ nhất khỏi nguyên tử?","Electrons in which shell are removed most easily from an atom?","哪个电子层的电子最容易从原子中移除？","どの殻の電子が原子から最も取り除きやすい？","어느 껍질의 전자가 원자에서 가장 쉽게 제거되나요?","¿Los electrones de qué capa se quitan más fácil?","Les électrons de quelle couche s'enlèvent le plus facilement ?","Электроны какой оболочки удаляются легче всего?"],0],
+  [["Cấu hình electron của Fe²⁺ là gì? (Fe: [Ar] 4s² 3d⁶)","What is the electron configuration of Fe²⁺? (Fe: [Ar] 4s² 3d⁶)","Fe²⁺的电子构型是什么？（Fe: [Ar] 4s² 3d⁶）","Fe²⁺の電子配置は？（Fe: [Ar] 4s² 3d⁶）","Fe²⁺의 전자 배치는? (Fe: [Ar] 4s² 3d⁶)","¿Cuál es la configuración electrónica de Fe²⁺? (Fe: [Ar] 4s² 3d⁶)","Quelle est la configuration électronique de Fe²⁺ ? (Fe : [Ar] 4s² 3d⁶)","Какова электронная конфигурация Fe²⁺? (Fe: [Ar] 4s² 3d⁶)"],0],
+  [["Chất nào là chất điện li mạnh trong nước?","Which substance is a strong electrolyte in water?","哪种物质是水中的强电解质？","水中で強電解質はどれ？","물에서 강한 전해질은 무엇인가요?","¿Qué sustancia es un electrolito fuerte en agua?","Quelle substance est un électrolyte fort dans l'eau ?","Какое вещество — сильный электролит в воде?"],0],
+  [["Axit yếu CH₃COOH trong nước tồn tại chủ yếu dạng nào?","Weak acid CH₃COOH in water exists mainly as…","弱酸CH₃COOH在水中主要以什么形式存在？","弱酸CH₃COOHは水中で主にどの形で存在する？","약산 CH₃COOH은 물에서 주로 어떤 형태로 존재하나요?","El ácido débil CH₃COOH en agua existe principalmente como…","L'acide faible CH₃COOH dans l'eau existe surtout comme…","Слабая кислота CH₃COOH в воде существует в основном как…"],0],
+  [["Dung dịch đệm chống thay đổi pH tốt nhất khi nào?","A buffer resists pH change best when…","缓冲溶液何时最能抵抗pH变化？","緩衝液がpH変化に最もよく抵抗するのはいつ？","완충 용액이 pH 변화에 가장 잘 저항하는 때는?","Un tampón resiste mejor el cambio de pH cuando…","Un tampon résiste le mieux au changement de pH quand…","Буфер лучше всего сопротивляется изменению pH, когда…"],0]];
+ var apOpts=[
+  ["H₂O","CH₄","CO₂","O₂"],
+  [["Lực phân tán London","London dispersion forces","伦敦色散力","ロンドン分散力","런던 분산력","Fuerzas de dispersión de London","Forces de dispersion de London","Лондоновские дисперсионные силы"],
+   ["Liên kết hiđro","Hydrogen bonding","氢键","水素結合","수소 결합","Puentes de hidrógeno","Liaisons hydrogène","Водородные связи"],
+   ["Lưỡng cực–lưỡng cực","Dipole–dipole","偶极-偶极","双極子-双極子","쌍극자-쌍극자","Dipolo–dipolo","Dipôle–dipôle","Диполь-дипольные"],
+   ["Liên kết ion","Ionic bonding","离子键","イオン結合","이온 결합","Enlace iónico","Liaison ionique","Ионная связь"]],
+  [["Năng lượng liên kết của electron theo lớp vỏ con","Binding energies of electrons by subshell","各亚层电子的结合能","副殻ごとの電子の結合エネルギー","부껍질별 전자 결합 에너지","Energías de enlace por subcapa","Énergies de liaison par sous-couche","Энергии связи электронов по подуровням"],
+   ["Khối lượng hạt nhân","Mass of the nucleus","原子核质量","原子核の質量","원자핵 질량","Masa del núcleo","Masse du noyau","Массу ядра"],
+   ["Số neutron","Number of neutrons","中子数","中性子の数","중성자 수","Número de neutrones","Nombre de neutrons","Число нейтронов"],
+   ["Màu của nguyên tố","Color of the element","元素颜色","元素の色","원소 색","Color del elemento","Couleur de l'élément","Цвет элемента"]],
+  [["Lớp ngoài cùng (hóa trị)","Outermost (valence) shell","最外层（价层）","最外殻（価電子）","가장 바깥(원자가) 껍질","Capa externa (valencia)","Couche externe (valence)","Внешняя (валентная) оболочка"],
+   ["Lớp trong cùng","Innermost shell","最内层","最も内側の殻","가장 안쪽 껍질","Capa interna","Couche interne","Внутренняя оболочка"],
+   ["Hạt nhân","The nucleus","原子核","原子核","원자핵","El núcleo","Le noyau","Ядро"],
+   ["Mọi lớp như nhau","All shells equally","所有层相同","すべての殻が同じ","모든 껍질이 같아요","Todas igual","Toutes également","Все оболочки одинаково"]],
+  ["[Ar] 3d⁶","[Ar] 4s² 3d⁴","[Ar] 4s¹ 3d⁵","[Ar] 3d⁸"],
+  ["NaCl","CH₃COOH","Sugar (C₁₂H₂₂O₁₁)","Ethanol (C₂H₅OH)"],
+  [["Phân tử CH₃COOH chưa phân li","Undissociated CH₃COOH molecules","未电离的CH₃COOH分子","解離していないCH₃COOH分子","해리되지 않은 CH₃COOH 분자","Moléculas de CH₃COOH sin disociar","Molécules de CH₃COOH non dissociées","Недиссоциированные молекулы CH₃COOH"],
+   ["Ion H⁺ và CH₃COO⁻ hoàn toàn","Fully as H⁺ and CH₃COO⁻ ions","完全以H⁺和CH₃COO⁻离子存在","完全にH⁺とCH₃COO⁻イオン","완전히 H⁺와 CH₃COO⁻ 이온","Totalmente como iones H⁺ y CH₃COO⁻","Entièrement en ions H⁺ et CH₃COO⁻","Полностью как ионы H⁺ и CH₃COO⁻"],
+   ["Khí CO₂","CO₂ gas","CO₂气体","CO₂気体","CO₂ 기체","Gas CO₂","Gaz CO₂","Газ CO₂"],
+   ["Chất rắn kết tủa","A solid precipitate","固体沉淀","固体沈殿","고체 침전","Un precipitado sólido","Un précipité solide","Твёрдый осадок"]],
+  [["pH gần pKa của axit yếu","pH is near the weak acid's pKa","pH接近弱酸的pKa","pHが弱酸のpKaに近い","pH가 약산 pKa에 가까울 때","El pH está cerca del pKa del ácido débil","Le pH est proche du pKa de l'acide faible","pH близко к pKa слабой кислоты"],
+   ["pH = 0","pH = 0","pH = 0","pH = 0","pH = 0","pH = 0","pH = 0","pH = 0"],
+   ["pH = 14","pH = 14","pH = 14","pH = 14","pH = 14","pH = 14","pH = 14","pH = 14"],
+   ["Không có axit yếu","No weak acid is present","没有弱酸","弱酸がない","약산이 없을 때","No hay ácido débil","Aucun acide faible","Слабой кислоты нет"]]];
+ var WHY_AP=["Đây là kết luận chuẩn AP Chemistry cho khái niệm này.","This is the standard AP Chemistry conclusion for this concept.","这是AP Chemistry对这一概念的标准结论。","この概念についてのAP Chemistryの標準的な結論だよ。","이 개념에 대한 AP Chemistry 표준 결론이에요.","Es la conclusión estándar de AP Chemistry aquí.","C'est la conclusion standard AP Chemistry ici.","Это стандартный вывод AP Chemistry здесь."];
+ apQ.forEach(function(it,i){BQ("ap","atomic",it[0],apOpts[i],it[1],WHY_AP);});
+})();
+
+/* Gộp câu sẵn có (gốc tự soạn theo dạng đề) vào ngân hàng */
+REGENTS_QS.forEach(function(q,i){q.id="regents-orig-"+(i+1);q.kind="regents";q.srcName=STYLE_LABEL.regents;q.srcKind="original";BANK.push(q);});
+AP_QS.forEach(function(q,i){q.id="ap-orig-"+(i+1);q.kind="ap";q.srcName=STYLE_LABEL.ap;q.srcKind="apstyle";BANK.push(q);});
+var BANK_BY_KIND={elem:[],middle:[],regents:[],ap:[]};
+BANK.forEach(function(q){BANK_BY_KIND[q.kind].push(q);});
+/* Nguồn Adapted theo họ câu: [kind, id từ, id đến, đề gốc]. Mỗi họ đã đối
+   chiếu trong PDF chính thức; câu trong họ là biến thể đổi số/bối cảnh. */
+var SRC_RANGES=[
+ ["elem",1,12,"NY Grade 8 Science June 2017 Q36"],
+ ["elem",13,22,"NY Grade 5 Science 2024 Q19"],
+ ["elem",23,32,"NY Grade 4 Science June 2017 Q26"],
+ ["elem",33,40,"NY Grade 4 Science June 2022 Q16"],
+ ["elem",41,48,"NY Grade 5 Science 2025 Q7"],
+ ["elem",49,58,"NY Grade 5 Science 2025 Q9"],
+ ["elem",59,70,"NY Grade 8 Science June 2018 Q39"],
+ ["middle",1,8,"NY Grade 8 Science 2025 Q1"],
+ ["middle",9,20,"NY Grade 8 Science June 2018 Q41"],
+ ["middle",21,26,"NY Regents Chemistry Aug 2018 Q31"],
+ ["middle",27,32,"NY Regents Chemistry June 2023 Q33"],
+ ["middle",33,42,"NY Grade 8 Science June 2018 Q54"],
+ ["middle",43,52,"NY Regents Chemistry Jan 2023 Q27"],
+ ["middle",53,62,"NY Regents Chemistry Jan 2018 Q60"],
+ ["middle",63,67,"NY Grade 8 Science June 2018 Q82"],
+ ["middle",71,80,"NY Grade 8 Science 2024 Q51"],
+ ["regents",1,6,"NY Regents Chemistry June 2018 Q34"],
+ ["regents",7,12,"NY Regents Chemistry June 2024 Q31"],
+ ["regents",13,13,"NY Regents Chemistry Jan 2017 Q33"],
+ ["regents",14,14,"NY Regents Chemistry Aug 2023 Q35"],
+ ["regents",15,15,"NY Regents Chemistry Jan 2024 Q16"],
+ ["regents",17,17,"NY Regents Chemistry Jan 2017 Q52"],
+ ["regents",18,18,"NY Regents Chemistry June 2018 Q51"],
+ ["regents",21,23,"NY Regents Chemistry Jan 2017 Q19"],
+ ["regents",24,26,"NY Regents Chemistry Jan 2023 Q34"],
+ ["regents",27,27,"NY Regents Chemistry Jan 2017 Q13"],
+ ["regents",28,28,"NY Regents Chemistry June 2022 Q35"],
+ ["regents",29,30,"NY Regents Chemistry Jan 2024 Q14"],
+ ["regents",31,36,"NY Regents Chemistry Jan 2018 Q36"],
+ ["regents",37,42,"NY Regents Chemistry Jan 2023 Q68"],
+ ["regents",43,46,"NY Regents Chemistry June 2024 Q10"],
+ ["regents",47,50,"NY Regents Chemistry Aug 2024 Q48"],
+ ["regents",51,55,"NY Regents Chemistry June 2018 Q65"],
+ ["regents",56,58,"NY Regents Chemistry Aug 2017 Q39"],
+ ["regents",59,62,"NY Regents Chemistry Jan 2023 Q63"],
+ ["regents",63,65,"NY Regents Chemistry Jan 2019 Q81"]
+];
+var SRC_ORIG={
+ "regents-orig-1":"NY Regents Chemistry June 2024 Q31",
+ "regents-orig-2":"NY Regents Chemistry Jan 2019 Q56",
+ "regents-orig-3":"NY Regents Chemistry Aug 2018 Q15",
+ "regents-orig-4":"NY Regents Chemistry Jan 2018 Q58",
+ "regents-orig-5":"NY Regents Chemistry June 2018 Q54",
+ "regents-orig-6":"NY Regents Chemistry June 2022 Q7",
+ "regents-orig-7":"NY Regents Chemistry June 2018 Q38",
+ "regents-orig-8":"NY Regents Chemistry Jan 2018 Q60",
+ "regents-orig-9":"NY Regents Chemistry Aug 2022 Q59",
+ "regents-orig-11":"NY Regents Chemistry Jan 2019 Q38",
+ "regents-orig-12":"NY Regents Chemistry Aug 2017 Q39",
+ "regents-orig-13":"NY Regents Chemistry Jan 2024 Q48",
+ "regents-orig-14":"NY Regents Chemistry Jan 2019 Q28",
+ "regents-orig-15":"NY Regents Chemistry Jan 2023 Q75",
+ "regents-orig-16":"NY Regents Chemistry Jan 2018 Q81",
+ "regents-orig-17":"NY Regents Chemistry Jan 2017 Q80",
+ "regents-orig-18":"NY Regents Chemistry Jan 2018 Q46",
+ "regents-orig-19":"NY Regents Chemistry Jan 2018 Q73",
+ "regents-orig-20":"NY Regents Chemistry Jan 2018 Q19",
+ "regents-orig-21":"NY Regents Chemistry Jan 2017 Q37",
+ "regents-orig-22":"NY Regents Chemistry Jan 2018 Q36",
+ "regents-orig-23":"NY Regents Chemistry Jan 2023 Q63",
+ "regents-orig-24":"NY Regents Chemistry Jan 2017 Q40",
+ "regents-orig-25":"NY Regents Chemistry Jan 2023 Q35"
+};
+BANK.forEach(function(q){
+  var label=SRC_ORIG[q.id]||null;
+  if(!label){
+    var m=/^(elem|middle|regents)-(\d+)$/.exec(q.id);
+    if(m)for(var i=0;i<SRC_RANGES.length;i++){
+      var r=SRC_RANGES[i];
+      if(r[0]===m[1]&&+m[2]>=r[1]&&+m[2]<=r[2]){label=r[3];break;}
+    }
+  }
+  if(label){q.srcKind="adapted";q.srcName="Adapted · "+label+" — numbers/context changed";}
+});
+
+
+var EXAM_KINDS=["elem","middle","regents","ap"];
+var EXAMS={
+  elem:{minutes:15,draw:15,icon:"🌱",short:"K–5"},
+  middle:{minutes:20,draw:15,icon:"🔬",short:"6–8"},
+  regents:{minutes:45,draw:20,nameKey:"regentsName",icon:"🗽",short:"Regents"},
+  ap:{minutes:50,draw:15,nameKey:"apName",icon:"🎓",short:"AP"}
+};
+/* Bộ cố định: chia toàn bộ ngân hàng từng cấp thành các bộ đánh số không
+   trùng, phủ 100% câu. Thứ tự cố định, cân bằng chủ đề theo vòng tròn
+   (xếp theo chủ đề rồi chia đều), mỗi bộ bằng cỡ bộ Random (bộ cuối có thể
+   ít câu hơn). */
+var FIXED_SETS={};
+EXAM_KINDS.forEach(function(kind){
+  var byTopic={},order=[];
+  BANK_BY_KIND[kind].forEach(function(q){
+    if(!byTopic[q.topic]){byTopic[q.topic]=[];order.push(q.topic);}
+    byTopic[q.topic].push(q);
+  });
+  var seq=[],round=0,added=true;
+  while(added){
+    added=false;
+    order.forEach(function(t){
+      if(round<byTopic[t].length){seq.push(byTopic[t][round]);added=true;}
+    });
+    round++;
+  }
+  var sets=[],size=EXAMS[kind].draw;
+  for(var i=0;i<seq.length;i+=size)sets.push(seq.slice(i,i+size));
+  FIXED_SETS[kind]=sets;
+});
+function examKindName(kind){
+  if(kind==="elem")return lvName(1)+" · "+lvGrades(1);
+  if(kind==="middle")return lvName(2)+" · "+lvGrades(2);
+  return T5(EXAMS[kind].nameKey);
+}
+function shuffleArr(a){
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+/* Bốc bộ đề mới: ưu tiên câu chưa gặp gần đây (đến khi gần hết ngân hàng mới
+   quay vòng), cân bằng chủ đề theo vòng tròn, xáo trộn thứ tự đáp án. */
+function drawExamSet(kind){
+  var pool=BANK_BY_KIND[kind],n=Math.min(EXAMS[kind].draw,pool.length);
+  var recent=(examRecent[kind]||[]).slice();
+  var recentSet={};recent.forEach(function(id){recentSet[id]=true;});
+  var unseen=pool.filter(function(q){return !recentSet[q.id];});
+  var chosen=[];
+  if(unseen.length>=n){
+    chosen=pickByTopic(unseen,n);
+    examRecent[kind]=recent.concat(chosen.map(function(q){return q.id;}));
+  }else{
+    /* gần hết ngân hàng: lấy hết câu chưa gặp, bổ sung từ câu gặp lâu nhất rồi reset vòng */
+    chosen=unseen.slice();
+    var oldest=recent.map(function(id){return pool.filter(function(q){return q.id===id;})[0];})
+      .filter(function(q){return q&&chosen.indexOf(q)<0;});
+    chosen=chosen.concat(pickByTopic(oldest,n-chosen.length));
+    examRecent[kind]=chosen.map(function(q){return q.id;});
+  }
+  if(examRecent[kind].length>pool.length)examRecent[kind]=examRecent[kind].slice(-pool.length);
+  saveProgress();
+  return shuffleArr(chosen.map(cloneShuffled));
+}
+function pickByTopic(candidates,n){
+  var byTopic={},order=[];
+  shuffleArr(candidates.slice()).forEach(function(q){
+    if(!byTopic[q.topic]){byTopic[q.topic]=[];order.push(q.topic);}
+    byTopic[q.topic].push(q);
+  });
+  shuffleArr(order);
+  var out=[],round=0;
+  while(out.length<n){
+    var progressed=false;
+    for(var i=0;i<order.length&&out.length<n;i++){
+      var arr=byTopic[order[i]];
+      if(round<arr.length){out.push(arr[round]);progressed=true;}
+    }
+    if(!progressed)break;
+    round++;
+  }
+  return out;
+}
+function cloneShuffled(q){
+  var c={};for(var k in q)c[k]=q[k];
+  if(q.type==="mcq"&&q.opts){
+    var idx=q.opts.map(function(_,i){return i;});
+    shuffleArr(idx);
+    c.opts=idx.map(function(i){return q.opts[i];});
+    c.a=idx.indexOf(q.a);
+  }
+  return c;
+}
 var exam=null; /* {kind,q,answers,flags,remain,totalSec,submitted,timeUp,confirm,frqPts,newBest} */
 var examTimerInt=null;
-function examMaxPts(kind){
-  return EXAMS[kind].qs.reduce(function(s,q){return s+(q.type==="frq"?q.rubric.length:1);},0);
+function examMaxPts(){
+  return exam.qs.reduce(function(s,q){return s+(q.type==="frq"?q.rubric.length:1);},0);
 }
 function examAnswered(q,i){
   var a=exam.answers[i];
@@ -5123,7 +5918,7 @@ function examAnswered(q,i){
   return a!==undefined&&String(a).trim()!=="";
 }
 function examAnsweredCount(){
-  return EXAMS[exam.kind].qs.filter(function(q,i){return examAnswered(q,i);}).length;
+  return exam.qs.filter(function(q,i){return examAnswered(q,i);}).length;
 }
 function escHtml(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
@@ -5139,33 +5934,65 @@ function examBestText(kind){
   if(!b)return T5("notTaken");
   return "🏆 "+T5("best")+": "+b.pct+"% ("+b.score+"/"+b.total+" "+T5("points")+")";
 }
+function fixedSetsHTML(kind){
+  var sets=FIXED_SETS[kind];
+  var done=sets.filter(function(_,i){return examSets[kind+"-"+(i+1)];}).length;
+  return "<div class='exam-sets-label'>📚 "+T5("fixedSets")+" · "+T5("setsDone")+" "+done+"/"+sets.length+"</div>"+
+    "<div class='exam-sets'>"+sets.map(function(set,i){
+      var n=i+1,rec=examSets[kind+"-"+n];
+      var isActive=exam&&!exam.submitted&&exam.kind===kind&&exam.setNo===n;
+      return "<button class='exam-set-btn"+(rec?" done":"")+"' data-exam-set='"+kind+":"+n+"'>"+
+        (isActive?"⏱ ":"")+T5("setWord")+" "+n+" · "+set.length+" "+T5("questionsWord")+
+        "<small>"+(rec?("✓ "+rec.pct+"% ("+rec.score+"/"+rec.total+") · "+rec.attempts+" "+T5("attemptsWord")):T5("notTaken"))+"</small></button>";
+    }).join("")+"</div>";
+}
 function openExamHub(){
   var active=exam&&!exam.submitted;
+  var hist=examHistory.slice(-8).reverse();
   $("menuSheet").innerHTML=sheetHead("📝 "+T3("test")+" · "+T5("examTitle"))+
-    "<p style='margin:0;font-weight:800;color:var(--muted);line-height:1.5'>"+T5("examHubNote")+"<br>"+lvName(3)+" · "+lvGrades(3)+" · US 9–12</p>"+
-    ["regents","ap"].map(function(kind){
+    "<p style='margin:0;font-weight:800;color:var(--muted);line-height:1.5'>"+T5("examHubNote")+"</p>"+
+    EXAM_KINDS.map(function(kind){
       var d=EXAMS[kind];
       var isActive=active&&exam.kind===kind;
       return "<div class='exam-tile'>"+
-        "<div class='exam-tile-head'><span class='exam-tile-ico'>"+d.icon+"</span><span><b>"+T5(d.nameKey)+"</b><br>"+
-        "<small>"+T5(d.descKey)+"</small></span></div>"+
+        "<div class='exam-tile-head'><span class='exam-tile-ico'>"+d.icon+"</span><span><b>"+examKindName(kind)+"</b><br>"+
+        "<small>"+d.draw+" "+T5("questionsWord")+" · "+d.minutes+" "+T3("minutes")+" · "+T5("bankWord")+": "+BANK_BY_KIND[kind].length+" "+T5("questionsWord")+" · "+T5("randomDraw")+"</small></span></div>"+
         "<div class='exam-best'>"+examBestText(kind)+"</div>"+
-        "<button class='cta-btn' data-exam-start='"+kind+"'>"+(isActive?("⏱ "+fmtClock(exam.remain)+" · "+T5("resume")):T5("start"))+"</button>"+
+        "<button class='cta-btn' data-exam-start='"+kind+"'>"+(isActive&&!exam.setNo?("⏱ "+fmtClock(exam.remain)+" · "+T5("resume")):("🎲 Random · "+T5("start")))+"</button>"+
+        fixedSetsHTML(kind)+
       "</div>";
     }).join("")+
     (active?"<p class='sync-note' style='margin-top:12px'>⏸ "+T5("resumeNote")+"</p>":"")+
+    "<div class='settings-label' style='margin-top:18px'>🕘 "+T5("history")+"</div>"+
+    (hist.length?hist.map(function(h){
+      var dt=new Date(h.at);
+      var when=dt.toLocaleDateString()+" "+dt.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+      return "<div class='ach-exam-row'><span class='a-emoji'>"+EXAMS[h.kind].icon+"</span>"+
+        "<span class='a-name'>"+examKindName(h.kind)+(h.set?(" · "+T5("setWord")+" "+h.set):" · Random")+"<br><small style='color:var(--muted)'>"+when+"</small></span>"+
+        "<b>"+h.pct+"% ("+h.score+"/"+h.total+")</b></div>";
+    }).join(""):"<p class='sync-note'>"+T5("noHistory")+"</p>")+
     "<div class='info-box'><h3>ℹ️ "+T5("examTitle")+"</h3><p>"+T5("examRules")+"</p>"+
     "<p style='margin-top:8px'>"+T5("disclaimer")+"</p></div>";
   wireClose($("menuSheet"));
   Array.prototype.forEach.call($("menuSheet").querySelectorAll("[data-exam-start]"),function(b){
-    b.onclick=function(){closeSheets();startExam(b.getAttribute("data-exam-start"));};
+    b.onclick=function(){closeSheets();startExam(b.getAttribute("data-exam-start"),0);};
+  });
+  Array.prototype.forEach.call($("menuSheet").querySelectorAll("[data-exam-set]"),function(b){
+    b.onclick=function(){
+      var parts=b.getAttribute("data-exam-set").split(":");
+      closeSheets();startExam(parts[0],+parts[1]);
+    };
   });
   $("menuWrap").classList.add("show");
 }
-function startExam(kind){
-  if(!(exam&&!exam.submitted&&exam.kind===kind)){
-    exam={kind:kind,q:0,answers:{},flags:{},remain:EXAMS[kind].minutes*60,
-      totalSec:EXAMS[kind].minutes*60,submitted:false,timeUp:false,confirm:false,frqPts:{},newBest:false};
+function startExam(kind,setNo){
+  setNo=setNo||0;
+  if(!(exam&&!exam.submitted&&exam.kind===kind&&(exam.setNo||0)===setNo)){
+    var qs=setNo?FIXED_SETS[kind][setNo-1].map(cloneShuffled):drawExamSet(kind);
+    var minutes=Math.max(5,Math.round(EXAMS[kind].minutes*qs.length/EXAMS[kind].draw));
+    exam={kind:kind,setNo:setNo,qs:qs,q:0,answers:{},flags:{},remain:minutes*60,
+      totalSec:minutes*60,submitted:false,timeUp:false,confirm:false,frqPts:{},newBest:false,
+      attemptAt:Date.now()};
   }
   view="exam";
   renderChrome();renderCard();
@@ -5197,7 +6024,7 @@ function examItemPts(q,i){
   return q.rubric.filter(function(_,ri){return pts[ri];}).length;
 }
 function examScore(){
-  var qs=EXAMS[exam.kind].qs,score=0,total=examMaxPts(exam.kind);
+  var qs=exam.qs,score=0,total=examMaxPts();
   qs.forEach(function(q,i){score+=examItemPts(q,i);});
   return {score:score,total:total,pct:total?Math.round(score/total*100):0};
 }
@@ -5207,11 +6034,29 @@ function saveExamBest(){
     examBest[exam.kind]={pct:s.pct,score:s.score,total:s.total,at:Date.now()};
     exam.newBest=true;
   }
+  /* lịch sử: mỗi lượt thi một dòng; tự chấm FRQ sau nộp cập nhật cùng dòng */
+  var entry=null;
+  for(var i=examHistory.length-1;i>=0;i--)
+    if(examHistory[i].at===exam.attemptAt&&examHistory[i].kind===exam.kind){entry=examHistory[i];break;}
+  if(entry){entry.pct=s.pct;entry.score=s.score;entry.total=s.total;entry.set=exam.setNo||0;}
+  else{
+    examHistory.push({kind:exam.kind,pct:s.pct,score:s.score,total:s.total,at:exam.attemptAt||Date.now(),set:exam.setNo||0});
+    if(examHistory.length>30)examHistory=examHistory.slice(-30);
+  }
+  if(exam.setNo){
+    var key=exam.kind+"-"+exam.setNo,rec=examSets[key];
+    if(!rec||rec.lastAttemptAt!==exam.attemptAt){
+      examSets[key]={pct:s.pct,score:s.score,total:s.total,
+        attempts:(rec?rec.attempts:0)+1,at:Date.now(),lastAttemptAt:exam.attemptAt};
+    }else if(s.pct>=rec.pct){
+      rec.pct=s.pct;rec.score=s.score;rec.total=s.total;rec.at=Date.now();
+    }
+  }
   saveProgress();
 }
 function examTopicStats(){
   var map={},order=[];
-  EXAMS[exam.kind].qs.forEach(function(q,i){
+  exam.qs.forEach(function(q,i){
     if(!map[q.topic]){map[q.topic]={got:0,max:0};order.push(q.topic);}
     map[q.topic].max+=(q.type==="frq"?q.rubric.length:1);
     map[q.topic].got+=examItemPts(q,i);
@@ -5233,7 +6078,7 @@ function examHeadHTML(title){
 function renderExam(){
   var d=EXAMS[exam.kind];
   if(exam.submitted){renderExamReport();return;}
-  var qs=d.qs,q=qs[exam.q],i=exam.q;
+  var qs=exam.qs,q=qs[exam.q],i=exam.q;
   var typeLabel=q.type==="mcq"?T5("mcq"):(q.type==="short"?T5("shortAns"):T5("frq"));
   var grid=qs.map(function(qq,qi){
     var cls="qdot"+(qi===i?" cur":"")+(examAnswered(qq,qi)?" done":"")+(exam.flags[qi]?" flag":"");
@@ -5259,13 +6104,14 @@ function renderExam(){
     "<div class='exam-confirm-btns'><button class='bucket-btn' id='examKeep'>"+T5("keepWorking")+"</button>"+
     "<button class='bucket-btn exam-danger' id='examSubmitAnyway'>"+T5("submitAnyway")+"</button></div></div>":"";
   $("deck").innerHTML="<article class='card' id='card'>"+
-    examHeadHTML(d.icon+" "+d.short)+
+    examHeadHTML(d.icon+" "+d.short+" · "+(exam.setNo?(T5("setWord")+" "+exam.setNo):"Random"))+
     "<div class='ex-body'>"+
       "<div class='ex-meta'><span class='ex-type'>"+typeLabel+"</span>"+
       "<span class='ex-count'>"+T4("question")+" "+(i+1)+" / "+qs.length+"</span>"+
       "<span class='ex-count' style='margin-left:auto'>✓ "+examAnsweredCount()+" "+T5("answered")+"</span></div>"+
       "<div class='qgrid'>"+grid+"</div>"+
-      "<div class='ex-q'><p class='exam-qtext'>"+escHtml(Tx(q.q)).replace(/\n/g,"<br>")+"</p></div>"+
+      "<div class='ex-q'><p class='exam-qtext'>"+escHtml(Tx(q.q)).replace(/\n/g,"<br>")+"</p>"+
+      "<p class='exam-src'>"+escHtml(srcLabel(q))+" · "+escHtml(Tx(EXAM_TOPICS[q.topic].t))+"</p></div>"+
       body+confirm+
     "</div>"+
     "<div class='exam-nav'>"+
@@ -5282,13 +6128,13 @@ function captureExamInput(){
 }
 function examGo(qi){
   captureExamInput();
-  exam.q=Math.max(0,Math.min(EXAMS[exam.kind].qs.length-1,qi));
+  exam.q=Math.max(0,Math.min(exam.qs.length-1,qi));
   exam.confirm=false;
   renderChrome();renderCard();
 }
 function trySubmit(){
   captureExamInput();
-  var unanswered=EXAMS[exam.kind].qs.length-examAnsweredCount();
+  var unanswered=exam.qs.length-examAnsweredCount();
   if(unanswered>0&&!exam.confirm){exam.confirm=true;renderCard();return;}
   submitExam(false);
 }
@@ -5318,12 +6164,12 @@ function wireExam(){
 }
 function updateExamChrome(){
   if(view!=="exam"||!exam||exam.submitted)return;
-  var total=EXAMS[exam.kind].qs.length,done=examAnsweredCount();
+  var total=exam.qs.length,done=examAnsweredCount();
   $("progFill").style.width=(done/total*100)+"%";
   $("progCount").textContent=done+" / "+total;
 }
 function renderExamReport(){
-  var d=EXAMS[exam.kind],qs=d.qs,s=examScore();
+  var d=EXAMS[exam.kind],qs=exam.qs,s=examScore();
   var stats=examTopicStats();
   var weak=stats.filter(function(st){return st.pct<70;}).sort(function(a,b){return a.pct-b.pct;});
   var used=exam.totalSec-exam.remain;
@@ -5352,7 +6198,8 @@ function renderExamReport(){
       your=(exam.answers[i]&&String(exam.answers[i]).trim()!=="")?escHtml(exam.answers[i])+(q.unit?" "+q.unit:""):T5("noAnswer");
       correct=String(q.ans).replace(".",langIdx===1||langIdx===2||langIdx===3||langIdx===4?".":",")+(q.unit?" "+q.unit:"");
     }
-    var inner="<p class='exam-qtext'><b>"+(i+1)+".</b> "+escHtml(Tx(q.q)).replace(/\n/g,"<br>")+"</p>";
+    var inner="<p class='exam-qtext'><b>"+(i+1)+".</b> "+escHtml(Tx(q.q)).replace(/\n/g,"<br>")+"</p>"+
+      "<p class='exam-src'>"+escHtml(srcLabel(q))+"</p>";
     if(q.type==="frq"){
       inner+="<p><b>"+T5("yourAnswer")+":</b><br>"+(exam.answers[i]&&String(exam.answers[i]).trim()!==""?escHtml(exam.answers[i]).replace(/\n/g,"<br>"):T5("noAnswer"))+"</p>"+
         "<div class='model-box'><b>📝 "+T5("modelAns")+"</b><p>"+escHtml(Tx(q.model)).replace(/\n/g,"<br>")+"</p></div>"+
@@ -5375,7 +6222,8 @@ function renderExamReport(){
       (exam.timeUp?"<div class='exam-confirm'><p>⏰ "+T5("timeUp")+"</p></div>":"")+
       "<div class='exam-score'><div class='exam-bear'>"+bearSVG()+"</div>"+
         "<div class='exam-pct'>"+s.pct+"%</div>"+
-        "<div class='exam-score-sub'>"+s.score+" / "+s.total+" "+T5("points")+" · "+T5(d.nameKey)+"</div>"+
+        "<div class='exam-score-sub'>"+s.score+" / "+s.total+" "+T5("points")+" · "+examKindName(exam.kind)+
+        (exam.setNo?(" · "+T5("setWord")+" "+exam.setNo+" / "+FIXED_SETS[exam.kind].length):" · Random")+"</div>"+
         "<div class='exam-score-sub'>⏱ "+T5("timeUsed")+": "+fmtClock(used)+" · "+examBestText(exam.kind)+
         (exam.newBest?"<br><b>"+T5("newBest")+"</b>":"")+"</div>"+
       "</div>"+
@@ -5385,15 +6233,15 @@ function renderExamReport(){
       "<p class='exam-disclaimer'>"+T5("disclaimer")+"</p>"+
     "</div>"+
     "<div class='exam-nav'>"+
-      "<button class='cta-btn exam-nav-btn' id='examRetake'>"+T5("retake")+"</button>"+
+      "<button class='cta-btn exam-nav-btn' id='examRetake'>"+(exam.setNo?T5("retakeSet"):T5("retake"))+"</button>"+
       "<button class='cta-btn exam-nav-btn' id='examOther'>"+T5("otherExam")+"</button>"+
-      "<button class='cta-btn exam-nav-btn' id='examToMap'>"+T4("backMap")+"</button>"+
+      "<button class='cta-btn exam-nav-btn' id='examToHome' aria-label='"+T4("backHome")+"' title='"+T4("backHome")+"'>"+T4("backHome")+"</button>"+
     "</div>"+
   "</article>";
   $("examBack").onclick=showMap;
-  $("examRetake").onclick=function(){var k=exam.kind;exam=null;startExam(k);};
-  $("examOther").onclick=function(){var k=exam.kind==="regents"?"ap":"regents";exam=null;startExam(k);};
-  $("examToMap").onclick=showMap;
+  $("examRetake").onclick=function(){var k=exam.kind,n=exam.setNo||0;exam=null;startExam(k,n);};
+  $("examOther").onclick=function(){openExamHub();};
+  $("examToHome").onclick=showMap;
   Array.prototype.forEach.call(document.querySelectorAll("[data-review]"),function(b){
     b.onclick=function(){
       var r=b.getAttribute("data-review");
@@ -5419,7 +6267,7 @@ $("sidePrev").onclick=function(){if(view==="exam")examGo(exam.q-1);else goTo(idx
 $("sideNext").onclick=function(){if(view==="exam")examGo(exam.q+1);else goTo(idx+1);};
 $("levelPill").onclick=function(){
   if(view==="exam")openExamHub();
-  else if(view==="map")openRoadmap();
+  else if(view==="map")showMap();
   else{var nl=cur().level%3+1;for(var i=0;i<EXPS.length;i++)if(EXPS[i].level===nl){goTo(i);break;}}
 };
 $("avatarBtn").onclick=openAchievements;
