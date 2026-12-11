@@ -235,6 +235,76 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 .lesson-art{height:140px}.lesson-art.slim{height:110px}.lesson-art.exp{height:80px}
 .map-hero{min-height:170px}
 }
+/* --- phone (Pixel 3 class, <=560px): compact lesson & test so each card/question
+       fits one screen without scrolling; tablet/iPad layout above is untouched --- */
+@media(max-width:560px){
+.topbar{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:0}
+.avatar{width:36px;height:36px}
+.level-pill{min-height:34px;font-size:13px;padding:6px 11px}
+.portal-link{min-height:32px}
+.progress{padding:4px 14px 5px}.prog-track{height:10px}.prog-count{font-size:12.5px}
+.lesson-head{padding:0 12px 5px;gap:8px}
+.back-btn{width:36px;height:36px;font-size:17px}
+.lesson-head h2{font-size:15.5px}
+.exam-timer{font-size:13.5px;padding:5px 10px}
+.steps{padding:0 12px 7px;gap:6px}.steps span{font-size:12px;padding:4px 2px}
+.panel{margin:0 10px 8px;border-radius:22px}
+.panel-body{padding:12px 14px}
+.panel-body h3{font-size:17px;margin:4px 0 4px}
+.panel-body p{font-size:14.5px;line-height:1.4}
+.panel-body .big-ico{font-size:44px}
+.lesson-art{height:104px;margin-bottom:9px;border-radius:18px}
+.art-mascot{width:58px;height:58px}
+.art-ico{width:36px;height:36px;font-size:20px;left:8px;top:8px}
+/* quiz / result / experiment: decorative art yields its space to the question */
+#panelBody .lesson-art.slim{display:none}
+.formula{margin-top:9px;padding:8px 12px;font-size:15.5px;border-width:2px}
+.note{margin-top:9px;padding:8px 11px;font-size:13px;line-height:1.38}
+.dots{padding:5px}.dots i{width:8px;height:8px}
+.panel-foot{padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+.nav-btn{min-height:46px;font-size:15px;border-radius:15px}
+.bottomnav{padding:5px 10px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottomnav button{min-height:44px;font-size:12px;border-radius:13px}
+.bottomnav button .ni{font-size:18px}
+.sim-wrap canvas{height:172px}
+.slider-row{margin-top:8px;gap:9px}
+.slider-row input{height:30px}
+.slider-row label{font-size:13px}
+.slider-val{font-size:14.5px;min-width:44px}
+.observe{margin-top:8px;padding:8px 11px;font-size:13px;line-height:1.38}
+.q-meta{margin-bottom:7px;gap:5px}
+.src-tag{font-size:11px;padding:3px 8px}
+.q-text{font-size:15.5px!important;line-height:1.35}
+.opts{gap:7px;margin-top:10px}
+.opt{min-height:44px;font-size:13.5px;line-height:1.32;padding:8px 12px;border-radius:14px}
+.feedback{margin-top:8px;font-size:13.5px;min-height:0;line-height:1.4}
+.result-stars{font-size:40px}
+.exam-levels{gap:8px;margin-top:11px}
+.exam-lv{min-height:58px;padding:8px 12px;gap:10px}
+.exam-lv-main b{font-size:15px}
+.exam-lv-main small{font-size:12.5px;line-height:1.32}
+#examBody .lesson-art.slim{height:62px}
+.set-card{min-height:72px;padding:9px 11px}
+.set-card b{font-size:16px}
+.set-card small{font-size:12px;line-height:1.32}
+.set-card .set-state{font-size:12.5px}
+.set-grid{gap:8px;margin-top:11px}
+.set-actions{gap:8px;margin-top:11px}
+.set-progress{margin-top:9px;padding:8px 11px;font-size:13.5px}
+.scene{min-height:88px}
+.bubble{font-size:14px;padding:8px 12px;margin-top:8px}
+.cover-head{padding:12px 16px 4px}
+.chips{padding-top:8px}.chip{font-size:12px;padding:5px 2px}
+.start-row{padding-top:9px}
+}
+/* very short phone screens (browser chrome, split screen): shrink art/sim further */
+@media(max-width:560px) and (max-height:660px){
+.lesson-art{height:72px}
+.sim-wrap canvas{height:132px}
+.opt{min-height:40px}
+.panel-body p{font-size:14px}
+.map-hero{min-height:150px}
+}
 </style></head>
 <body>
 <div class="phone lv1" id="phone">

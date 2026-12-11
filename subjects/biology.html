@@ -1524,6 +1524,108 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .map-hero{height:104px}
   .card:has(.cover-head) .speech{left:min(34%,150px);right:12px}
 }
+/* ===== Phone portrait: lesson + test question fit one screen, no scroll =====
+   Pixel 3-class (393x786 and shorter app viewports): slim chrome, small
+   illustration strip, compact question/options. fit1..fit4 are added by
+   fitScreen() only while the question body still overflows, so long
+   questions shrink a step at a time instead of scrolling. Tablet and
+   desktop rules above are untouched. */
+@media(max-width:599px) and (orientation:portrait){
+  .topbar{padding:calc(7px + env(safe-area-inset-top,0px)) 12px 2px;gap:6px}
+  .avatar{width:40px;height:40px}
+  .level-pill{min-height:36px;padding:5px 11px;font-size:13px}
+  .heart-pill{font-size:13.5px}
+  .heart-pill .heart{font-size:16px}
+  .portal-link{font-size:11.5px;padding:6px 8px}
+  .progress{padding:3px 12px 5px;gap:8px}
+  .prog-arrow{width:30px;height:30px}
+  .prog-arrow svg{width:16px;height:16px}
+  .prog-track{height:11px}
+  .prog-count{font-size:13px;min-width:40px}
+  .deck{margin:0 10px}
+  .bottom-nav{margin-top:7px;padding-top:4px}
+  .nav-item{font-size:11.5px;padding:2px 1px;gap:1px}
+  .nav-item svg{width:22px;height:22px}
+  .cover-head{padding:10px 16px 3px}
+  .cover-head h1{font-size:20px;margin:2px 0 1px}
+  .chips{padding:5px 14px 6px;gap:6px}
+  .chip{font-size:11.5px;padding:4px 8px}
+  .step-bar{padding:5px 12px 2px;gap:6px}
+  .step-btn{min-height:39px;font-size:13px}
+  .step-btn .s-ico{font-size:15px}
+  .scene{margin:6px 10px 0}
+  .bubble-row{padding:8px 12px 2px;gap:6px}
+  .bubble-row .bear-mini svg{width:44px;height:auto;display:block}
+  .bubble{font-size:14.5px;padding:8px 38px 8px 12px}
+  .round-btn{width:40px;height:40px}
+  .dots{padding-top:6px}
+  .controls{padding:8px 14px 12px}
+  .cta-btn{min-height:50px;font-size:15.5px}
+  .lesson-visual{width:48px;height:48px;font-size:26px;right:10px;top:10px}
+  .sim-scene{flex-basis:17%;min-height:62px}
+  .sim-box{padding:6px 14px 0}
+  .sim-stage{min-height:74px}
+  .sim-emoji{font-size:56px}
+  .tap-big{width:96px;height:96px;font-size:60px}
+  .tap-row{font-size:22px;min-height:30px}
+  .sim-row{font-size:24px;padding:2px}
+  .sim-row input[type=range]{height:38px}
+  .sim-msg{font-size:14px;min-height:20px;margin-top:4px}
+  .choices{gap:7px}
+  .choice{min-height:44px;font-size:13.5px;padding:6px 8px}
+  .choice-emoji{font-size:24px;margin-right:4px}
+  .sim-choices .choice{white-space:normal}
+  .sim-choices .choice-txt{white-space:normal;overflow:visible;text-overflow:clip}
+  .ex-scene{flex-basis:56px;margin:6px 12px 0;border-radius:18px}
+  .ex-body{padding:8px 14px 2px;gap:8px}
+  .ex-body>*:first-child{margin-top:auto}
+  .ex-body>*:last-child{margin-bottom:auto}
+  .ex-meta{margin-bottom:0;gap:6px}
+  .ex-q{font-size:16.5px;line-height:1.32;padding:11px 14px;margin:0}
+  .ex-opts{gap:8px}
+  .ex-opt{min-height:48px;padding:8px 14px;font-size:15.5px;border-radius:16px}
+  .ex-feed{min-height:20px;margin:0;font-size:14px}
+  .ex-feed:not(:empty){padding:7px 12px}
+  .test-body{padding:8px 14px 4px}
+  .test-body:has(.test-head-row){display:flex;flex-direction:column;gap:8px}
+  .test-body:has(.test-head-row)>*:first-child{margin-top:auto}
+  .test-body:has(.test-head-row)>*:last-child{margin-bottom:auto}
+  .test-body:has(.test-head-row)>p:last-child{margin-top:0!important}
+  .test-head-row{margin-bottom:0;gap:6px;flex-wrap:nowrap}
+  .test-timer{font-size:14px;padding:5px 10px}
+  .test-body .choice{min-height:48px}
+  .test-src{font-size:11px;padding:2px 8px}
+  .test-nav{gap:8px}
+}
+@media(max-width:599px) and (orientation:portrait),(max-height:540px) and (orientation:landscape){
+  .card.measuring .ex-body>*,.card.measuring .test-body>*{margin-top:0!important;margin-bottom:0!important}
+  .card.fit1 .ex-scene{flex-basis:38px}
+  .card.fit1 .ex-q{font-size:15.5px;padding:9px 12px}
+  .card.fit1 .ex-opt,.card.fit1 .test-body .choice{min-height:44px;padding:7px 12px;font-size:14.5px}
+  .card.fit1 .ex-opts{gap:7px}
+  .card.fit2 .ex-scene{display:none}
+  .card.fit2 .cover-head{padding-top:7px}
+  .card.fit2 .cover-head h1{font-size:18px}
+  .card.fit2 .chips{padding:3px 12px 4px}
+  .card.fit2 .step-btn{min-height:35px}
+  .card.fit2 .ex-q{font-size:14.5px;line-height:1.28;padding:8px 11px}
+  .card.fit2 .ex-opt,.card.fit2 .test-body .choice{min-height:41px;padding:6px 11px;font-size:13.5px}
+  .card.fit2 .bubble{font-size:13.5px;padding:7px 36px 7px 11px}
+  .card.fit2 .sim-scene{flex-basis:12%;min-height:46px}
+  .card.fit2 .sim-stage{min-height:60px}
+  .card.fit2 .sim-emoji{font-size:46px}
+  .card.fit2 .tap-big{width:80px;height:80px;font-size:50px}
+  .card.fit2 .choice{min-height:40px}
+  .card.fit3 .chips{display:none}
+  .card.fit3 .ex-q{font-size:13.5px}
+  .card.fit3 .ex-opt,.card.fit3 .test-body .choice{min-height:37px;padding:5px 10px;font-size:12.5px}
+  .card.fit3 .ex-feed{min-height:17px;font-size:13px}
+  .card.fit3 .test-src{font-size:10px}
+  .card.fit4 .cover-head h1{font-size:16px}
+  .card.fit4 .step-btn{min-height:32px;font-size:12px}
+  .card.fit4 .ex-q{font-size:12.5px;padding:7px 10px}
+  .card.fit4 .ex-opt,.card.fit4 .test-body .choice{min-height:33px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -3380,6 +3482,7 @@ function renderTestQuestion(){
  var pv=$("testPrev");if(pv)pv.onclick=function(){if(testState.q>0){testState.q--;renderTestQuestion();}};
  var nx=$("testNext");if(nx)nx.onclick=function(){if(testState.q<testState.qs.length-1){testState.q++;renderTestQuestion();}};
  var sb=$("testSubmit");if(sb)sb.onclick=function(){submitTest(false);};
+ fitScreen();
 }
 function submitTest(auto){
  if(!testState||testState.phase!=="run")return;
@@ -3445,6 +3548,28 @@ function chipsHTML(u){
  return '<div class="chips">'+u.codes.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join("")
  +'<span class="chip">'+(stars[idx]?"⭐":"☆")+'</span></div>';
 }
+/* Phone fit: shrink the question card step by step (fit1..fit4 in CSS)
+   until the whole question fits the screen without scrolling. Only the
+   lesson quiz, lab and test-question screens are measured; lists such
+   as the test home and result review keep their normal scroll. */
+function fitScreen(){
+ var card=document.querySelector("#deck .card");
+ if(!card)return;
+ var body=card.querySelector(".ex-body");
+ if(!body&&card.querySelector(".test-head-row"))body=card.querySelector(".test-body");
+ var target=body||(card.querySelector(".sim-box")?card:null);
+ if(!target)return;
+ card.classList.remove("fit1","fit2","fit3","fit4");
+ card.classList.add("measuring");
+ for(var i=1;i<=4;i++){
+   if(target.scrollHeight<=target.clientHeight+1)break;
+   card.classList.add("fit"+i);
+ }
+ card.classList.remove("measuring");
+}
+window.addEventListener("resize",fitScreen);
+window.addEventListener("orientationchange",fitScreen);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitScreen);
 function renderCard(){
  var u=UNITS[idx], body="";
  if(step==="cover"){
@@ -3464,6 +3589,7 @@ function renderCard(){
  $("deck").innerHTML='<div class="card"><div class="cover-head"><h1>'+esc(Tx(u.title))+'</h1></div>'
  +chipsHTML(u)+stepsHTML()+body+'</div>';
  wireCard(u);
+ fitScreen();
 }
 function labHTML(u){
  var s=u.sim;

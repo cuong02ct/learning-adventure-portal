@@ -283,6 +283,136 @@ input[type=range].big{width:100%;height:44px;accent-color:var(--deep)}
   .big-btn{min-height:52px}
   .bottomnav button{min-height:46px}
 }
+
+/* ===== small phones (Pixel 3 class, ~411px wide): lesson & test fit one
+   screen, no scrolling per question. Tablets/desktops untouched.
+   In focus view the bottom nav + progress bar step aside (the ← back
+   button and Portal link stay), artwork becomes a short strip, and
+   .fit1–.fit3 (added by fitPanel() only when content still overflows)
+   shrink type/art further for the longest questions. ===== */
+@media(max-width:560px){
+  .topbar{gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 0}
+  .avatar{width:38px;height:38px}
+  .level-pill{font-size:13px;padding:7px 11px;min-height:36px}
+  .star-pill{font-size:14px}
+  .portal-link{font-size:12px;padding:6px 9px;min-height:32px}
+  body.focus-view .progress,body.focus-view .bottomnav{display:none}
+  .island-tabs{padding:2px 12px 8px}
+  .island-tabs button{min-height:40px}
+  .scroll{padding:4px 12px 12px}
+  #mapScroll{padding-bottom:14px}
+  .map-hero{min-height:152px;margin-bottom:10px}
+  .map-hero .mascot{width:86px;height:86px}
+  .map-hero-copy{padding:9px 12px}
+  .map-hero h2{font-size:18px}
+  .map-hero p{font-size:12.5px}
+  .island-ground{padding:12px 8px 4px;margin-bottom:10px}
+  .nodes{gap:10px 6px;padding:4px 2px 6px}
+  .node{min-height:88px}
+  .node .ball{width:50px;height:50px;font-size:23px}
+  .node .nt{font-size:11px;line-height:1.1}
+  .map-actions{padding:0 12px 10px}
+  .big-btn{min-height:52px;font-size:15px}
+  .bottomnav button{min-height:48px}
+  .lesson-head{gap:8px;padding:2px 12px 6px}
+  .back-btn{width:38px;height:38px;font-size:18px}
+  .lesson-head h2{font-size:16px}
+  .exam-timer{font-size:13px;padding:7px 10px}
+  .steps{gap:6px;padding:0 12px 6px}
+  .steps span{font-size:12px;padding:5px 2px}
+  .panel{margin:0 10px 8px;border-radius:24px}
+  .panel-body{padding:12px 14px}
+  .panel-body>*:first-child{margin-top:auto}
+  .panel-body>*:last-child{margin-bottom:auto}
+  .panel-body .big-ico{font-size:44px}
+  .panel-body h3{margin:4px 0;font-size:18px}
+  .panel-body p{font-size:15px;line-height:1.4}
+  .lesson-art{height:132px;aspect-ratio:auto;margin-bottom:8px;border-radius:18px}
+  .lesson-art.small{height:84px}
+  .lesson-art.result{height:144px}
+  .art-badge{width:38px;height:38px;font-size:20px;left:8px;bottom:8px}
+  .art-mascot{width:60px;height:60px}
+  .art-label{font-size:11px;padding:4px 9px;left:8px;top:8px}
+  .formula{margin-top:10px;padding:8px 12px;font-size:15.5px}
+  .dots{padding:6px}.dots i{width:8px;height:8px}
+  .panel-foot{gap:8px;padding:0 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .nav-btn{min-height:48px;font-size:15px;border-radius:16px}
+  .q-text{font-size:16.5px!important;line-height:1.3}
+  .src-tag{font-size:11.5px;padding:3px 10px;margin:2px 0 6px}
+  .opts{gap:8px;margin-top:10px}
+  .opt{min-height:46px;padding:8px 12px;font-size:14.5px;line-height:1.28;border-radius:14px}
+  .feedback{margin-top:8px;font-size:13.5px;line-height:1.35;min-height:0}
+  .tl-event{min-height:0;padding:10px}
+  .tl-event>div:first-child{font-size:30px!important}
+  .tl-year{font-size:22px}.tl-label{font-size:16px}
+  .tl-track{margin:10px 2px 0}
+  input[type=range].big{height:38px}
+  .worldmap{height:min(52vw,230px);aspect-ratio:auto}
+  .pin{font-size:26px}
+  .sort-list{gap:8px}
+  .sort-btn{min-height:46px;padding:8px 12px;font-size:14.5px;border-radius:14px}
+  .result-stars{font-size:40px}
+  .exam-level{min-height:54px;font-size:15px;padding:8px 12px}
+  .exam-set{min-height:56px;font-size:14.5px;padding:8px 12px}
+  .exam-modes button{min-height:46px;font-size:13.5px}
+  .exam-note{margin-top:10px;padding:8px 10px;font-size:12.5px}
+  .exam-levels{gap:8px;margin-top:10px}
+  .exam-sets{gap:8px;margin-top:10px}
+  /* auto-fit steps for long questions (fitPanel adds these) */
+  .panel-body.fit1 .lesson-art{height:92px}
+  .panel-body.fit1 .lesson-art.small{height:56px}
+  .panel-body.fit1 .lesson-art.result{height:104px}
+  .panel-body.fit1 p{font-size:14.5px}
+  .panel-body.fit1 .q-text{font-size:15.5px!important}
+  .panel-body.fit1 .opt{font-size:14px;padding:7px 11px;min-height:42px}
+  .panel-body.fit1 .feedback{font-size:13px}
+  .panel-body.fit1 .formula{font-size:14.5px}
+  .panel-body.fit1 .sort-btn{min-height:42px;font-size:14px}
+  .panel-body.fit1 .worldmap{height:200px}
+  .panel-body.fit2{padding:10px 12px}
+  .panel-body.fit2 .lesson-art{height:68px}
+  .panel-body.fit2 .lesson-art.small{display:none}
+  .panel-body.fit2 .lesson-art.result{height:84px}
+  .panel-body.fit2 h3{font-size:17px}
+  .panel-body.fit2 p{font-size:14px;line-height:1.35}
+  .panel-body.fit2 .q-text{font-size:15px!important}
+  .panel-body.fit2 .opts{gap:6px;margin-top:8px}
+  .panel-body.fit2 .opt{font-size:13.5px;padding:6px 10px;min-height:40px;line-height:1.22}
+  .panel-body.fit2 .feedback{font-size:12.5px;margin-top:6px}
+  .panel-body.fit2 .formula{font-size:13.5px;padding:6px 10px;margin-top:8px}
+  .panel-body.fit2 .sort-btn{min-height:40px;font-size:13.5px;padding:6px 10px}
+  .panel-body.fit2 .worldmap{height:176px}
+  .panel-body.fit3 .lesson-art{display:none}
+  .panel-body.fit3 h3{font-size:16px}
+  .panel-body.fit3 p{font-size:13.5px}
+  .panel-body.fit3 .q-text{font-size:14.5px!important}
+  .panel-body.fit3 .opt{font-size:13px;padding:5px 9px;min-height:38px}
+  .panel-body.fit3 .feedback{font-size:12px;line-height:1.3}
+  .panel-body.fit3 .sort-btn{min-height:38px;font-size:13px}
+  .panel-body.fit3 .worldmap{height:150px}
+  .panel-body.fit3 .tl-event{padding:8px}
+}
+/* phones in landscape: short height, same focus treatment */
+@media(max-height:500px){
+  body.focus-view .progress,body.focus-view .bottomnav{display:none}
+  .lesson-art{height:96px;aspect-ratio:auto}
+  .lesson-art.small{height:54px}
+  .lesson-art.result{height:104px}
+  .panel-body{padding:10px 14px}
+  .opts{gap:7px;margin-top:9px}
+  .opt{min-height:42px;padding:7px 12px;font-size:14px}
+  .q-text{font-size:15.5px!important}
+  .feedback{margin-top:7px;font-size:13px;min-height:0}
+  .worldmap{height:190px;aspect-ratio:auto}
+  .tl-event{min-height:0;padding:8px}
+  .sort-btn{min-height:42px}
+  .panel-body.fit1 .lesson-art{height:72px}
+  .panel-body.fit1 .lesson-art.small{height:40px}
+  .panel-body.fit2 .lesson-art,.panel-body.fit3 .lesson-art{display:none}
+  .panel-body.fit2 .opt,.panel-body.fit3 .opt{min-height:38px;font-size:13px;padding:5px 10px}
+  .panel-body.fit2 .worldmap{height:150px}
+  .panel-body.fit3 .worldmap{height:124px}
+}
 </style></head>
 <body>
 <div class="phone lv1" id="phone">
@@ -674,7 +804,18 @@ function unlocked(l){var a=byLevel(l.lv),i=a.indexOf(l);return i===0||stars(a[i-
 function totalStars(){return Object.keys(state.progress).reduce(function(s,k){return s+state.progress[k]},0)}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function show(view){state.view=view;["map","card","lesson","road","exam"].forEach(function(v){$("view-"+v).classList.toggle("on",v===view)});renderNav()}
+function show(view){state.view=view;["map","card","lesson","road","exam"].forEach(function(v){$("view-"+v).classList.toggle("on",v===view)});document.body.classList.toggle("focus-view",view==="lesson"||view==="exam");renderNav()}
+/* Small phones: if a lesson/test screen still overflows, step through
+   .fit1–.fit3 (smaller art/type) until it fits one screen. Exam intro
+   (a menu, no .opts) keeps its normal scroll. */
+function fitPanel(id){var el=$(id);if(!el)return;el.classList.remove("fit1","fit2","fit3");el.scrollTop=0;
+if(window.innerWidth>560&&window.innerHeight>500)return;
+if(id==="examBody"&&!el.querySelector(".opts"))return;
+for(var i=1;i<=3&&el.scrollHeight>el.clientHeight+1;i++){el.classList.remove("fit"+(i-1));el.classList.add("fit"+i)}
+el.scrollTop=0}
+function refitPanels(){if(state.view==="lesson")fitPanel("panelBody");else if(state.view==="exam")fitPanel("examBody")}
+window.addEventListener("resize",refitPanels);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refitPanels);
 function renderHeader(){document.title=t().mapTitle;["avatarBtn","lessonBack","examBack"].forEach(function(id){var el=$(id);if(el){el.setAttribute("aria-label",t().home);el.title=t().home}});var pl=$("portalLink");if(pl){var lbl=PORTAL_LABELS[state.lang]||"Portal";pl.textContent="← "+lbl;pl.setAttribute("aria-label",lbl)}var lv=state.level;$("phone").className="phone lv"+lv;$("levelPill").textContent="🏝️ "+t().levels[lv-1];$("starPill").textContent="⭐ "+totalStars();
 var a=byLevel(lv),done=a.filter(function(l){return stars(l)>0}).length;
 $("progFill").style.width=(a.length?done/a.length*100:0)+"%";$("progCount").textContent=done+"/"+a.length}
@@ -730,7 +871,7 @@ function renderLearn(){var ls=lessonState,cards=learnCards(ls.l),c=cards[ls.card
 $("panelBody").innerHTML='<div class="lesson-art">'+sceneSVG(ls.l,"learn"+ls.l.id+ls.card,ls.card,true)+artLabel(ls.l)+'<span class="art-badge">'+c.ico+'</span></div><h3>'+esc(c.h)+'</h3><p>'+esc(c.p)+'</p>'+(c.f?'<div class="formula">'+esc(c.f)+'</div>':'');
 $("panelDots").innerHTML=cards.map(function(_,i){return '<i class="'+(i===ls.card?"on":"")+'"></i>'}).join("");
 foot([{label:t().prev,disabled:ls.card===0,fn:function(){ls.card--;renderLearn()}},
-ls.card<3?{label:t().next,primary:true,fn:function(){ls.card++;renderLearn()}}:{label:t().toExplore,primary:true,fn:function(){ls.step=1;renderLesson()}}])}
+ls.card<3?{label:t().next,primary:true,fn:function(){ls.card++;renderLearn()}}:{label:t().toExplore,primary:true,fn:function(){ls.step=1;renderLesson()}}]);fitPanel("panelBody")}
 function shuffled(arr,seed){var a=arr.slice();for(var i=a.length-1;i>0;i--){seed=(seed*9301+49297)%233280;var j=Math.floor(seed/233280*(i+1));var tmp=a[i];a[i]=a[j];a[j]=tmp}return a}
 function seedOf(l){return l.id.split("").reduce(function(s,c){return s+c.charCodeAt(0)*7},13)}
 function worldSVG(){return '<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#2f9fd8"/></linearGradient></defs><rect width="400" height="250" fill="url(#ocean)"/><g class="wave-move" fill="none" stroke="#dff6ff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M-20 226 q26 -12 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0"/><path d="M-30 44 q22 -10 44 0 t44 0 t44 0"/></g><g fill="#a7d7a0" stroke="#7fc95e" stroke-width="3"><ellipse cx="80" cy="80" rx="54" ry="36"/><ellipse cx="108" cy="168" rx="28" ry="44"/><ellipse cx="208" cy="68" rx="40" ry="28"/><ellipse cx="216" cy="152" rx="36" ry="48"/><ellipse cx="288" cy="80" rx="60" ry="40"/><ellipse cx="328" cy="180" rx="28" ry="20"/></g><g fill="#57b878"><circle cx="70" cy="72" r="9"/><circle cx="96" cy="88" r="8"/><circle cx="206" cy="62" r="8"/><circle cx="282" cy="72" r="10"/><circle cx="312" cy="90" r="8"/></g><path d="M70 120 q90 -64 180 -44 q70 16 110 -30" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" opacity=".9"/>'+cloud(330,34,.62,"cloud-a")+compassRose(46,208,.62)+shipSail(352,214,.5)+'</svg>'}
@@ -748,9 +889,9 @@ $("panelBody").innerHTML='<h3>🧩 '+esc(t().sortH)+'</h3>'+lessonArt(l,"sort"+l
 ls.sortNext=0;
 Array.prototype.forEach.call($("panelBody").querySelectorAll(".sort-btn"),function(b){b.onclick=function(){var ei=+b.dataset.ei;
 if(ei===ls.sortNext){b.classList.add("done");b.disabled=true;b.textContent=(ei+1)+". "+loc(l.ev[ei][0])+" — "+loc(l.ev[ei][1]);ls.sortNext++;
-if(ls.sortNext===4)$("sortFb").textContent=t().sortDone}
+if(ls.sortNext===4){$("sortFb").textContent=t().sortDone;fitPanel("panelBody")}}
 else{b.classList.add("bad");setTimeout(function(){b.classList.remove("bad")},600)}}})}
-foot([{label:t().prev,fn:function(){ls.step=0;renderLesson()}},{label:t().toQuiz,primary:true,fn:function(){ls.step=2;ls.q=0;ls.correct=0;renderLesson()}}])}
+foot([{label:t().prev,fn:function(){ls.step=0;renderLesson()}},{label:t().toQuiz,primary:true,fn:function(){ls.step=2;ls.q=0;ls.correct=0;renderLesson()}}]);fitPanel("panelBody")}
 function makeQuestions(l){var others=LESSONS.filter(function(x){return x.id!==l.id&&x.lv===l.lv});if(others.length<2)others=LESSONS.filter(function(x){return x.id!==l.id});
 var seed=seedOf(l),o1=others[seed%others.length],o2=others[(seed*3+5)%others.length];if(o2===o1)o2=others[(seed+1)%others.length];
 var qs=[
@@ -762,15 +903,15 @@ function quizHTML(qs,i){var cur=qs[i];return (cur.l?lessonArt(cur.l,"quiz"+cur.l
 function bindOpts(bodyId,cur,onDone){Array.prototype.forEach.call($(bodyId).querySelectorAll(".opt"),function(btn){btn.onclick=function(){if(btn.disabled)return;
 var o=cur.opts[+btn.dataset.i];
 Array.prototype.forEach.call($(bodyId).querySelectorAll(".opt"),function(b,j){b.disabled=true;if(cur.opts[j].ok)b.classList.add("right");else if(b===btn)b.classList.add("wrong")});
-cur.done=true;cur.picked=+btn.dataset.i;cur.ok=!!o.ok;var fb=$(bodyId).querySelector(".feedback");fb.textContent=(o.ok?t().correct:t().wrong)+(cur.exp?" "+cur.exp:"");fb.style.color=o.ok?"var(--good)":"var(--bad)";
+cur.done=true;cur.picked=+btn.dataset.i;cur.ok=!!o.ok;var fb=$(bodyId).querySelector(".feedback");fb.textContent=(o.ok?t().correct:t().wrong)+(cur.exp?" "+cur.exp:"");fb.style.color=o.ok?"var(--good)":"var(--bad)";fitPanel(bodyId);
 onDone(!!o.ok)}})}
 function renderQuiz(){var ls=lessonState;$("panelDots").innerHTML="";
 if(ls.q>=3){var st=Math.max(1,ls.correct);if(st>stars(ls.l))state.progress[ls.l.id]=st;saveProgress(ls.l)
 $("panelBody").innerHTML='<div class="lesson-art result">'+sceneSVG(ls.l,"result"+ls.l.id,null,true)+artLabel(ls.l)+'<span class="art-badge">🏆</span><span class="art-mascot">'+mascotSVG()+'</span></div><div class="result-stars">'+"★★★".slice(0,st)+"☆☆☆".slice(0,3-st)+'</div><h3>'+esc(t().result)+'</h3><p>'+esc(loc(ls.l.idea))+'</p>';
-foot([{label:t().again,fn:function(){ls.q=0;ls.correct=0;renderQuiz()}},{label:t().home,primary:true,fn:function(){renderMap();show("map")}}]);renderHeader();return}
+foot([{label:t().again,fn:function(){ls.q=0;ls.correct=0;renderQuiz()}},{label:t().home,primary:true,fn:function(){renderMap();show("map")}}]);renderHeader();fitPanel("panelBody");return}
 var qs=makeQuestions(ls.l);$("panelBody").innerHTML=quizHTML(qs,ls.q);
 foot([{label:t().next,primary:true,disabled:true,fn:function(){ls.q++;renderQuiz()}}]);
-bindOpts("panelBody",qs[ls.q],function(ok){if(ok)ls.correct++;$("panelFoot").querySelector("button").disabled=false})}
+bindOpts("panelBody",qs[ls.q],function(ok){if(ok)ls.correct++;$("panelFoot").querySelector("button").disabled=false});fitPanel("panelBody")}
 var examState=null;
 function fmtTime(sec){sec=Math.max(0,Math.floor(sec));var m=Math.floor(sec/60),r=sec%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
 function examElapsed(){if(!examState||!examState.startAt)return 0;if(examState.finalSec!=null)return examState.finalSec;return (Date.now()-examState.startAt)/1000}
@@ -901,7 +1042,7 @@ else{$("exHome").onclick=function(){renderMap();show("map")}}return}
 $("examBody").innerHTML=quizHTML(es.qs,es.i);
 $("examFoot").innerHTML='<button class="nav-btn primary" id="exNext"'+(es.qs[es.i].done?"":" disabled")+'>'+esc(t().next)+'</button>';
 $("exNext").onclick=function(){es.i++;renderExamQ()};
-if(!es.qs[es.i].done)bindOpts("examBody",es.qs[es.i],function(ok){if(ok)es.score++;updateExamTimer();$("exNext").disabled=false})}
+if(!es.qs[es.i].done)bindOpts("examBody",es.qs[es.i],function(ok){if(ok)es.score++;updateExamTimer();$("exNext").disabled=false});fitPanel("examBody")}
 function renderRoad(){var html='<div class="sheet"><h3>🧭 '+esc(t().coverage)+'</h3><p style="font-weight:800;color:#2c4a6b">📌 '+esc(t().c3)+'<br>🚀 '+esc(t().ap)+'</p>';
 [1,2,3].forEach(function(lv){html+='<h3 style="margin-top:14px">🏝️ '+esc(t().levels[lv-1])+" ("+byLevel(lv).length+")</h3>"+'<div class="road-art">'+heroSVG(lv,"road"+lv)+'</div>';
 byLevel(lv).forEach(function(l){html+='<div class="road-row"><span class="code">'+esc(l.code)+'</span><span class="rt">'+l.icon+" "+esc(title(l))+'</span><span class="done-tag">✓ '+esc(t().done)+'</span></div>'})});

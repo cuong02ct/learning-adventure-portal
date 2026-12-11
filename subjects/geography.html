@@ -411,6 +411,84 @@ table.cov th{color:var(--mut);font-size:12.5px}
  .bottomnav button{min-height:44px;padding:8px 6px}
  .pathbanner{height:clamp(56px,10dvh,92px)}
 }
+/* small portrait phones (e.g. Pixel 3, ~393x786 CSS px): fit every lesson
+   step and test question on one screen with no scrolling. The mascot header
+   is dropped (the back row already names the lesson/test), chrome and type
+   shrink a notch, the scene art becomes a slim banner on question steps,
+   and answer buttons share the leftover height equally instead of pushing
+   the options list into its own scroll area. Tablet/desktop untouched. */
+@media(max-width:559px) and (orientation:portrait){
+ #app{padding:4px 12px 6px}
+ .portalbar{padding:6px 12px 0}
+ .portal-link{font-size:12px;padding:5px 10px}
+ .bottomnav{margin:2px 12px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:5px}
+ .bottomnav button{min-height:44px;padding:8px 6px;font-size:14px}
+ #app.view-lesson .top,#app.view-test .top,#app.view-testLevel .top,
+ #app.view-testRun .top,#app.view-testResult .top,#app.view-testReview .top{display:none}
+ .backrow{margin-bottom:6px;gap:8px}
+ .backbtn{min-height:40px;padding:7px 13px;font-size:14px}
+ .backrow h2{font-size:17px}
+ .stage{padding:10px 12px;border-width:3px;border-radius:22px}
+ .steps{margin-bottom:6px}
+ .steps i{height:6px}
+ .chip{font-size:11px;padding:3px 9px}
+ .qlevel{font-size:11px;padding:3px 9px}
+ .stage h2{font-size:16.5px;margin:6px 0 2px;line-height:1.25}
+ .scene-art{flex:1 1 0;min-height:52px;margin:7px auto;border-radius:18px;border-width:3px}
+ .wondercap{margin:-2px auto 7px;padding:3px 10px;font-size:12px}
+ .stage.step4 .scene-art,.stage.step4 .wondercap{display:none}
+ .stage.step5 .scene-art,.stage.step6 .scene-art,.stage.step7 .scene-art{flex:0 0 auto;height:clamp(44px,8dvh,62px);min-height:0}
+ .stage.step5 .wondercap,.stage.step6 .wondercap,.stage.step7 .wondercap{display:none}
+ .stage.step8 .scene-art{flex:0 1 auto;height:clamp(56px,10dvh,84px);min-height:48px}
+ .bubble{flex:0 0 auto;padding:9px 12px;font-size:14.5px;line-height:1.38;border-radius:16px}
+ .bubble .who{font-size:11.5px;margin-bottom:2px}
+ .bubble .who svg{width:22px;height:22px}
+ .fact{flex:0 0 auto;font-size:14px;line-height:1.42;margin-top:7px}
+ .cardfoot{padding-top:8px;gap:8px}
+ .navbtn{min-height:46px;padding:9px 8px;font-size:15px;border-radius:15px}
+ .navbtn.ghost{flex-basis:104px;padding:9px 6px}
+ .speakbtn{min-height:42px;padding:7px 11px;font-size:13.5px}
+ .explorebox{flex:1 1 auto;display:flex;flex-direction:column;padding:10px;margin-top:6px;border-radius:18px}
+ .explorebox .task{font-size:14.5px;line-height:1.35;margin-bottom:8px}
+ #exploreArea{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+ .pickgrid{flex:1;min-height:0;grid-auto-rows:1fr;gap:7px}
+ .pick{min-height:44px;height:100%;max-height:168px;align-self:center;padding:8px 7px;font-size:14px;border-radius:14px}
+ .worldmap{max-height:30dvh}
+ .sliderval{font-size:24px}
+ input[type=range]{height:36px}
+ .sliderout{font-size:14.5px;min-height:40px;line-height:1.4}
+ .opts{flex:1 1 auto;min-height:0;gap:7px;margin-top:8px;padding-right:0;justify-content:safe center}
+ .opt{flex:1 1 0;min-height:44px;max-height:104px;display:flex;align-items:center;padding:8px 12px;font-size:14.5px;line-height:1.28;border-radius:14px}
+ .feedback{margin-top:8px;padding:8px 11px;font-size:13.5px;line-height:1.35;border-radius:13px}
+ .resultstars{font-size:34px;padding:4px 0 0}
+ /* test screens */
+ .testintro{padding:8px 11px;margin-bottom:8px;font-size:12px}
+ .testgrid{gap:8px}
+ .testcard{padding:10px 13px;border-radius:20px}
+ .testcard h2{font-size:16px}
+ .testcard .tsub{font-size:11.5px;margin-top:2px}
+ .testmeta{gap:5px;margin-top:6px}
+ .testmeta span{font-size:11px;padding:3px 8px}
+ .setwrap{gap:8px}
+ .randomcard{padding:11px 14px;border-radius:20px}
+ .randomcard .rc-title{font-size:18px}
+ .randomcard .rc-sub{font-size:12px}
+ .sethead{padding:6px 12px;font-size:13px}
+ .setgrid{gap:8px}
+ .setbtn{padding:8px 4px;font-size:14px;border-radius:15px}
+ .testtop{gap:8px;margin-bottom:7px}
+ .timerpill{padding:6px 11px;font-size:14px}
+ .qcount{font-size:12.5px}
+ .srcrow{gap:5px;margin-bottom:2px}
+ .srcchip{font-size:10.5px;padding:3px 8px}
+ .testq{font-size:clamp(16px,2.6dvh,18px)!important;line-height:1.28;margin:4px 0 2px}
+ .scorebig{font-size:48px}
+ .scoremeta{gap:6px;margin-top:9px}
+ .scoremeta span{padding:6px 11px;font-size:12.5px}
+ .reviewans{gap:6px;margin-top:6px;justify-content:safe center}
+ .reviewans .opt{flex:1 1 0;min-height:40px;max-height:96px;padding:7px 11px;font-size:13.5px;line-height:1.25}
+ .reviewans .feedback{padding:8px 11px;font-size:13px;line-height:1.32}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>

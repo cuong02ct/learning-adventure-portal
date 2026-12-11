@@ -182,6 +182,81 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .lesson .scene{flex:1;max-height:none;min-height:0}
  .lesson .side{flex:1;min-width:0}
 }
+.card p.qtext{font-size:18px;line-height:1.45}
+.dotrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.dotbtn{width:30px;height:30px;border-radius:50%;font-weight:900;font-size:12px}
+.backrow h2.examtitle{font-size:16px}
+.steps{margin-bottom:10px}
+/* ---- Phone fit (Pixel 3 class, <=559px): lesson + test question screens must
+   fit one screen with no scrolling. Tablet/iPad (>=560px) is untouched.
+   Chrome, scene art, type and buttons all shrink; fitScreen() in JS adds
+   .fit1/.fit2/.fit3 for unusually long questions until the card fits. ---- */
+@media(max-width:559px){
+ #portalbar{padding:6px 10px 0}
+ #portallink{font-size:11.5px;padding:5px 10px}
+ #app{padding:4px 10px 6px}
+ #bottomnav{padding:6px 10px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #bottomnav button{min-height:40px;padding:6px 2px}
+ #bottomnav button.testnav{font-size:13px}
+ .top{padding-bottom:6px;gap:8px}
+ .top .mascot{width:42px;height:42px}
+ .top h1{font-size:18px}
+ .starpill{padding:6px 10px;font-size:13px}
+ .tabs{margin-bottom:8px;gap:6px}
+ .tab{min-height:40px;padding:7px 4px;font-size:12.5px}
+ .backrow{gap:8px;margin-bottom:6px}
+ .pillbtn{padding:6px 12px;font-size:13px;min-height:34px}
+ .backrow h2{font-size:15px}
+ .backrow h2.examtitle{font-size:14px}
+ .qbtn{width:34px;height:34px;font-size:16px}
+ .timer{padding:5px 10px;font-size:13px}
+ .steps{margin-bottom:6px}
+ .stepdot{height:6px}
+ .lesson{gap:8px}
+ .scene{flex:0 1 132px;min-height:64px;border-radius:20px;border-width:3px}
+ .speech{left:8px;bottom:8px;padding:5px 9px;font-size:13px;max-width:86%}
+ .side{gap:8px}
+ .card{padding:11px 13px;border-radius:20px}
+ .card p{font-size:13.5px;line-height:1.42;margin:4px 0}
+ .card .mut{font-size:11.5px}
+ .card p.qtext{font-size:15.5px;line-height:1.38}
+ .formula{font-size:16.5px;padding:8px 6px;margin:6px 0;border-radius:14px}
+ .opts{gap:7px;margin-top:8px}
+ .opt{padding:9px 6px;font-size:14.5px;min-height:44px;border-radius:14px;border-width:2.5px;line-height:1.3}
+ .feedback{margin-top:8px;padding:8px 10px;font-size:12.5px;line-height:1.38}
+ .nextbtn{padding:11px 8px;font-size:15px;min-height:46px;border-radius:16px}
+ .exploreart{height:124px;border-radius:18px}
+ input[type=range]{height:32px}
+ .readout{font-size:16px;padding:8px;margin-top:4px}
+ .src{font-size:10.5px;padding:3px 8px;margin-bottom:5px}
+ .dotrow{gap:5px;margin-top:10px}
+ .dotbtn{width:26px;height:26px;font-size:11px}
+ .resultbig{font-size:36px;margin:2px 0}
+}
+/* Progressive auto-fit levels (added by fitScreen() only while the question
+   card still overflows; scene art gives up space first, then type shrinks). */
+.phone.fit1 .scene{flex:0 1 92px;min-height:52px}
+.phone.fit1 .exploreart{height:96px}
+.phone.fit1 .card p{font-size:13px}
+.phone.fit1 .card p.qtext{font-size:14.5px}
+.phone.fit1 .opt{min-height:40px;padding:7px 5px;font-size:13.5px}
+.phone.fit2 .scene{flex:0 1 62px;min-height:40px}
+.phone.fit2 .speech{display:none}
+.phone.fit2 .exploreart{height:72px}
+.phone.fit2 .card{padding:9px 11px}
+.phone.fit2 .card p.qtext{font-size:13.5px;line-height:1.32}
+.phone.fit2 .opt{min-height:36px;padding:6px 4px;font-size:12.5px}
+.phone.fit2 .feedback{font-size:11.5px;padding:6px 9px}
+.phone.fit2 .formula{font-size:14.5px;padding:6px 4px}
+.phone.fit2 .nextbtn{min-height:42px;padding:9px 6px;font-size:14px}
+.phone.fit2 .dotbtn{width:23px;height:23px;font-size:10.5px}
+.phone.fit3 .scene{display:none}
+.phone.fit3 .exploreart{height:56px}
+.phone.fit3 #portalbar{display:none}
+.phone.fit3 .card p{font-size:12px;line-height:1.35}
+.phone.fit3 .card p.qtext{font-size:12.5px}
+.phone.fit3 .card .mut{font-size:10.5px}
+.phone.fit3 .opt{min-height:32px;font-size:12px}
 </style>
 </head>
 <body>
@@ -1147,7 +1222,28 @@ function render(){var v=state.view;
  else if(v.name==="test")renderTestList();
  else if(v.name==="exam")renderExam();
  renderNav();
+ fitScreen();
 }
+/* Phone/short-screen auto-fit: if the lesson or test question card would need
+   scrolling, progressively compact it (.fit1 -> .fit3) until it fits one
+   screen. Tablet-size screens that already fit are never touched. */
+function fitScreen(){
+ var ph=document.querySelector(".phone");if(!ph)return;
+ ph.classList.remove("fit1","fit2","fit3");
+ if(window.innerWidth>=560&&window.innerHeight>=700)return;
+ var v=state.view;
+ if(v.name!=="lesson"&&v.name!=="exam")return;
+ if(v.name==="exam"&&state.exam&&state.exam.done)return;
+ var card=document.querySelector(".lesson .side>.card");if(!card)return;
+ var levels=["fit1","fit2","fit3"];
+ for(var k=0;k<levels.length;k++){
+  if(card.scrollHeight<=card.clientHeight+1)break;
+  ph.classList.add(levels[k]);
+ }
+}
+var fitTimer=null;
+window.addEventListener("resize",function(){clearTimeout(fitTimer);fitTimer=setTimeout(fitScreen,80);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitScreen();});
 function renderNav(){
  var v=state.view;
  document.getElementById("bottomnav").innerHTML=
@@ -1196,7 +1292,7 @@ function renderLesson(){
  var dots=[0,1,2].map(function(k){return '<div class="stepdot'+(k<=step?" on":"")+'"></div>';}).join("");
  var head='<div class="backrow"><button class="pillbtn" onclick="lessonBack()">← '+S().back+'</button><h2>'+esc(title(i))+'</h2>'
   +'<button class="qbtn" onclick="openTheory()" aria-label="'+S().theory+'">?</button></div>'
-  +'<div class="steps" style="margin-bottom:10px">'+dots+'</div>';
+  +'<div class="steps">'+dots+'</div>';
  var body="";
  if(step===0){
   body='<div class="lesson"><div class="scene">'+sceneSVG(i,u[0])+'<div class="speech">'+esc(title(i))+'</div></div>'
@@ -1246,7 +1342,7 @@ function quizHTML(i){
    ?'<button class="nextbtn" onclick="nextQuiz()">'+(state.quizIdx<2?S().next:S().finish)+' →</button>'
    :'<button class="nextbtn" '+(state.sel<0?"disabled":"")+' onclick="checkQuiz()">'+S().check+'</button>';
  return '<div class="lesson"><div class="side"><div class="card"><p class="mut">'+q.tag+' · '+(state.quizIdx+1)+' / 3</p>'
-  +'<p style="font-size:18px"><b>'+esc(q.q)+'</b></p><div class="opts">'+opts+'</div>'+fb+'</div>'+btn+'</div></div>';
+  +'<p class="qtext"><b>'+esc(q.q)+'</b></p><div class="opts">'+opts+'</div>'+fb+'</div>'+btn+'</div></div>';
 }
 function pickOpt(k){if(state.checked)return;state.sel=k;render();}
 function checkQuiz(){
@@ -1568,15 +1664,15 @@ function renderExam(){
    return '<button class="opt'+(ex.answers[ex.cur]===k?" sel":"")+'" onclick="pickExam('+k+')">'+esc(o)+'</button>';
  }).join("");
  var dots=ex.items.map(function(_,k){
-   return '<button onclick="gotoExam('+k+')" aria-label="'+(k+1)+'" style="width:30px;height:30px;border-radius:50%;font-weight:900;font-size:12px;background:'+(k===ex.cur?"#ff9a3d":ex.answers[k]>=0?"#a5e3a1":"#e3eef7")+';color:'+(k===ex.cur?"#fff":"#17324f")+'">'+(k+1)+'</button>';
+   return '<button class="dotbtn" onclick="gotoExam('+k+')" aria-label="'+(k+1)+'" style="background:'+(k===ex.cur?"#ff9a3d":ex.answers[k]>=0?"#a5e3a1":"#e3eef7")+';color:'+(k===ex.cur?"#fff":"#17324f")+'">'+(k+1)+'</button>';
  }).join("");
- app.innerHTML='<div class="backrow"><button class="pillbtn" onclick="goTest()">← '+S().back+'</button><h2 style="flex:1;min-width:0;white-space:normal;line-height:1.2;font-size:16px">'+esc(examName(ex.grp)+(ex.mode==="set"?" · "+SW().set+" "+(ex.set+1):" · 🎲"))+'</h2>'
+ app.innerHTML='<div class="backrow"><button class="pillbtn" onclick="goTest()">← '+S().back+'</button><h2 class="examtitle">'+esc(examName(ex.grp)+(ex.mode==="set"?" · "+SW().set+" "+(ex.set+1):" · 🎲"))+'</h2>'
   +'<span class="timer" style="margin-left:auto">⏱ <span id="timer">'+fmtTime(ex.left)+'</span></span></div>'
   +'<div class="lesson"><div class="side"><div class="card" style="overflow-y:auto">'
   +'<span class="src">'+esc(srcLabel(item.src))+'</span>'
   +'<p class="mut">'+(ex.cur+1)+' / '+ex.items.length+' · '+answered+' '+S().answered+' · '+(DOMAINS[state.lang]||DOMAINS.en)[item.d]+'</p>'
-  +'<p style="font-size:18px"><b>'+esc(txt.q)+'</b></p><div class="opts">'+opts+'</div>'
-  +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">'+dots+'</div></div>'
+  +'<p class="qtext"><b>'+esc(txt.q)+'</b></p><div class="opts">'+opts+'</div>'
+  +'<div class="dotrow">'+dots+'</div></div>'
   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
   +(ex.cur<ex.items.length-1
      ?'<button class="nextbtn" onclick="gotoExam('+(ex.cur+1)+')">'+S().next+' →</button>'
@@ -1623,7 +1719,7 @@ function renderExamResult(){
     +'<span>✔ '+esc(txt.opts[item.a])+(ok?"":" · ✘ "+esc(ex.answers[k]>=0?txt.opts[ex.answers[k]]:"—"))+'</span>'
     +'<span>'+esc(txt.why)+'</span></span></div>';
  }).join("");
- app.innerHTML='<div class="backrow"><button class="pillbtn" onclick="goTest()">← '+S().test+'</button><h2 style="flex:1;min-width:0;white-space:normal;line-height:1.2;font-size:16px">'+esc(examName(ex.grp)+(ex.mode==="set"?" · "+SW().set+" "+(ex.set+1):" · 🎲"))+'</h2></div>'
+ app.innerHTML='<div class="backrow"><button class="pillbtn" onclick="goTest()">← '+S().test+'</button><h2 class="examtitle">'+esc(examName(ex.grp)+(ex.mode==="set"?" · "+SW().set+" "+(ex.set+1):" · 🎲"))+'</h2></div>'
   +'<div style="flex:1;min-height:0;overflow-y:auto"><div class="card" style="text-align:center"><p class="mut">'+S().score+'</p>'
   +'<div class="resultbig">'+ex.score+' / '+ex.items.length+' · '+pct+'%</div></div>'
   +'<div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">'+S().domainReport+'</h3>'+doms+'</div>'
