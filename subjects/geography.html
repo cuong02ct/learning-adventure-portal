@@ -177,6 +177,51 @@ input[type=range]{width:100%;height:42px;accent-color:#ff8a3d}
 .wondercap{flex:0 0 auto;width:fit-content;max-width:100%;margin:-3px auto 9px;background:#fff7e0;border:2.5px solid #ffd23d;color:#7a5200;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:900;text-align:center;line-height:1.3}
 .wonderdetail{border-radius:22px;overflow:hidden;border:4px solid #eaf4ff;box-shadow:0 12px 26px rgba(23,50,79,.18);margin:8px 0 14px;background:#bfe9ff}
 .wonderdetail svg{display:block;width:100%;height:min(320px,44dvh)}
+/* in-subject Test: level picker, timed run, result and review */
+.testintro{flex:0 0 auto;background:rgba(255,255,255,.9);border:3px solid #fff;border-radius:20px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:10px;font-size:13.5px;font-weight:800;line-height:1.4;color:#33536f}
+.testgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:10px}
+.testcard{position:relative;overflow:hidden;text-align:left;width:100%;height:100%;min-height:0;border-radius:24px;padding:13px 16px;color:#fff;box-shadow:0 14px 32px rgba(23,50,79,.24);border:4px solid rgba(255,255,255,.75);display:flex;flex-direction:column;justify-content:center}
+.testcard h2{margin:0;font-size:19px;line-height:1.15;font-weight:900;text-shadow:0 2px 8px rgba(23,50,79,.35)}
+.testcard .tsub{font-size:12.5px;font-weight:800;line-height:1.35;margin-top:3px;opacity:.96;text-shadow:0 1px 6px rgba(23,50,79,.35)}
+.testmeta{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.testmeta span{background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:900;line-height:1.2}
+.testmeta .startpill{background:#ffd23d;color:#5c3d00}
+.teststage{flex:1;min-height:0}
+.testtop{flex:0 0 auto;display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.testbar{flex:1;height:10px;background:#dcebf7;border-radius:99px;overflow:hidden}
+.testbar i{display:block;height:100%;background:linear-gradient(90deg,#2fb7a5,#3d8bff);border-radius:99px;transition:width .35s}
+.timerpill{flex:0 0 auto;background:#17324f;color:#fff;border-radius:999px;padding:7px 13px;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.timerpill.low{background:#d92d20}
+.qcount{flex:0 0 auto;font-size:13px;font-weight:900;color:var(--mut);white-space:nowrap}
+.testq{font-size:clamp(18px,3dvh,24px)!important}
+.opt.sel{border-color:#3d8bff;background:#eaf4ff;box-shadow:inset 0 0 0 2px #3d8bff}
+.scorebig{flex:0 0 auto;text-align:center;font-size:clamp(52px,10dvh,84px);font-weight:900;line-height:1;color:#17324f;margin-top:4px}
+.scorebig small{font-size:.42em;color:var(--mut)}
+.scoremeta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.scoremeta span{background:#eaf4ff;color:#2563a8;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:900}
+.reviewans{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.reviewans .opt{cursor:default;flex:0 1 auto;min-height:0;padding:8px 12px;font-size:14px;line-height:1.25}
+.reviewans .feedback{margin-top:0;padding:9px 12px;font-size:13.5px;line-height:1.35}
+@media(min-width:760px){
+ .testgrid{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
+ .testcard{justify-content:flex-start;padding:18px}
+ .testcard h2{font-size:22px}
+ .testintro{font-size:14.5px;padding:12px 16px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .testintro{display:none}
+ .testgrid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .testcard{padding:10px 13px}
+ .testcard h2{font-size:16.5px}
+ .testcard .tsub{font-size:11.5px}
+ .testmeta{margin-top:7px}
+ .testmeta span{font-size:11.5px;padding:4px 9px}
+ .scorebig{font-size:48px}
+ #app.view-test .top,#app.view-testRun .top,#app.view-testResult .top,#app.view-testReview .top{display:none}
+ .reviewans{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+ .reviewans .feedback{grid-column:1/-1}
+ .reviewans .opt{font-size:13px;padding:7px 10px}
+}
 /* bottom nav inside frame */
 .bottomnav{flex:0 0 auto;display:flex;gap:4px;margin:2px 12px calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;border-radius:999px;box-shadow:0 12px 32px rgba(23,50,79,.28);padding:6px;z-index:40}
 .bottomnav button{flex:1;min-width:0;border-radius:999px;padding:10px 6px;font-size:14.5px;font-weight:900;background:transparent;color:var(--mut);min-height:47px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2944,7 +2989,7 @@ units:[
 /* ================= UI strings: 8 languages ================= */
 var LANGS=[["en","English"],["vi","Tiếng Việt"],["zh","中文"],["ja","日本語"],["ko","한국어"],["es","Español"],["fr","Français"],["ru","Русский"]];
 var STR={
-vi:{title:"Địa Lý Thế Giới",sub:"Khám phá hành tinh cùng Bé Địa Cầu",cont:"Tiếp tục học",road:"Lộ trình C3 · AP",roadSub:"Bảng kiểm chứng chuẩn",map:"Bản đồ",portal:"Portal",learn:"Học",explore:"Khám phá",quiz:"Bài tập",back:"Quay lại",next:"Tiếp theo",prev:"Trước",listen:"Nghe đọc",done:"Hoàn thành!",again:"Học lại",toMap:"Về bản đồ đảo",locked:"Hoàn thành bài trước để mở khóa nhé!",remember:"Nhớ",understand:"Hiểu",apply:"Vận dụng",great:"Tuyệt vời!",tryAgain:"Chưa đúng, thử lại nhé!",synced:"Đã đồng bộ tiến độ!",lessons:"bài",stars:"sao"},
+vi:{title:"Địa lý thế giới",sub:"Khám phá hành tinh cùng Bé Địa Cầu",cont:"Tiếp tục học",road:"Lộ trình C3 · AP",roadSub:"Bảng kiểm chứng chuẩn",map:"Bản đồ",portal:"Portal",learn:"Học",explore:"Khám phá",quiz:"Bài tập",back:"Quay lại",next:"Tiếp theo",prev:"Trước",listen:"Nghe đọc",done:"Hoàn thành!",again:"Học lại",toMap:"Về bản đồ đảo",locked:"Hoàn thành bài trước để mở khóa nhé!",remember:"Nhớ",understand:"Hiểu",apply:"Vận dụng",great:"Tuyệt vời!",tryAgain:"Chưa đúng, thử lại nhé!",synced:"Đã đồng bộ tiến độ!",lessons:"bài",stars:"sao"},
 en:{title:"World Geography",sub:"Explore the planet with Globe Buddy",cont:"Continue",road:"C3 · AP Roadmap",roadSub:"Standards coverage",map:"Map",portal:"Portal",learn:"Learn",explore:"Explore",quiz:"Practice",back:"Back",next:"Next",prev:"Previous",listen:"Listen",done:"Completed!",again:"Review",toMap:"Back to island map",locked:"Finish the previous lesson to unlock!",remember:"Remember",understand:"Understand",apply:"Apply",great:"Great job!",tryAgain:"Not yet, try again!",synced:"Progress synced!",lessons:"lessons",stars:"stars"},
 zh:{title:"世界地理",sub:"和地球宝宝一起探索地球",cont:"继续学习",road:"C3 · AP 路线图",roadSub:"标准覆盖表",map:"地图",portal:"门户",learn:"学习",explore:"探索",quiz:"练习",back:"返回",next:"下一步",prev:"上一步",listen:"朗读",done:"完成啦！",again:"再学一次",toMap:"回到岛屿地图",locked:"先完成上一课才能解锁！",remember:"记忆",understand:"理解",apply:"应用",great:"太棒了！",tryAgain:"不对，再试一次！",synced:"进度已同步！",lessons:"课",stars:"星"},
 ja:{title:"世界の地理",sub:"ちきゅうちゃんと地球を探検しよう",cont:"つづける",road:"C3 · AP ロードマップ",roadSub:"基準カバー表",map:"マップ",portal:"ポータル",learn:"まなぶ",explore:"たんけん",quiz:"れんしゅう",back:"もどる",next:"つぎへ",prev:"まえへ",listen:"よみあげ",done:"クリア！",again:"もう一度",toMap:"島マップへ",locked:"前のレッスンを終えると開くよ！",remember:"おぼえる",understand:"りかい",apply:"おうよう",great:"すごい！",tryAgain:"ちがうよ、もう一度！",synced:"同期しました！",lessons:"レッスン",stars:"星"},
@@ -2958,6 +3003,234 @@ var LEVELS=[
 {vi:"Đảo Trung Học Cơ Sở",en:"Middle School Island",sub:"Lớp 6–8 · Tọa độ, mảng kiến tạo, dân cư, thương mại",deco:"⛰️"},
 {vi:"Đảo Trung Học Phổ Thông",en:"High School Island",sub:"Lớp 9–12 · AP Human Geography, GIS, toàn cầu hóa",deco:"🛰️"}
 ];
+/* ================= In-subject Test =================
+   Original practice questions written for this site, aligned to the
+   C3 Geography strands and, at high-school level, AP Human Geography
+   concepts. They are not copied from, or labelled as, a real exam.
+   Each level: 8 questions x 3 options. TEST_ANS holds the correct
+   option index; every language keeps the same option order. */
+var TEST_MINUTES=[6,8,10];
+var TEST_ANS=[[0,2,1,2,0,2,1,0],[2,0,1,2,1,0,2,1],[1,2,0,1,2,0,1,2]];
+var TEST_UI={
+en:{test:"Test",sub:"World Geography test by level",note:"Original practice questions based on C3 Geography and AP Human Geography. Answer all 8 questions before the timer ends; explanations appear in the review.",qs:"questions",min:"min",start:"Start test",best:"Best",notTaken:"Not taken yet",question:"Question",finish:"Finish",result:"Test result",correct:"correct",timeUsed:"Time used",review:"Review explanations",retake:"Retake",levels:"Choose level",your:"Your answer",correctAns:"Correct answer",notAnswered:"Not answered",why:"Why",timeUp:"Time is up — your test was graded.",great:"Excellent geography thinking!",good:"Good work — review the explanations to level up.",keep:"Keep exploring — the explanations will help you grow."},
+vi:{test:"Test",sub:"Bài kiểm tra Địa lý thế giới theo cấp học",note:"Câu hỏi luyện tập tự viết theo khung C3 Geography và AP Human Geography. Trả lời đủ 8 câu trước khi hết giờ; phần giải thích nằm ở mục xem lại.",qs:"câu",min:"phút",start:"Bắt đầu test",best:"Điểm cao nhất",notTaken:"Chưa làm",question:"Câu",finish:"Nộp bài",result:"Kết quả test",correct:"câu đúng",timeUsed:"Thời gian làm",review:"Xem giải thích",retake:"Làm lại",levels:"Chọn cấp học",your:"Bạn chọn",correctAns:"Đáp án đúng",notAnswered:"Chưa trả lời",why:"Giải thích",timeUp:"Hết giờ — bài đã được chấm.",great:"Tư duy địa lý xuất sắc!",good:"Làm tốt lắm — xem giải thích để lên cấp nhé.",keep:"Tiếp tục khám phá nhé — phần giải thích sẽ giúp bạn tiến bộ."},
+zh:{test:"测试",sub:"按学段划分的世界地理测试",note:"依据 C3 地理框架和 AP 人文地理编写的原创练习题。请在计时结束前答完 8 题；讲解在回顾中查看。",qs:"题",min:"分钟",start:"开始测试",best:"最高分",notTaken:"尚未作答",question:"第",finish:"交卷",result:"测试结果",correct:"题答对",timeUsed:"用时",review:"查看讲解",retake:"再做一次",levels:"选择学段",your:"你的答案",correctAns:"正确答案",notAnswered:"未作答",why:"讲解",timeUp:"时间到——已自动评分。",great:"地理思维太棒了！",good:"做得很好——看看讲解再升级。",keep:"继续探索吧——讲解会帮助你进步。"},
+ja:{test:"テスト",sub:"学年レベル別・世界の地理テスト",note:"C3 地理と AP 人文地理をもとに作成したオリジナル練習問題です。制限時間内に全8問に答えてください。解説は振り返りで見られます。",qs:"問",min:"分",start:"テスト開始",best:"最高得点",notTaken:"まだ受けていません",question:"問題",finish:"提出",result:"テスト結果",correct:"問正解",timeUsed:"かかった時間",review:"解説を見る",retake:"もう一度",levels:"レベルを選ぶ",your:"あなたの答え",correctAns:"正しい答え",notAnswered:"未回答",why:"解説",timeUp:"時間切れです。採点しました。",great:"すばらしい地理の考え方です！",good:"よくできました。解説を見てレベルアップしよう。",keep:"探検を続けよう。解説が助けになります。"},
+ko:{test:"테스트",sub:"수준별 세계 지리 테스트",note:"C3 지리와 AP 인문지리를 바탕으로 만든 오리지널 연습 문제입니다. 시간 안에 8문제를 모두 풀어 보세요. 해설은 복습에서 볼 수 있습니다.",qs:"문제",min:"분",start:"테스트 시작",best:"최고 점수",notTaken:"아직 안 풀었어요",question:"문제",finish:"제출",result:"테스트 결과",correct:"문제 정답",timeUsed:"걸린 시간",review:"해설 보기",retake:"다시 풀기",levels:"수준 선택",your:"내 답",correctAns:"정답",notAnswered:"답하지 않음",why:"해설",timeUp:"시간이 끝났어요. 채점했습니다.",great:"훌륭한 지리 사고력이에요!",good:"잘했어요. 해설을 보고 한 단계 올라가세요.",keep:"계속 탐험해요. 해설이 도움이 될 거예요."},
+es:{test:"Test",sub:"Prueba de Geografía Mundial por nivel",note:"Preguntas originales de práctica basadas en C3 Geography y AP Human Geography. Responde las 8 preguntas antes de que acabe el tiempo; las explicaciones están en la revisión.",qs:"preguntas",min:"min",start:"Empezar",best:"Mejor nota",notTaken:"Sin hacer",question:"Pregunta",finish:"Terminar",result:"Resultado",correct:"correctas",timeUsed:"Tiempo usado",review:"Ver explicaciones",retake:"Repetir",levels:"Elegir nivel",your:"Tu respuesta",correctAns:"Respuesta correcta",notAnswered:"Sin responder",why:"Por qué",timeUp:"Se acabó el tiempo: prueba calificada.",great:"¡Excelente pensamiento geográfico!",good:"Buen trabajo: revisa las explicaciones para subir de nivel.",keep:"Sigue explorando: las explicaciones te ayudarán."},
+fr:{test:"Test",sub:"Test de Géographie Mondiale par niveau",note:"Questions d'entraînement originales fondées sur C3 Geography et AP Human Geography. Réponds aux 8 questions avant la fin du temps ; les explications sont dans la correction.",qs:"questions",min:"min",start:"Commencer",best:"Meilleur score",notTaken:"Pas encore fait",question:"Question",finish:"Terminer",result:"Résultat du test",correct:"bonnes réponses",timeUsed:"Temps utilisé",review:"Voir les explications",retake:"Refaire",levels:"Choisir le niveau",your:"Ta réponse",correctAns:"Bonne réponse",notAnswered:"Sans réponse",why:"Explication",timeUp:"Temps écoulé — test corrigé.",great:"Excellent raisonnement géographique !",good:"Beau travail — lis les explications pour progresser.",keep:"Continue d'explorer — les explications vont t'aider."},
+ru:{test:"Тест",sub:"Тест по географии мира по уровням",note:"Оригинальные тренировочные вопросы по C3 Geography и AP Human Geography. Ответь на все 8 вопросов до конца времени; объяснения — в разборе.",qs:"вопросов",min:"мин",start:"Начать тест",best:"Лучший результат",notTaken:"Ещё не проходил",question:"Вопрос",finish:"Завершить",result:"Результат теста",correct:"верно",timeUsed:"Затраченное время",review:"Посмотреть объяснения",retake:"Пройти снова",levels:"Выбрать уровень",your:"Твой ответ",correctAns:"Правильный ответ",notAnswered:"Без ответа",why:"Объяснение",timeUp:"Время вышло — тест проверен.",great:"Отличное географическое мышление!",good:"Хорошая работа — посмотри объяснения.",keep:"Продолжай исследовать — объяснения помогут."}
+};
+var TEST_Q={
+en:[
+[["You face the sunset in the west. Which direction is on your right?",["North","South","East"],"Facing west, north is on your right and south is on your left."],
+["On a map, a wavy blue line most often stands for what?",["A mountain","A road","A river"],"Maps use blue lines for rivers and blue areas for lakes and seas."],
+["Which continent lies south of Europe, across the Mediterranean Sea?",["South America","Africa","Australia"],"Africa is just across the Mediterranean from southern Europe."],
+["Which place is best for growing rice?",["A steep mountain slope","A dry desert","A flat, wet plain"],"Rice needs flat land and plenty of water, like a river plain."],
+["Which sentence describes climate, not weather?",["Summers here are usually hot and rainy.","It rained at noon today.","It is windy right now."],"Climate is the usual pattern over many years; weather is what happens today."],
+["Why does the Northern Hemisphere have summer in June?",["The Moon moves closer.","Earth stops spinning.","The north is tilted toward the Sun."],"Earth's tilt points the Northern Hemisphere toward the Sun in June, giving longer, warmer days."],
+["How does a river delta form?",["A volcano erupts under the sea.","A river drops sediment as it slows entering the sea.","Wind piles sand into a triangle."],"Slowing river water can no longer carry its sediment, so it settles and builds new land."],
+["The Sahara is dry while the Amazon is wet mainly because they differ in what?",["How much rain falls","How many continents they touch","The colour of the nearest ocean"],"Rainfall amount shapes deserts and rainforests."]],
+[["The point 0° latitude, 0° longitude is where which two lines cross?",["The Arctic Circle and the date line","The Tropic of Cancer and the equator","The equator and the prime meridian"],"Latitude 0° is the equator; longitude 0° is the prime meridian through Greenwich."],
+["On a contour map, lines packed very close together mean the land is what?",["Steep","Perfectly flat","Under water"],"Close contour lines mean height changes quickly over a short distance — a steep slope."],
+["At a subduction zone, one plate sinks beneath another. This most often creates what?",["The four seasons","Volcanoes and earthquakes","Ocean tides"],"Sinking plates melt and shake, building volcanic arcs and causing earthquakes."],
+["Summer monsoon winds in South and Southeast Asia bring what?",["Cold, dry air from the continent","Snow from the poles","Moist air from the ocean, causing heavy rain"],"In summer the land heats up and pulls in wet ocean air — the rainy monsoon."],
+["Two regions have the same population, but one is much smaller in area. Its population density is what?",["Lower","Higher","Exactly the same"],"Density is people divided by area, so the same people in less space means higher density."],
+["Which is a pull factor that draws migrants to a city?",["More jobs and services","Drought on the farm","War in the home region"],"Pull factors attract people; drought and war are push factors that drive them away."],
+["Which energy source is renewable?",["Coal","Oil","Solar power"],"Sunlight is replenished naturally; coal and oil are used up."],
+["A country exports coffee and imports machines. This best shows what?",["Complete isolation","Specialization and interdependence","That trade has stopped"],"Countries specialize in what they produce well and depend on each other through trade."]],
+[["To choose a hospital site, a GIS analyst layers population, roads and flood risk. This is an example of what?",["Using only elevation","Overlaying spatial data to support a decision","Mapping languages only"],"GIS works by stacking data layers so patterns and suitable sites become visible."],
+["In Stage 2 of the demographic transition, what happens?",["Birth rates fall and death rates rise.","Birth and death rates are both very low.","Death rates fall while birth rates stay high."],"Better food and medicine cut deaths first, so population grows rapidly in Stage 2."],
+["A fashion trend spreads from celebrities and major cities down to smaller towns. This is which diffusion?",["Hierarchical diffusion","Relocation diffusion","Contagious diffusion only between neighbours"],"Hierarchical diffusion jumps from high-status people or places to lower levels."],
+["In von Thünen's model, dairy farming sits close to the city mainly because what?",["City land is always cheapest.","Milk spoils quickly and is costly to transport.","Cows need city noise."],"Perishable, heavy products must reach market fast, so they locate near it despite high land rent."],
+["A weight-losing industry, such as copper smelting, tends to locate where, in Weber's model?",["At the market","Always at a seaport","Near the raw material"],"When processing loses much weight, hauling raw material far is wasteful, so plants sit near the source."],
+["In Christaller's central place theory, a specialized hospital appears only in larger cities because it has what?",["A large threshold and range","A customer in every village","No need for customers"],"High-order services need many customers (threshold) willing to travel far (range)."],
+["Why is HDI a better measure of development than GDP per person alone?",["It counts only exports.","It also includes life expectancy and education.","It measures land area."],"Development is quality of life, so HDI adds health and schooling to income."],
+["Rising rents push lower-income residents out of a renovated inner-city neighbourhood. This process is called what?",["Suburbanization","Counter-urbanization","Gentrification"],"Gentrification raises property values and rents, displacing poorer long-term residents."]]
+],
+vi:[
+[["Bạn quay mặt về phía mặt trời lặn ở hướng Tây. Tay phải của bạn chỉ hướng nào?",["Bắc","Nam","Đông"],"Quay mặt về Tây thì Bắc ở bên phải, Nam ở bên trái."],
+["Trên bản đồ, đường lượn sóng màu xanh thường chỉ điều gì?",["Ngọn núi","Con đường","Dòng sông"],"Bản đồ dùng đường xanh cho sông, mảng xanh cho hồ và biển."],
+["Lục địa nào nằm phía nam châu Âu, qua biển Địa Trung Hải?",["Nam Mỹ","Châu Phi","Úc"],"Châu Phi nằm ngay bên kia Địa Trung Hải so với nam châu Âu."],
+["Nơi nào thích hợp nhất để trồng lúa?",["Sườn núi dốc","Sa mạc khô","Đồng bằng phẳng, nhiều nước"],"Lúa cần đất phẳng và nhiều nước, như đồng bằng ven sông."],
+["Câu nào nói về khí hậu, không phải thời tiết?",["Mùa hè ở đây thường nóng và mưa nhiều.","Trưa nay trời mưa.","Bây giờ trời đang gió."],"Khí hậu là kiểu thời tiết thường xuyên nhiều năm; thời tiết là chuyện hôm nay."],
+["Vì sao nửa cầu Bắc có mùa hè vào tháng 6?",["Mặt Trăng đến gần hơn.","Trái Đất ngừng quay.","Nửa cầu Bắc nghiêng về phía Mặt Trời."],"Trục nghiêng khiến nửa cầu Bắc hướng về Mặt Trời vào tháng 6, ngày dài và ấm hơn."],
+["Đồng bằng châu thổ hình thành thế nào?",["Núi lửa phun dưới biển.","Sông thả phù sa khi chảy chậm lại lúc đổ ra biển.","Gió thổi cát thành hình tam giác."],"Nước sông chậm lại không mang nổi phù sa nên lắng đọng, bồi thành đất mới."],
+["Sahara khô còn Amazon ẩm chủ yếu vì hai nơi khác nhau điều gì?",["Lượng mưa","Số lục địa tiếp giáp","Màu của đại dương gần nhất"],"Lượng mưa quyết định sa mạc hay rừng mưa."]],
+[["Điểm vĩ độ 0°, kinh độ 0° là giao điểm của hai đường nào?",["Vòng cực Bắc và đường đổi ngày","Chí tuyến Bắc và xích đạo","Xích đạo và kinh tuyến gốc"],"Vĩ độ 0° là xích đạo; kinh độ 0° là kinh tuyến gốc qua Greenwich."],
+["Trên bản đồ đường đồng mức, các đường sát nhau nghĩa là địa hình thế nào?",["Dốc","Phẳng hoàn toàn","Ngập dưới nước"],"Đường đồng mức sát nhau nghĩa là độ cao thay đổi nhanh trong khoảng ngắn — địa hình dốc."],
+["Ở đới hút chìm, một mảng lặn xuống dưới mảng kia. Điều này thường tạo ra gì?",["Bốn mùa","Núi lửa và động đất","Thủy triều"],"Mảng lặn xuống nóng chảy và gây rung chấn, tạo cung núi lửa và động đất."],
+["Gió mùa mùa hè ở Nam Á và Đông Nam Á mang theo điều gì?",["Không khí lạnh khô từ lục địa","Tuyết từ hai cực","Không khí ẩm từ biển, gây mưa nhiều"],"Mùa hè đất liền nóng lên, hút không khí ẩm từ biển vào — mùa mưa gió mùa."],
+["Hai vùng có cùng dân số nhưng một vùng diện tích nhỏ hơn nhiều. Mật độ dân số của vùng nhỏ thế nào?",["Thấp hơn","Cao hơn","Bằng nhau"],"Mật độ bằng dân số chia diện tích, nên cùng số người trong diện tích nhỏ hơn thì mật độ cao hơn."],
+["Điều nào là lực hút kéo người di cư đến thành phố?",["Nhiều việc làm và dịch vụ hơn","Hạn hán ở nông thôn","Chiến tranh ở quê nhà"],"Lực hút thu hút người đến; hạn hán và chiến tranh là lực đẩy khiến người rời đi."],
+["Nguồn năng lượng nào là tái tạo?",["Than đá","Dầu mỏ","Năng lượng mặt trời"],"Ánh nắng được bổ sung tự nhiên; than và dầu dùng rồi sẽ hết."],
+["Một nước xuất khẩu cà phê và nhập khẩu máy móc. Điều này thể hiện rõ nhất điều gì?",["Hoàn toàn biệt lập","Chuyên môn hóa và phụ thuộc lẫn nhau","Thương mại đã dừng lại"],"Các nước chuyên làm thứ mình giỏi và dựa vào nhau qua thương mại."]],
+[["Để chọn vị trí bệnh viện, chuyên gia GIS chồng lớp dân số, đường sá và nguy cơ lũ. Đây là ví dụ của điều gì?",["Chỉ dùng độ cao","Chồng lớp dữ liệu không gian để hỗ trợ quyết định","Chỉ vẽ bản đồ ngôn ngữ"],"GIS chồng các lớp dữ liệu để thấy rõ quy luật và vị trí phù hợp."],
+["Ở giai đoạn 2 của chuyển đổi nhân khẩu, điều gì xảy ra?",["Tỉ suất sinh giảm, tỉ suất tử tăng.","Cả sinh và tử đều rất thấp.","Tỉ suất tử giảm trong khi tỉ suất sinh vẫn cao."],"Thực phẩm và y tế tốt hơn làm tử vong giảm trước, nên dân số tăng nhanh ở giai đoạn 2."],
+["Một xu hướng thời trang lan từ người nổi tiếng và thành phố lớn xuống thị trấn nhỏ. Đây là khuếch tán nào?",["Khuếch tán phân cấp","Khuếch tán di dời","Khuếch tán lan truyền chỉ giữa hàng xóm"],"Khuếch tán phân cấp nhảy từ người hoặc nơi có vị thế cao xuống cấp thấp hơn."],
+["Trong mô hình von Thünen, chăn nuôi bò sữa ở gần thành phố chủ yếu vì sao?",["Đất thành phố luôn rẻ nhất.","Sữa mau hỏng và tốn chi phí vận chuyển.","Bò cần tiếng ồn thành phố."],"Sản phẩm mau hỏng, nặng phải đến chợ nhanh nên ở gần chợ dù tiền thuê đất cao."],
+["Ngành giảm trọng lượng như luyện đồng, theo mô hình Weber, thường đặt ở đâu?",["Ở thị trường","Luôn ở cảng biển","Gần nguồn nguyên liệu"],"Khi chế biến làm mất nhiều trọng lượng, chở nguyên liệu xa rất lãng phí nên nhà máy đặt gần nguồn."],
+["Trong lý thuyết địa điểm trung tâm của Christaller, bệnh viện chuyên khoa chỉ có ở thành phố lớn vì nó có điều gì?",["Ngưỡng dân số và bán kính phục vụ lớn","Khách hàng ở mọi làng","Không cần khách hàng"],"Dịch vụ cấp cao cần nhiều khách (ngưỡng) sẵn sàng đi xa (bán kính)."],
+["Vì sao HDI đo phát triển tốt hơn GDP bình quân đầu người đơn thuần?",["Nó chỉ tính xuất khẩu.","Nó cộng thêm tuổi thọ và giáo dục.","Nó đo diện tích đất."],"Phát triển là chất lượng cuộc sống, nên HDI cộng sức khỏe và học vấn vào thu nhập."],
+["Giá thuê tăng đẩy cư dân thu nhập thấp khỏi khu phố trung tâm vừa cải tạo. Quá trình này gọi là gì?",["Ngoại ô hóa","Phản đô thị hóa","Chỉnh trang đô thị (gentrification)"],"Chỉnh trang làm giá nhà và tiền thuê tăng, đẩy cư dân nghèo lâu năm phải rời đi."]]
+],
+zh:[
+[["你面向西方落日。你的右手指向哪个方向？",["北","南","东"],"面向西方时，北在右边，南在左边。"],
+["地图上蓝色的波浪线通常表示什么？",["山","道路","河流"],"地图用蓝线表示河流，用蓝色区域表示湖泊和海洋。"],
+["哪个大洲位于欧洲以南、隔着地中海？",["南美洲","非洲","澳大利亚"],"非洲就在南欧对岸，隔着地中海。"],
+["哪里最适合种水稻？",["陡峭的山坡","干燥的沙漠","平坦多水的平原"],"水稻需要平坦的土地和充足的水，如河流平原。"],
+["哪句话说的是气候而不是天气？",["这里夏天通常炎热多雨。","今天中午下雨了。","现在风很大。"],"气候是多年通常的规律；天气是今天发生的事。"],
+["为什么北半球在六月是夏天？",["月亮靠近了。","地球停止自转。","北半球朝向太阳倾斜。"],"地轴倾斜使北半球在六月朝向太阳，白天更长更暖。"],
+["河流三角洲是怎样形成的？",["海底火山喷发。","河流入海变慢时沉积泥沙。","风把沙堆成三角形。"],"河水变慢后带不动泥沙，泥沙沉积形成新陆地。"],
+["撒哈拉干燥而亚马孙潮湿，主要是因为两者什么不同？",["降雨量","接壤的大洲数","最近海洋的颜色"],"降雨量决定了沙漠和雨林。"]],
+[["纬度0°、经度0°是哪两条线的交点？",["北极圈和日界线","北回归线和赤道","赤道和本初子午线"],"纬度0°是赤道；经度0°是经过格林尼治的本初子午线。"],
+["在等高线地图上，线条非常密集表示地形怎样？",["陡峭","完全平坦","在水下"],"等高线密集表示高度在短距离内变化快——坡很陡。"],
+["在俯冲带，一块板块沉到另一块下面。这通常会造成什么？",["四季","火山和地震","海洋潮汐"],"下沉的板块熔化并震动，形成火山弧和地震。"],
+["南亚和东南亚的夏季季风带来什么？",["来自大陆的冷干空气","来自极地的雪","来自海洋的湿润空气，带来大雨"],"夏天陆地变热，吸入海洋湿气——雨季季风。"],
+["两个地区人口相同，但一个面积小得多。它的人口密度怎样？",["更低","更高","完全相同"],"密度等于人口除以面积，同样的人在更小的空间里密度更高。"],
+["哪一项是吸引移民进城的拉力因素？",["更多工作和服务","农田干旱","家乡战争"],"拉力因素吸引人来；干旱和战争是把人推走的推力因素。"],
+["哪种能源是可再生能源？",["煤炭","石油","太阳能"],"阳光自然补充；煤炭和石油会用完。"],
+["一个国家出口咖啡、进口机器。这最能说明什么？",["完全孤立","专业化和相互依赖","贸易已经停止"],"各国专长于自己擅长的产品，并通过贸易相互依赖。"]],
+[["为选医院地址，GIS分析员叠加人口、道路和洪水风险图层。这是什么的例子？",["只用海拔","叠加空间数据支持决策","只画语言地图"],"GIS把数据图层叠起来，让规律和合适地点显现。"],
+["在人口转变的第二阶段，会发生什么？",["出生率下降，死亡率上升。","出生率和死亡率都很低。","死亡率下降，出生率仍高。"],"食物和医疗改善先降低死亡，所以第二阶段人口快速增长。"],
+["时尚潮流从名人与大城市传到小城镇。这是哪种扩散？",["等级扩散","迁移扩散","只在邻里间的接触扩散"],"等级扩散从地位高的人或地方跳到较低层级。"],
+["在杜能模型中，奶牛养殖靠近城市主要是因为什么？",["城市土地总是便宜。","牛奶易变质，运输成本高。","奶牛需要城市噪音。"],"易变质又重的产品必须快到市场，所以即使地租高也靠近市场。"],
+["像炼铜这样的减重型工业，按韦伯模型通常位于哪里？",["市场处","总在海港","靠近原料地"],"加工损失很多重量时，远运原料浪费，所以工厂靠近原料来源。"],
+["在克里斯塔勒中心地理论中，专科医院只出现在大城市，因为它有什么？",["较大的门槛人口和服务半径","每个村庄都有顾客","不需要顾客"],"高等级服务需要许多顾客（门槛），且他们愿意走远路（半径）。"],
+["为什么HDI比人均GDP更能衡量发展？",["它只计算出口。","它还包括预期寿命和教育。","它测量土地面积。"],"发展是生活质量，所以HDI在收入外加上健康和教育。"],
+["租金上涨把低收入居民挤出翻新的市中心街区。这个过程叫什么？",["郊区化","逆城市化","绅士化"],"绅士化抬高房价和租金，迫使贫困的老居民离开。"]]
+],
+ja:[
+[["西の夕日に向かって立っています。右手はどの方向を指しますか？",["北","南","東"],"西を向くと北が右、南が左になります。"],
+["地図の青い波線はふつう何を表しますか？",["山","道路","川"],"地図では川を青い線、湖や海を青い面で表します。"],
+["ヨーロッパの南、地中海の向こうにある大陸はどれですか？",["南アメリカ","アフリカ","オーストラリア"],"アフリカは南ヨーロッパの地中海を挟んだ向かい側にあります。"],
+["稲作に最も適した場所はどこですか？",["急な山の斜面","乾いた砂漠","平らで水の多い平野"],"稲には平らな土地とたっぷりの水、例えば川の平野が必要です。"],
+["天気ではなく気候を表す文はどれですか？",["ここの夏はふつう暑くて雨が多い。","今日の昼に雨が降った。","今、風が強い。"],"気候は長年のふつうのパターン、天気は今日のことです。"],
+["北半球が6月に夏になるのはなぜですか？",["月が近づくから。","地球の自転が止まるから。","北半球が太陽の方へ傾くから。"],"地軸の傾きで北半球は6月に太陽へ向き、昼が長く暖かくなります。"],
+["川の三角州はどうできますか？",["海底火山が噴火する。","川が海に入って遅くなり、土砂を落とす。","風が砂を三角形に積む。"],"遅くなった川は土砂を運べず、沈めて新しい土地を作ります。"],
+["サハラが乾き、アマゾンが湿るのは主に何の違いですか？",["雨の量","接する大陸の数","一番近い海の色"],"雨の量が砂漠と熱帯雨林を決めます。"]],
+[["緯度0°・経度0°はどの2本の線の交点ですか？",["北極圏と日付変更線","北回帰線と赤道","赤道と本初子午線"],"緯度0°は赤道、経度0°はグリニッジを通る本初子午線です。"],
+["等高線の地図で線がとても密集していると地形はどうですか？",["急である","完全に平らである","水の下である"],"等高線が密集すると短い距離で高さが大きく変わり、急な斜面です。"],
+["沈み込み帯では一方のプレートが他方の下へ沈みます。これがよく生むものは何ですか？",["四季","火山と地震","海の潮汐"],"沈むプレートは溶けて揺れ、火山の弧と地震を作ります。"],
+["南アジアと東南アジアの夏のモンスーンは何をもたらしますか？",["大陸からの冷たく乾いた空気","極からの雪","海からの湿った空気と大雨"],"夏に陸が熱くなり、海の湿った空気を引き込みます。雨のモンスーンです。"],
+["2つの地域の人口が同じで、一方の面積がずっと小さいとき、その人口密度はどうですか？",["低い","高い","まったく同じ"],"密度は人口÷面積なので、同じ人数が狭い場所にいれば密度は高くなります。"],
+["都市へ移住者を引きつけるプル要因はどれですか？",["仕事とサービスの多さ","農地の干ばつ","故郷の戦争"],"プル要因は人を引きつけ、干ばつや戦争は人を追い出すプッシュ要因です。"],
+["再生可能エネルギーはどれですか？",["石炭","石油","太陽光"],"太陽の光は自然に補われ、石炭と石油は使い尽くされます。"],
+["ある国がコーヒーを輸出し、機械を輸入しています。これは何をよく示しますか？",["完全な孤立","専門化と相互依存","貿易の停止"],"国々は得意なものを専門に作り、貿易で頼り合います。"]],
+[["病院の場所を選ぶため、GIS担当者が人口・道路・洪水リスクを重ねました。これは何の例ですか？",["標高だけを使うこと","空間データを重ねて意思決定を支えること","言語だけを地図化すること"],"GISはデータの層を重ね、パターンと適した場所を見えるようにします。"],
+["人口転換の第2段階では何が起こりますか？",["出生率が下がり死亡率が上がる。","出生率も死亡率もとても低い。","死亡率が下がり出生率は高いまま。"],"食料と医療の改善でまず死亡が減るため、第2段階で人口が急増します。"],
+["ファッションが有名人や大都市から小さな町へ広がります。どの拡散ですか？",["階層拡散","移転拡散","近所同士だけの接触拡散"],"階層拡散は地位の高い人や場所から低い段階へ跳びます。"],
+["チューネンのモデルで酪農が都市の近くにある主な理由は何ですか？",["都市の土地はいつも一番安い。","牛乳は傷みやすく輸送費が高い。","牛には都市の騒音が必要。"],"傷みやすく重い産物は早く市場へ着く必要があり、地代が高くても近くに立地します。"],
+["銅の精錬のような重量減少型工業は、ウェーバーのモデルではどこに立地しがちですか？",["市場","いつも海港","原料の近く"],"加工で重さが大きく減る場合、原料を遠く運ぶのは無駄なので工場は原料地の近くに置かれます。"],
+["クリスタラーの中心地論で、専門病院が大きな都市にしかないのは何があるからですか？",["大きな成立人口（しきい値）と到達範囲","どの村にも客がいること","客が不要なこと"],"高次のサービスには多くの客（しきい値）と遠くまで来る客（到達範囲）が必要です。"],
+["HDIが一人当たりGDPだけより発展の良い指標なのはなぜですか？",["輸出だけを数えるから。","平均寿命と教育も含むから。","土地の面積を測るから。"],"発展は生活の質なので、HDIは収入に健康と教育を加えます。"],
+["家賃の上昇が低所得の住民を改修された都心の地区から追い出します。この過程を何と呼びますか？",["郊外化","逆都市化","ジェントリフィケーション"],"ジェントリフィケーションは地価と家賃を上げ、貧しい昔からの住民を追い出します。"]]
+],
+ko:[
+[["서쪽 노을을 바라보고 서 있어요. 오른손은 어느 방향을 가리키나요?",["북쪽","남쪽","동쪽"],"서쪽을 보면 북쪽이 오른쪽, 남쪽이 왼쪽이에요."],
+["지도에서 파란 물결선은 보통 무엇을 나타내나요?",["산","도로","강"],"지도에서는 강을 파란 선으로, 호수와 바다를 파란 면으로 나타내요."],
+["유럽 남쪽, 지중해 건너에 있는 대륙은 어디인가요?",["남아메리카","아프리카","오스트레일리아"],"아프리카는 남유럽에서 지중해를 건넌 바로 맞은편에 있어요."],
+["벼농사에 가장 알맞은 곳은 어디인가요?",["가파른 산비탈","마른 사막","평평하고 물이 많은 평야"],"벼는 강 평야처럼 평평한 땅과 많은 물이 필요해요."],
+["날씨가 아니라 기후를 말하는 문장은 무엇인가요?",["이곳 여름은 보통 덥고 비가 많아요.","오늘 낮에 비가 왔어요.","지금 바람이 불어요."],"기후는 여러 해의 보통 모습이고, 날씨는 오늘 일어나는 일이에요."],
+["북반구는 왜 6월에 여름인가요?",["달이 가까워져서요.","지구 자전이 멈춰서요.","북반구가 태양 쪽으로 기울어서요."],"지축 기울기 때문에 북반구는 6월에 태양을 향해 낮이 길고 따뜻해요."],
+["강 삼각주는 어떻게 생기나요?",["해저 화산이 폭발해요.","강이 바다에 들어가 느려지며 흙을 떨어뜨려요.","바람이 모래를 삼각형으로 쌓아요."],"느려진 강물은 흙을 나르지 못해 가라앉히고 새 땅을 만들어요."],
+["사하라가 마르고 아마존이 습한 것은 주로 무엇이 다르기 때문인가요?",["비의 양","맞닿은 대륙 수","가장 가까운 바다 색"],"비의 양이 사막과 열대우림을 결정해요."]],
+[["위도 0°, 경도 0°는 어느 두 선이 만나는 곳인가요?",["북극권과 날짜변경선","북회귀선과 적도","적도와 본초자오선"],"위도 0°는 적도, 경도 0°는 그리니치를 지나는 본초자오선이에요."],
+["등고선 지도에서 선이 아주 촘촘하면 지형은 어떤가요?",["가파르다","완전히 평평하다","물 아래다"],"등고선이 촘촘하면 짧은 거리에서 높이가 크게 변해 가파른 비탈이에요."],
+["섭입대에서는 한 판이 다른 판 아래로 가라앉아요. 이는 주로 무엇을 만드나요?",["사계절","화산과 지진","바다 조수"],"가라앉는 판은 녹고 흔들리며 화산 호와 지진을 만들어요."],
+["남아시아와 동남아시아의 여름 몬순은 무엇을 가져오나요?",["대륙의 차갑고 마른 공기","극지방의 눈","바다의 습한 공기와 많은 비"],"여름에 육지가 뜨거워져 바다의 습한 공기를 끌어들여요. 비 오는 몬순이에요."],
+["두 지역 인구가 같은데 한 지역 면적이 훨씬 작으면 인구 밀도는 어떤가요?",["더 낮다","더 높다","똑같다"],"밀도는 인구 나누기 면적이라 같은 사람이 좁은 곳에 있으면 밀도가 높아요."],
+["도시로 이주민을 끌어당기는 흡인 요인은 무엇인가요?",["더 많은 일자리와 서비스","농촌 가뭄","고향의 전쟁"],"흡인 요인은 사람을 끌어당기고, 가뭄과 전쟁은 내보내는 배출 요인이에요."],
+["재생 가능 에너지는 무엇인가요?",["석탄","석유","태양광"],"햇빛은 자연히 채워지고 석탄과 석유는 다 써 버려요."],
+["한 나라가 커피를 수출하고 기계를 수입해요. 이는 무엇을 가장 잘 보여 주나요?",["완전한 고립","전문화와 상호의존","무역 중단"],"나라들은 잘 만드는 것에 전문화하고 무역을 통해 서로 의지해요."]],
+[["병원 자리를 고르려고 GIS 담당자가 인구, 도로, 홍수 위험을 겹쳤어요. 이는 무엇의 예인가요?",["고도만 쓰기","공간 자료를 겹쳐 결정을 돕기","언어만 지도에 그리기"],"GIS는 자료 층을 겹쳐 패턴과 알맞은 자리가 보이게 해요."],
+["인구 변천 2단계에서는 무슨 일이 일어나나요?",["출생률은 떨어지고 사망률은 올라요.","출생률과 사망률이 모두 아주 낮아요.","사망률은 떨어지고 출생률은 높게 남아요."],"음식과 의료가 좋아져 사망이 먼저 줄어 2단계에서 인구가 빠르게 늘어요."],
+["패션 유행이 유명인과 대도시에서 작은 마을로 퍼져요. 어떤 확산인가요?",["계층 확산","이동 확산","이웃끼리만 퍼지는 접촉 확산"],"계층 확산은 지위 높은 사람이나 장소에서 낮은 단계로 건너뛰어요."],
+["튀넨 모형에서 낙농업이 도시 가까이 있는 주된 이유는 무엇인가요?",["도시 땅이 늘 가장 싸서요.","우유가 쉽게 상하고 운송비가 비싸서요.","소가 도시 소음이 필요해서요."],"쉽게 상하고 무거운 산물은 시장에 빨리 닿아야 해서 땅값이 비싸도 가까이 있어요."],
+["구리 제련 같은 중량 감소형 산업은 베버 모형에서 주로 어디에 자리하나요?",["시장","늘 항구","원료 가까이"],"가공으로 무게가 크게 줄면 원료를 멀리 나르는 것이 낭비라 공장은 원료지 가까이 있어요."],
+["크리스탈러 중심지 이론에서 전문 병원이 큰 도시에만 있는 이유는 무엇이 있기 때문인가요?",["큰 최소 요구 인구와 도달 범위","모든 마을에 손님이 있어서요","손님이 필요 없어서요"],"고차 서비스는 많은 손님(문턱)과 멀리서 오는 손님(범위)이 필요해요."],
+["HDI가 1인당 GDP만보다 발전 지표로 더 좋은 이유는 무엇인가요?",["수출만 세어서요.","기대수명과 교육도 포함해서요.","땅 면적을 재서요."],"발전은 삶의 질이라 HDI는 소득에 건강과 교육을 더해요."],
+["집세가 올라 저소득 주민이 단장된 도심 동네에서 밀려나요. 이 과정을 무엇이라 하나요?",["교외화","역도시화","젠트리피케이션"],"젠트리피케이션은 집값과 집세를 올려 가난한 옛 주민을 밀어내요."]]
+],
+es:[
+[["Miras la puesta de sol en el oeste. ¿Qué dirección queda a tu derecha?",["Norte","Sur","Este"],"Mirando al oeste, el norte queda a la derecha y el sur a la izquierda."],
+["En un mapa, una línea azul ondulada suele representar ¿qué?",["Una montaña","Una carretera","Un río"],"Los mapas usan líneas azules para ríos y zonas azules para lagos y mares."],
+["¿Qué continente está al sur de Europa, al otro lado del mar Mediterráneo?",["América del Sur","África","Australia"],"África está justo al otro lado del Mediterráneo desde el sur de Europa."],
+["¿Qué lugar es mejor para cultivar arroz?",["Una ladera empinada","Un desierto seco","Una llanura plana y húmeda"],"El arroz necesita tierra plana y mucha agua, como una llanura fluvial."],
+["¿Qué frase describe el clima, no el tiempo?",["Los veranos aquí suelen ser calurosos y lluviosos.","Hoy llovió al mediodía.","Ahora hace viento."],"El clima es el patrón habitual de muchos años; el tiempo es lo de hoy."],
+["¿Por qué el hemisferio norte tiene verano en junio?",["La Luna se acerca.","La Tierra deja de girar.","El norte está inclinado hacia el Sol."],"La inclinación terrestre orienta el hemisferio norte hacia el Sol en junio, con días largos y cálidos."],
+["¿Cómo se forma un delta fluvial?",["Un volcán erupciona bajo el mar.","Un río deposita sedimentos al frenar al entrar en el mar.","El viento apila arena en triángulo."],"El agua lenta ya no puede cargar sedimentos y los deposita, creando tierra nueva."],
+["El Sahara es seco y el Amazonas húmedo sobre todo porque difieren en ¿qué?",["Cuánta lluvia cae","Cuántos continentes tocan","El color del océano más cercano"],"La cantidad de lluvia forma desiertos y selvas."]],
+[["El punto 0° de latitud, 0° de longitud es donde se cruzan ¿qué dos líneas?",["El círculo polar ártico y la línea de fecha","El trópico de Cáncer y el ecuador","El ecuador y el meridiano principal"],"Latitud 0° es el ecuador; longitud 0° es el meridiano principal de Greenwich."],
+["En un mapa de curvas de nivel, líneas muy juntas significan que el terreno es ¿cómo?",["Empinado","Totalmente plano","Está bajo el agua"],"Curvas juntas significan que la altura cambia rápido en poca distancia: una pendiente fuerte."],
+["En una zona de subducción, una placa se hunde bajo otra. Esto suele crear ¿qué?",["Las cuatro estaciones","Volcanes y terremotos","Mareas oceánicas"],"Las placas que se hunden se funden y tiemblan, creando arcos volcánicos y terremotos."],
+["Los vientos monzónicos de verano en el sur y sureste de Asia traen ¿qué?",["Aire frío y seco del continente","Nieve de los polos","Aire húmedo del océano, con lluvias fuertes"],"En verano la tierra se calienta y atrae aire húmedo del océano: el monzón lluvioso."],
+["Dos regiones tienen la misma población, pero una es mucho más pequeña. Su densidad de población es ¿cómo?",["Menor","Mayor","Exactamente igual"],"La densidad es personas dividido por superficie; las mismas personas en menos espacio dan mayor densidad."],
+["¿Cuál es un factor de atracción que lleva migrantes a una ciudad?",["Más empleo y servicios","Sequía en el campo","Guerra en la región de origen"],"Los factores de atracción atraen; la sequía y la guerra son factores de expulsión."],
+["¿Qué fuente de energía es renovable?",["Carbón","Petróleo","Energía solar"],"La luz del sol se renueva naturalmente; el carbón y el petróleo se agotan."],
+["Un país exporta café e importa máquinas. Esto muestra sobre todo ¿qué?",["Aislamiento total","Especialización e interdependencia","Que el comercio se detuvo"],"Los países se especializan en lo que producen bien y dependen unos de otros comerciando."]],
+[["Para elegir un hospital, un analista GIS superpone población, carreteras y riesgo de inundación. Es un ejemplo de ¿qué?",["Usar solo la altitud","Superponer datos espaciales para decidir","Mapear solo idiomas"],"GIS apila capas de datos para que se vean patrones y lugares adecuados."],
+["En la etapa 2 de la transición demográfica, ¿qué ocurre?",["Baja la natalidad y sube la mortalidad.","Natalidad y mortalidad son muy bajas.","Baja la mortalidad y la natalidad sigue alta."],"Mejor comida y medicina reducen primero las muertes, y la población crece rápido en la etapa 2."],
+["Una moda se extiende desde famosos y grandes ciudades a pueblos pequeños. ¿Qué difusión es?",["Difusión jerárquica","Difusión por reubicación","Difusión contagiosa solo entre vecinos"],"La difusión jerárquica salta de personas o lugares de alto estatus a niveles menores."],
+["En el modelo de von Thünen, la ganadería lechera está cerca de la ciudad sobre todo porque ¿qué?",["La tierra urbana siempre es la más barata.","La leche se estropea rápido y transportarla cuesta.","Las vacas necesitan ruido urbano."],"Los productos perecederos y pesados deben llegar rápido al mercado, así que se sitúan cerca pese al alquiler alto."],
+["Una industria que pierde peso, como fundir cobre, tiende a situarse ¿dónde, según Weber?",["En el mercado","Siempre en un puerto","Cerca de la materia prima"],"Si el proceso pierde mucho peso, transportar la materia prima lejos es un desperdicio; la planta va cerca de la fuente."],
+["En la teoría de lugares centrales de Christaller, un hospital especializado solo aparece en ciudades grandes porque tiene ¿qué?",["Un umbral y un alcance grandes","Un cliente en cada pueblo","No necesita clientes"],"Los servicios de orden alto necesitan muchos clientes (umbral) dispuestos a viajar lejos (alcance)."],
+["¿Por qué el IDH mide el desarrollo mejor que solo el PIB por persona?",["Solo cuenta exportaciones.","También incluye esperanza de vida y educación.","Mide la superficie terrestre."],"El desarrollo es calidad de vida; el IDH suma salud y educación al ingreso."],
+["Alquileres crecientes expulsan a residentes de bajos ingresos de un barrio céntrico renovado. ¿Cómo se llama?",["Suburbanización","Contraurbanización","Gentrificación"],"La gentrificación sube precios y alquileres y desplaza a residentes pobres de toda la vida."]]
+],
+fr:[
+[["Tu regardes le coucher du soleil à l'ouest. Quelle direction est à ta droite ?",["Nord","Sud","Est"],"Face à l'ouest, le nord est à droite et le sud à gauche."],
+["Sur une carte, une ligne bleue ondulée représente le plus souvent quoi ?",["Une montagne","Une route","Une rivière"],"Les cartes utilisent des lignes bleues pour les rivières et des zones bleues pour lacs et mers."],
+["Quel continent se trouve au sud de l'Europe, de l'autre côté de la Méditerranée ?",["Amérique du Sud","Afrique","Australie"],"L'Afrique est juste en face de l'Europe du Sud, par-delà la Méditerranée."],
+["Quel endroit convient le mieux au riz ?",["Un versant raide","Un désert sec","Une plaine plate et humide"],"Le riz demande une terre plate et beaucoup d'eau, comme une plaine fluviale."],
+["Quelle phrase décrit le climat, pas la météo ?",["Les étés ici sont d'habitude chauds et pluvieux.","Il a plu à midi aujourd'hui.","Il y a du vent maintenant."],"Le climat est le schéma habituel sur des années ; la météo, c'est aujourd'hui."],
+["Pourquoi l'hémisphère nord a-t-il l'été en juin ?",["La Lune se rapproche.","La Terre cesse de tourner.","Le nord est incliné vers le Soleil."],"L'inclinaison terrestre tourne l'hémisphère nord vers le Soleil en juin, avec des jours longs et chauds."],
+["Comment se forme un delta fluvial ?",["Un volcan entre en éruption sous la mer.","Une rivière dépose des sédiments en ralentissant à l'entrée de la mer.","Le vent empile le sable en triangle."],"L'eau ralentie ne peut plus porter ses sédiments ; ils se déposent et créent une terre nouvelle."],
+["Le Sahara est sec et l'Amazonie humide surtout parce qu'ils diffèrent par quoi ?",["La quantité de pluie","Le nombre de continents touchés","La couleur de l'océan le plus proche"],"La quantité de pluie façonne déserts et forêts tropicales."]],
+[["Le point 0° de latitude, 0° de longitude est le croisement de quelles deux lignes ?",["Le cercle polaire et la ligne de changement de date","Le tropique du Cancer et l'équateur","L'équateur et le méridien principal"],"Latitude 0° : l'équateur ; longitude 0° : le méridien principal de Greenwich."],
+["Sur une carte en courbes de niveau, des lignes très serrées signifient un terrain comment ?",["Raide","Parfaitement plat","Sous l'eau"],"Des courbes serrées signifient que la hauteur change vite sur une courte distance : une pente raide."],
+["Dans une zone de subduction, une plaque plonge sous une autre. Cela crée le plus souvent quoi ?",["Les quatre saisons","Des volcans et des séismes","Les marées"],"Les plaques plongeantes fondent et tremblent, formant des arcs volcaniques et des séismes."],
+["Les vents de mousson d'été en Asie du Sud et du Sud-Est apportent quoi ?",["L'air froid et sec du continent","La neige des pôles","L'air humide de l'océan, avec de fortes pluies"],"En été, la terre chauffe et attire l'air humide de l'océan : la mousson des pluies."],
+["Deux régions ont la même population, mais l'une est beaucoup plus petite. Sa densité de population est comment ?",["Plus faible","Plus forte","Exactement la même"],"La densité = habitants divisés par superficie ; autant de gens sur moins d'espace donne une densité plus forte."],
+["Quel est un facteur d'attraction qui attire les migrants en ville ?",["Plus d'emplois et de services","La sécheresse à la campagne","La guerre dans la région d'origine"],"Les facteurs d'attraction attirent ; sécheresse et guerre sont des facteurs de répulsion."],
+["Quelle source d'énergie est renouvelable ?",["Charbon","Pétrole","Énergie solaire"],"La lumière du soleil se renouvelle naturellement ; charbon et pétrole s'épuisent."],
+["Un pays exporte du café et importe des machines. Cela montre surtout quoi ?",["Un isolement total","Spécialisation et interdépendance","Que le commerce s'est arrêté"],"Les pays se spécialisent dans ce qu'ils produisent bien et dépendent les uns des autres par le commerce."]],
+[["Pour choisir un hôpital, un analyste SIG superpose population, routes et risque d'inondation. C'est un exemple de quoi ?",["Utiliser seulement l'altitude","Superposer des données spatiales pour décider","Cartographier seulement les langues"],"Le SIG empile des couches de données pour rendre visibles motifs et sites adaptés."],
+["À l'étape 2 de la transition démographique, que se passe-t-il ?",["La natalité baisse et la mortalité monte.","Natalité et mortalité sont très basses.","La mortalité baisse et la natalité reste haute."],"Meilleure nourriture et médecine réduisent d'abord les décès, et la population croît vite à l'étape 2."],
+["Une mode se répand des célébrités et grandes villes vers les petites villes. Quelle diffusion est-ce ?",["Diffusion hiérarchique","Diffusion par déplacement","Diffusion contagieuse entre voisins seulement"],"La diffusion hiérarchique saute des personnes ou lieux de haut statut vers les niveaux inférieurs."],
+["Dans le modèle de von Thünen, l'élevage laitier est près de la ville surtout parce que quoi ?",["La terre urbaine est toujours la moins chère.","Le lait se gâte vite et coûte cher à transporter.","Les vaches ont besoin du bruit de la ville."],"Les produits périssables et lourds doivent atteindre vite le marché, donc ils s'installent près malgré un loyer élevé."],
+["Une industrie perdant du poids, comme la fonte du cuivre, se situe où, selon Weber ?",["Au marché","Toujours dans un port","Près de la matière première"],"Quand la transformation perd beaucoup de poids, transporter loin la matière première gaspille ; l'usine va près de la source."],
+["Dans la théorie des lieux centraux de Christaller, un hôpital spécialisé n'apparaît que dans les grandes villes parce qu'il a quoi ?",["Un seuil et une portée élevés","Un client dans chaque village","Pas besoin de clients"],"Les services d'ordre élevé exigent beaucoup de clients (seuil) prêts à voyager loin (portée)."],
+["Pourquoi l'IDH mesure-t-il le développement mieux que le seul PIB par habitant ?",["Il ne compte que les exportations.","Il inclut aussi espérance de vie et éducation.","Il mesure la superficie des terres."],"Le développement est la qualité de vie ; l'IDH ajoute santé et scolarisation au revenu."],
+["Des loyers en hausse chassent les habitants modestes d'un quartier central rénové. Comment appelle-t-on ce processus ?",["Périurbanisation","Contre-urbanisation","Gentrification"],"La gentrification fait monter prix et loyers et déplace les anciens habitants pauvres."]]
+],
+ru:[
+[["Ты смотришь на закат на западе. Какое направление справа от тебя?",["Север","Юг","Восток"],"Лицом на запад: север справа, юг слева."],
+["На карте волнистая синяя линия чаще всего обозначает что?",["Гору","Дорогу","Реку"],"На картах реки рисуют синими линиями, а озёра и моря — синими областями."],
+["Какой материк лежит к югу от Европы, через Средиземное море?",["Южная Америка","Африка","Австралия"],"Африка находится прямо напротив Южной Европы через Средиземное море."],
+["Какое место лучше всего для выращивания риса?",["Крутой горный склон","Сухая пустыня","Плоская влажная равнина"],"Рису нужна плоская земля и много воды, как речная равнина."],
+["Какое предложение описывает климат, а не погоду?",["Лето здесь обычно жаркое и дождливое.","Сегодня в полдень был дождь.","Сейчас ветрено."],"Климат — обычная картина за многие годы; погода — то, что сегодня."],
+["Почему в Северном полушарии лето в июне?",["Луна подходит ближе.","Земля перестаёт вращаться.","Север наклонён к Солнцу."],"Наклон оси поворачивает Северное полушарие к Солнцу в июне: дни длинные и тёплые."],
+["Как образуется речная дельта?",["Вулкан извергается под морем.","Река откладывает наносы, замедляясь при впадении в море.","Ветер складывает песок треугольником."],"Замедлившаяся вода не может нести наносы, они оседают и строят новую землю."],
+["Сахара сухая, а Амазония влажная главным образом потому, что они различаются чем?",["Количеством дождя","Числом материков рядом","Цветом ближайшего океана"],"Количество дождя создаёт пустыни и тропические леса."]],
+[["Точка 0° широты, 0° долготы — пересечение каких двух линий?",["Северного полярного круга и линии перемены даты","Северного тропика и экватора","Экватора и начального меридиана"],"Широта 0° — экватор; долгота 0° — начальный меридиан через Гринвич."],
+["На карте горизонталей линии, расположенные очень близко, означают местность какую?",["Крутую","Совершенно плоскую","Под водой"],"Близкие горизонтали означают, что высота быстро меняется на коротком расстоянии, — крутой склон."],
+["В зоне субдукции одна плита погружается под другую. Это чаще всего создаёт что?",["Четыре времени года","Вулканы и землетрясения","Океанские приливы"],"Погружающиеся плиты плавятся и трясутся, создавая вулканические дуги и землетрясения."],
+["Летние муссонные ветры в Южной и Юго-Восточной Азии приносят что?",["Холодный сухой воздух с материка","Снег с полюсов","Влажный воздух с океана и сильные дожди"],"Летом суша нагревается и тянет влажный океанский воздух — дождливый муссон."],
+["У двух регионов одинаковое население, но один намного меньше по площади. Его плотность населения какая?",["Ниже","Выше","Точно такая же"],"Плотность — люди, делённые на площадь; те же люди на меньшей площади дают большую плотность."],
+["Что является фактором притяжения, влекущим мигрантов в город?",["Больше работы и услуг","Засуха на ферме","Война в родном регионе"],"Факторы притяжения привлекают; засуха и война — факторы выталкивания."],
+["Какой источник энергии возобновляемый?",["Уголь","Нефть","Солнечная энергия"],"Солнечный свет восстанавливается естественно; уголь и нефть заканчиваются."],
+["Страна экспортирует кофе и импортирует машины. Это лучше всего показывает что?",["Полную изоляцию","Специализацию и взаимозависимость","Что торговля прекратилась"],"Страны специализируются на том, что производят хорошо, и зависят друг от друга через торговлю."]],
+[["Чтобы выбрать место больницы, аналитик ГИС накладывает слои населения, дорог и риска наводнений. Это пример чего?",["Использования только высоты","Наложения пространственных данных для решения","Картографирования только языков"],"ГИС складывает слои данных, чтобы стали видны закономерности и подходящие места."],
+["На 2-й стадии демографического перехода что происходит?",["Рождаемость падает, смертность растёт.","Рождаемость и смертность очень низкие.","Смертность падает, рождаемость остаётся высокой."],"Лучшая еда и медицина сначала снижают смертность, и население быстро растёт на 2-й стадии."],
+["Модный тренд распространяется от знаменитостей и крупных городов к малым городам. Это какая диффузия?",["Иерархическая диффузия","Диффузия перемещения","Контактная диффузия только между соседями"],"Иерархическая диффузия перескакивает от людей или мест высокого статуса к низшим уровням."],
+["В модели Тюнена молочное животноводство близко к городу главным образом потому, что что?",["Городская земля всегда самая дешёвая.","Молоко быстро портится и дорого перевозится.","Коровам нужен городской шум."],"Скоропортящиеся тяжёлые продукты должны быстро попадать на рынок, поэтому располагаются рядом несмотря на высокую аренду."],
+["Теряющая вес отрасль, например выплавка меди, по модели Вебера тяготеет куда?",["К рынку","Всегда к морскому порту","Ближе к сырью"],"Когда переработка теряет много веса, везти сырьё далеко расточительно, завод ставят у источника."],
+["В теории центральных мест Кристаллера специализированная больница появляется только в крупных городах, потому что у неё есть что?",["Большой порог и радиус обслуживания","Клиент в каждой деревне","Нет нужды в клиентах"],"Услугам высокого порядка нужно много клиентов (порог), готовых ехать далеко (радиус)."],
+["Почему ИЧР лучше измеряет развитие, чем только ВВП на душу населения?",["Он считает только экспорт.","Он также включает продолжительность жизни и образование.","Он измеряет площадь земли."],"Развитие — качество жизни, поэтому ИЧР добавляет к доходу здоровье и образование."],
+["Растущая аренда вытесняет малообеспеченных жителей из обновлённого центрального района. Этот процесс называется как?",["Субурбанизация","Контрурбанизация","Джентрификация"],"Джентрификация поднимает цены и аренду и вытесняет бедных давних жителей."]]
+]
+};
 /* ================= State & progress ================= */
 var LS_KEY="geographyProgressV1";
 var SHARED_LANG="learning-adventure-lang", SHARED_PROGRESS="learning-adventure-progress";
@@ -2970,8 +3243,17 @@ try{
  var sharedLang=localStorage.getItem(SHARED_LANG);
  if(validLang(sharedLang))savedLang=sharedLang;
 }catch(e){}
-var state={lang:savedLang,progress:{},view:{name:"home"},quizScore:0,exploreDone:false,user:null};
+var TEST_LS_KEY="geographyTestScoresV1";
+var state={lang:savedLang,progress:{},testScores:{},test:null,view:{name:"home"},quizScore:0,exploreDone:false,user:null};
 try{state.progress=JSON.parse(localStorage.getItem(LS_KEY)||"{}");}catch(e){state.progress={};}
+try{state.testScores=JSON.parse(localStorage.getItem(TEST_LS_KEY)||"{}")||{};}catch(e){state.testScores={};}
+if(typeof state.testScores!=="object"||Array.isArray(state.testScores))state.testScores={};
+function TU(){return TEST_UI[state.lang]||TEST_UI.en;}
+function testQuestions(lv){return (TEST_Q[state.lang]||TEST_Q.en)[lv];}
+function saveTestScores(){
+ try{localStorage.setItem(TEST_LS_KEY,JSON.stringify(state.testScores));}catch(e){}
+ writeProgressSummary();
+}
 function S(){return STR[state.lang]||STR.en;}
 function saveLocal(lastTitle){
  try{localStorage.setItem(LS_KEY,JSON.stringify(state.progress));}catch(e){}
@@ -2984,6 +3266,7 @@ function writeProgressSummary(lastTitle){
   if(typeof all!=="object"||Array.isArray(all))all={};
   var prev=all.geography||{};
   all.geography={done:completedLessons(),total:36,stars:totalStars(),
+   testScores:state.testScores,
    lastTitle:lastTitle||prev.lastTitle||"",updatedAt:Date.now()};
   localStorage.setItem(SHARED_PROGRESS,JSON.stringify(all));
  }catch(e){}
@@ -3061,6 +3344,14 @@ function pullProgress(){
     for(var k in remote){if((remote[k]||0)>(state.progress[k]||0))state.progress[k]=remote[k];}
     saveLocal();changed=true;
    }
+   if(data.testScores){
+    var rt=data.testScores;
+    for(var lv in rt){
+     var cur=state.testScores[lv],inc=rt[lv];
+     if(inc&&(!cur||(inc.best||0)>(cur.best||0)||((inc.best||0)===(cur.best||0)&&(inc.at||0)>(cur.at||0))))state.testScores[lv]=inc;
+    }
+    saveTestScores();changed=true;
+   }
   }
   if(changed){render();toast(S().synced);}
   pushProgress();
@@ -3068,7 +3359,7 @@ function pullProgress(){
 }
 function pushProgress(){
  if(!fbDb||!state.user)return;
- var payload={progress:state.progress,updatedAt:Date.now()};
+ var payload={progress:state.progress,testScores:state.testScores,updatedAt:Date.now()};
  fbDb.collection("geographyProgress").doc(state.user.uid).set(payload,{merge:true}).catch(function(){});
 }
 /* ================= Rendering ================= */
@@ -3083,15 +3374,21 @@ function render(){
  if(v.name==="home")renderHome();
  else if(v.name==="level")renderLevel(v.lv);
  else if(v.name==="lesson")renderLesson();
+ else if(v.name==="test")renderTestHome();
+ else if(v.name==="testRun")renderTestRun();
+ else if(v.name==="testResult")renderTestResult();
+ else if(v.name==="testReview")renderTestReview();
  renderNav();
 }
 function renderNav(){
  var v=state.view;
+ var inTest=v.name.indexOf("test")===0;
  document.getElementById("bottomnav").innerHTML=
-  '<button class="'+(v.name!=="lesson"?"on":"")+'" onclick="goHome()">🗺️ '+S().map+'</button>'
+  '<button class="'+((v.name==="home"||v.name==="level"||v.name==="lesson")?"on":"")+'" onclick="goHome()">🗺️ '+S().map+'</button>'
+ +'<button class="'+(inTest?"on":"")+'" onclick="openTest()">📝 '+TU().test+'</button>'
  +'<button onclick="openRoadmap()">🧭 '+S().road.split("·")[0]+'</button>';
 }
-function goHome(){state.view={name:"home"};render();}
+function goHome(){stopTestTimer();state.view={name:"home"};render();}
 function renderHome(){
  var nu=nextUnit();
  var h=headerHTML()+'<div class="hero" aria-hidden="true">'+heroSVG()+'</div><div class="islands">';
@@ -3109,6 +3406,134 @@ function renderHome(){
   +wondersEntryHTML();
  app.innerHTML=h;
 }
+/* ---- in-subject Test ---- */
+var testTimerId=null;
+function stopTestTimer(){if(testTimerId){clearInterval(testTimerId);testTimerId=null;}}
+function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
+function openTest(){stopTestTimer();state.view={name:"test"};render();}
+function renderTestHome(){
+ var h=headerHTML()+'<div class="backrow"><button class="backbtn" onclick="goHome()">← '+S().back+'</button><h2>📝 '+esc(TU().sub)+'</h2></div>'
+  +'<div class="testintro">'+esc(TU().note)+'</div><div class="testgrid">';
+ LEVELS.forEach(function(L,lv){
+  var sc=state.testScores[lv];
+  h+='<button class="testcard i'+lv+'" onclick="startTest('+lv+')" aria-label="'+esc(TU().start+": "+levelName(lv))+'">'
+   +'<h2>'+L.deco+' '+levelName(lv)+'</h2><div class="tsub">'+levelSub(lv)+'</div>'
+   +'<div class="testmeta"><span>❓ 8 '+esc(TU().qs)+'</span><span>⏱️ '+TEST_MINUTES[lv]+' '+esc(TU().min)+'</span>'
+   +'<span>'+(sc?("🏆 "+esc(TU().best)+": "+sc.best+"/"+sc.total):esc(TU().notTaken))+'</span>'
+   +'<span class="startpill">▶️ '+esc(TU().start)+'</span></div></button>';
+ });
+ app.innerHTML=h+'</div>';
+}
+function startTest(lv){
+ stopTestTimer();
+ state.test={lv:lv,idx:0,answers:[null,null,null,null,null,null,null,null],
+  endsAt:Date.now()+TEST_MINUTES[lv]*60000,startedAt:Date.now(),score:null,usedSec:0,reviewIdx:0};
+ state.view={name:"testRun"};render();
+}
+function testRemaining(){return state.test?Math.max(0,(state.test.endsAt-Date.now())/1000):0;}
+function tickTestTimer(){
+ var el=document.getElementById("testTimer");
+ if(!state.test||state.view.name!=="testRun"){stopTestTimer();return;}
+ var left=testRemaining();
+ if(el){el.textContent="⏱️ "+fmtTime(left);el.classList.toggle("low",left<=30);}
+ if(left<=0)finishTest(true);
+}
+function renderTestRun(){
+ var t=state.test;
+ if(!t){openTest();return;}
+ var qs=testQuestions(t.lv),q=qs[t.idx],left=testRemaining();
+ var h=headerHTML()+'<div class="backrow"><button class="backbtn" onclick="openTest()">← '+S().back+'</button><h2>📝 '+levelName(t.lv)+'</h2></div>'
+  +'<div class="stage teststage"><div class="testtop"><span class="qcount">'+esc(TU().question)+" "+(t.idx+1)+"/"+qs.length+'</span>'
+  +'<div class="testbar"><i style="width:'+Math.round((t.idx+1)/qs.length*100)+'%"></i></div>'
+  +'<span class="timerpill'+(left<=30?" low":"")+'" id="testTimer">⏱️ '+fmtTime(left)+'</span></div>'
+  +'<span class="chip">'+esc(TU().test)+' · '+levelName(t.lv)+'</span>'
+  +'<h2 class="testq">'+esc(q[0])+'</h2><div class="opts">';
+ q[1].forEach(function(o,oi){
+  h+='<button class="opt'+(t.answers[t.idx]===oi?" sel":"")+'" onclick="pickTestAnswer('+oi+')" aria-pressed="'+(t.answers[t.idx]===oi)+'">'+esc(o)+'</button>';
+ });
+ h+='</div><div class="cardfoot">'
+  +(t.idx>0?'<button class="navbtn ghost" onclick="moveTest(-1)">'+S().prev+'</button>':"")
+  +(t.idx<qs.length-1
+    ?'<button class="navbtn" '+(t.answers[t.idx]===null?"disabled":"")+' onclick="moveTest(1)">'+S().next+' →</button>'
+    :'<button class="navbtn" '+(t.answers[t.idx]===null?"disabled":"")+' onclick="finishTest(false)">'+esc(TU().finish)+' ✓</button>')
+  +'</div></div>';
+ app.innerHTML=h;
+ stopTestTimer();
+ testTimerId=setInterval(tickTestTimer,250);
+}
+function pickTestAnswer(oi){
+ if(!state.test)return;
+ state.test.answers[state.test.idx]=oi;render();
+}
+function moveTest(d){
+ if(!state.test)return;
+ state.test.idx=Math.min(7,Math.max(0,state.test.idx+d));render();
+}
+function finishTest(timeUp){
+ var t=state.test;
+ if(!t||t.score!==null)return;
+ stopTestTimer();
+ var score=0;
+ t.answers.forEach(function(a,i){if(a===TEST_ANS[t.lv][i])score++;});
+ t.score=score;
+ t.usedSec=Math.min(TEST_MINUTES[t.lv]*60,Math.round((Date.now()-t.startedAt)/1000));
+ var prev=state.testScores[t.lv]||{best:0,attempts:0};
+ state.testScores[t.lv]={best:Math.max(prev.best||0,score),last:score,total:8,
+  attempts:(prev.attempts||0)+1,at:Date.now()};
+ saveTestScores();pushProgress();
+ state.view={name:"testResult"};render();
+ if(timeUp)toast(TU().timeUp);
+}
+function renderTestResult(){
+ var t=state.test;
+ if(!t||t.score===null){openTest();return;}
+ var pct=Math.round(t.score/8*100),sc=state.testScores[t.lv]||{};
+ var msg=t.score>=7?TU().great:t.score>=5?TU().good:TU().keep;
+ var stars=t.score>=7?3:t.score>=5?2:1;
+ app.innerHTML=headerHTML()
+  +'<div class="backrow"><button class="backbtn" onclick="openTest()">← '+S().back+'</button><h2>📝 '+esc(TU().result)+'</h2></div>'
+  +'<div class="stage teststage"><span class="chip">'+levelName(t.lv)+'</span>'
+  +'<div class="resultstars">'+"⭐".repeat(stars)+'<span style="opacity:.25">'+"⭐".repeat(3-stars)+'</span></div>'
+  +'<div class="scorebig">'+t.score+'<small>/8</small></div>'
+  +'<div class="scoremeta"><span>✅ '+t.score+" "+esc(TU().correct)+" · "+pct+'%</span>'
+  +'<span>⏱️ '+esc(TU().timeUsed)+": "+fmtTime(t.usedSec)+'</span>'
+  +'<span>🏆 '+esc(TU().best)+": "+(sc.best||t.score)+'/8</span></div>'
+  +'<div class="bubble" style="margin-top:14px"><div class="who">'+mascotSVG(34)+'<span>'+esc(mascotName())+'</span></div>'+esc(msg)+'</div>'
+  +'<div class="cardfoot"><button class="navbtn ghost" style="flex:.75;font-size:14.5px" onclick="startTest('+t.lv+')">↻ '+esc(TU().retake)+'</button>'
+  +'<button class="navbtn" style="flex:1.5;font-size:14.5px" onclick="openTestReview()">💡 '+esc(TU().review)+'</button></div></div>';
+}
+function openTestReview(){
+ if(!state.test)return;
+ state.test.reviewIdx=0;state.view={name:"testReview"};render();
+}
+function renderTestReview(){
+ var t=state.test;
+ if(!t||t.score===null){openTest();return;}
+ var qs=testQuestions(t.lv),i=t.reviewIdx,q=qs[i],ans=TEST_ANS[t.lv][i],mine=t.answers[i];
+ var h=headerHTML()+'<div class="backrow"><button class="backbtn" onclick="backToTestResult()">← '+S().back+'</button><h2>💡 '+esc(TU().review)+'</h2></div>'
+  +'<div class="stage teststage"><div class="testtop"><span class="qcount">'+esc(TU().question)+" "+(i+1)+"/"+qs.length+'</span>'
+  +'<div class="testbar"><i style="width:'+Math.round((i+1)/qs.length*100)+'%"></i></div>'
+  +'<span class="timerpill">'+(mine===ans?"✅":"💡")+" "+t.score+'/8</span></div>'
+  +'<h2 class="testq">'+esc(q[0])+'</h2><div class="reviewans">';
+ q[1].forEach(function(o,oi){
+  var cls=oi===ans?"opt good":(oi===mine?"opt bad":"opt");
+  var tag=oi===ans?" ✓ "+TU().correctAns:(oi===mine?" ✕ "+TU().your:"");
+  h+='<button class="'+cls+'" disabled>'+esc(o)+(tag?'<small style="display:block;margin-top:3px;font-weight:900">'+esc(tag)+'</small>':"")+'</button>';
+ });
+ if(mine===null)h+='<div class="feedback show no">'+esc(TU().notAnswered)+'</div>';
+ h+='<div class="feedback show ok"><b>'+esc(TU().why)+':</b> '+esc(q[2])+'</div></div>'
+  +'<div class="cardfoot">'
+  +(i>0?'<button class="navbtn ghost" onclick="moveReview(-1)">'+S().prev+'</button>':"")
+  +(i<qs.length-1?'<button class="navbtn" onclick="moveReview(1)">'+S().next+' →</button>'
+    :'<button class="navbtn" onclick="backToTestResult()">'+esc(TU().result)+' ✓</button>')
+  +'</div></div>';
+ app.innerHTML=h;
+}
+function moveReview(d){
+ if(!state.test)return;
+ state.test.reviewIdx=Math.min(7,Math.max(0,state.test.reviewIdx+d));render();
+}
+function backToTestResult(){state.view={name:"testResult"};render();}
 function openLevel(lv){state.view={name:"level",lv:lv};render();}
 function renderLevel(lv){
  var L=LEVELS[lv],list=levelUnits(lv);
@@ -3304,7 +3729,7 @@ function openRoadmap(){
  var intro=d?d.road.intro:"Nội dung bám khung <b>C3 Framework</b> (College, Career &amp; Civic Life) của Mỹ cho môn địa lý, cộng phần mở rộng <b>AP Human Geography</b> ở cấp THPT. Tổng cộng <b>36 bài</b>: mỗi bài gồm Học 4 thẻ → Khám phá tương tác → Bài tập Nhớ–Hiểu–Vận dụng.";
  var heads=d?d.road.heads:["Chủ đề C3","Nội dung đã có","Cấp",""];
  var rows=d?d.road.rows:C3_ROWS;
- var h='<button class="closebtn" onclick="closeSheet()" aria-label="'+esc(tx("close","Đóng"))+'">✕</button><h2>🧭 '+S().road+'</h2>'
+ var h='<button class="closebtn" onclick="closeSheet()" aria-label="'+esc(tx("close","Đóng"))+'">✕</button><h2>🧭 '+esc(S().title)+' · '+esc(S().road)+'</h2>'
  +'<p>'+intro+'</p>'
  +'<table class="cov"><tr><th>'+esc(heads[0])+'</th><th>'+esc(heads[1])+'</th><th>'+esc(heads[2])+'</th><th></th></tr>';
  rows.forEach(function(r){h+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="done-tag">'+esc(d?d.road.done:"✓ Đã có")+'</td></tr>';});

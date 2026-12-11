@@ -1410,6 +1410,46 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media (prefers-reduced-motion:reduce){
   .map-hero *, .map-stage *, .scene *, .ex-scene *{animation:none!important}
 }
+
+/* ===== Biology Test (inside the subject) ===== */
+.bottom-nav{padding-left:4px;padding-right:4px}
+.nav-item{min-width:0;font-size:12.5px;padding:4px 1px}
+@media(max-width:380px){.nav-item{font-size:11.5px}}
+.card.test-card{display:flex;flex-direction:column}
+.test-body{flex:1;min-height:0;overflow-y:auto;padding:12px 16px 6px}
+.test-intro{color:#fff;font-weight:800;font-size:15px;line-height:1.4;margin:0 2px 12px;text-shadow:0 1px 3px rgba(0,60,40,.35)}
+.test-tile{background:#fff;border-radius:22px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px rgba(0,70,50,.16);display:flex;gap:12px;align-items:center}
+.test-tile .t-ico{font-size:38px;line-height:1;flex:0 0 auto}
+.test-tile .t-main{flex:1;min-width:0}
+.test-tile h3{margin:0;font-size:18px;line-height:1.2}
+.test-meta{font-weight:800;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.35}
+.test-best{font-weight:900;color:#0da35a;font-size:13.5px;margin-top:2px}
+.test-tile .cta-btn{width:auto;min-width:98px;min-height:52px;padding:8px 14px;flex:0 0 auto}
+.test-note{color:#fff;font-weight:700;font-size:12.5px;line-height:1.45;text-align:center;margin:2px 8px 8px;text-shadow:0 1px 3px rgba(0,60,40,.35)}
+.test-head-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.test-timer{margin-left:auto;background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:900;font-size:16px;box-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap}
+.test-timer.low{background:#ffe9e7;color:var(--bad)}
+.choice.sel{background:var(--sun)!important;border-color:#b98a1c!important;color:#17304f}
+.test-body .choice{white-space:normal;min-height:52px;line-height:1.3}
+.test-body .choice-txt{white-space:normal;overflow:visible;text-overflow:clip}
+.test-nav{display:flex;flex-direction:row;gap:10px}
+.test-nav .cta-btn{flex:1}
+.test-nav .test-prev{background:rgba(255,255,255,.94);color:var(--ink);flex:.75}
+.test-nav .cta-btn:disabled{opacity:.45}
+.score-hero{text-align:center;color:#fff;padding:4px 0 10px}
+.score-hero .score-pct{font-size:58px;font-weight:900;line-height:1;text-shadow:0 4px 0 rgba(0,60,40,.25)}
+.score-hero p{font-weight:900;font-size:16px;margin:6px 0 0;line-height:1.4}
+.review-card{background:#fff;border-radius:20px;padding:13px 16px;margin:0 0 11px;box-shadow:0 5px 14px rgba(0,70,50,.14)}
+.review-card .r-q{font-weight:900;font-size:15.5px;line-height:1.4;margin:0 0 7px}
+.review-card p{font-weight:700;font-size:14.5px;line-height:1.5;margin:4px 0}
+.review-card .r-ok{color:#159947;font-weight:900}
+.review-card .r-bad{color:#e0483e;font-weight:900}
+.review-card .r-why{background:#eef8ff;border-radius:14px;padding:9px 12px;margin-top:8px}
+@media(max-height:540px) and (orientation:landscape){
+  .test-tile{padding:10px 14px;margin-bottom:8px}
+  .test-tile .t-ico{font-size:30px}
+  .score-hero .score-pct{font-size:42px}
+}
 </style>
 </head>
 <body>
@@ -1477,7 +1517,28 @@ roadIntro:L("US NGSS life-science standards (LS1–LS4) covered by each island. 
 covered:L("Covered","Đã có","已覆盖","学習済み","포함됨","Cubierto","Couvert","Покрыто"),
 apExt:L("AP Biology extension (outside NGSS)","Mở rộng AP Biology (ngoài NGSS)","AP 生物拓展（NGSS 之外）","AP生物拡張（NGSS外）","AP 생물 확장(NGSS 외)","Extensión AP Biology (fuera de NGSS)","Extension AP Biology (hors NGSS)","AP Biology (вне NGSS)"),
 hello:L("Hi! I'm Bony. Let's explore living things!","Chào bạn! Mình là Bony. Cùng khám phá thế giới sống nhé!","你好！我是 Bony，一起探索生命世界吧！","やあ！ボニーだよ。生き物を探検しよう！","안녕! 나는 보니야. 생물을 탐험하자!","¡Hola! Soy Bony. ¡Exploremos los seres vivos!","Salut ! Je suis Bony. Explorons le vivant !","Привет! Я Бони. Исследуем живую природу!"),
-listen:L("Listen","Nghe","听一听","聞く","듣기","Escuchar","Écouter","Слушать")
+listen:L("Listen","Nghe","听一听","聞く","듣기","Escuchar","Écouter","Слушать"),
+test:L("Test","Kiểm tra","测试","テスト","테스트","Prueba","Test","Тест"),
+testIntro:L("Pick a level. Answer every question before time runs out!","Chọn cấp học. Trả lời hết các câu trước khi hết giờ nhé!","选择一个级别，在时间结束前答完所有题目！","レベルを選んで、時間内に全問に答えよう！","레벨을 골라 시간 안에 모든 문제에 답하세요!","Elige un nivel. ¡Responde todo antes de que acabe el tiempo!","Choisis un niveau. Réponds à tout avant la fin du temps !","Выбери уровень. Ответь на все вопросы до конца времени!"),
+testOriginal:L("Original practice questions aligned to NGSS LS1–LS4.","Câu hỏi luyện tập tự viết, bám chuẩn NGSS LS1–LS4.","原创练习题，对齐 NGSS LS1–LS4。","NGSS LS1〜LS4に合わせたオリジナル練習問題です。","NGSS LS1–LS4에 맞춘 오리지널 연습 문제예요.","Preguntas originales de práctica según NGSS LS1–LS4.","Questions originales d'entraînement selon NGSS LS1–LS4.","Оригинальные тренировочные вопросы по NGSS LS1–LS4."),
+questionsWord:L("questions","câu hỏi","题","問","문제","preguntas","questions","вопросов"),
+minutesWord:L("min","phút","分钟","分","분","min","min","мин"),
+bestScore:L("Best","Điểm cao nhất","最高分","ベスト","최고 점수","Mejor","Meilleur","Лучший"),
+startTest:L("Start","Bắt đầu","开始","スタート","시작","Empezar","Commencer","Начать"),
+submitTest:L("Submit","Nộp bài","提交","提出する","제출","Entregar","Envoyer","Сдать"),
+backBtn:L("Back","Quay lại","返回","もどる","뒤로","Atrás","Retour","Назад"),
+yourAnswer:L("Your answer","Câu trả lời của bạn","你的答案","あなたの答え","내 답","Tu respuesta","Ta réponse","Твой ответ"),
+correctAnswer:L("Correct answer","Đáp án đúng","正确答案","正しい答え","정답","Respuesta correcta","Bonne réponse","Правильный ответ"),
+noAnswer:L("No answer","Chưa trả lời","未作答","未回答","답 없음","Sin respuesta","Sans réponse","Без ответа"),
+whyWord:L("Why","Giải thích","解析","解説","설명","Explicación","Explication","Объяснение"),
+timeUp:L("Time is up! Your test was submitted.","Hết giờ! Bài kiểm tra đã được nộp.","时间到！测试已提交。","時間切れ！テストを提出しました。","시간 종료! 테스트가 제출됐어요.","¡Se acabó el tiempo! Tu prueba fue entregada.","Temps écoulé ! Ton test a été envoyé.","Время вышло! Тест сдан."),
+resultTitle:L("Your score","Điểm của bạn","你的成绩","あなたのスコア","내 점수","Tu puntuación","Ton score","Твой результат"),
+retake:L("Retake","Làm lại","再做一次","もう一度","다시 하기","Repetir","Refaire","Ещё раз"),
+allTests:L("All tests","Tất cả bài kiểm tra","全部测试","テスト一覧","모든 테스트","Todas las pruebas","Tous les tests","Все тесты"),
+ls1:L("LS1 · Living systems","LS1 · Hệ sống","LS1 · 生命系统","LS1・生命のしくみ","LS1 · 생명 시스템","LS1 · Sistemas vivos","LS1 · Systèmes vivants","LS1 · Живые системы"),
+ls2:L("LS2 · Ecosystems","LS2 · Hệ sinh thái","LS2 · 生态系统","LS2・生態系","LS2 · 생태계","LS2 · Ecosistemas","LS2 · Écosystèmes","LS2 · Экосистемы"),
+ls3:L("LS3 · Heredity","LS3 · Di truyền","LS3 · 遗传","LS3・遺伝","LS3 · 유전","LS3 · Herencia","LS3 · Hérédité","LS3 · Наследственность"),
+ls4:L("LS4 · Evolution","LS4 · Tiến hóa","LS4 · 进化","LS4・進化","LS4 · 진화","LS4 · Evolución","LS4 · Évolution","LS4 · Эволюция")
 };
 
 var UNITS=[
@@ -2080,11 +2141,44 @@ var PE_ORDER={
 3:["HS-LS1-1","HS-LS1-2","HS-LS1-3","HS-LS1-4","HS-LS1-5","HS-LS1-6","HS-LS1-7","HS-LS2-1","HS-LS2-2","HS-LS2-3","HS-LS2-4","HS-LS2-5","HS-LS2-6","HS-LS2-7","HS-LS2-8","HS-LS3-1","HS-LS3-2","HS-LS3-3","HS-LS4-1","HS-LS4-2","HS-LS4-3","HS-LS4-4","HS-LS4-5","HS-LS4-6"]
 };
 
+var TESTS={
+1:{mins:8,qs:[
+{s:"LS1",q:L("A duck has webbed feet. How do they help the duck?","Vịt có chân màng. Chân màng giúp vịt thế nào?","鸭子有蹼足。蹼足怎样帮助鸭子？","アヒルには水かきのある足があります。どう役立ちますか？","오리에게는 물갈퀴 발이 있어요. 어떻게 도움이 될까요?","El pato tiene patas palmeadas. ¿Cómo le ayudan?","Le canard a des pattes palmées. Comment l'aident-elles ?","У утки перепончатые лапы. Как они ей помогают?"),opts:[L("They push water like paddles for swimming","Chúng đẩy nước như mái chèo để bơi","像桨一样推水，帮助游泳","オールのように水を押して泳げる","노처럼 물을 밀어 헤엄치게 해요","Empujan el agua como remos para nadar","Elles poussent l'eau comme des rames pour nager","Толкают воду, как вёсла, помогая плавать"),L("They help the duck fly higher","Chúng giúp vịt bay cao hơn","帮助鸭子飞得更高","高く飛べるようになる","더 높이 날게 해요","Ayudan a volar más alto","Elles aident à voler plus haut","Помогают летать выше"),L("They help the duck see in the dark","Chúng giúp vịt nhìn trong bóng tối","帮助鸭子在黑暗中看东西","暗いところで見えるようになる","어둠 속에서 보게 해요","Ayudan a ver en la oscuridad","Elles aident à voir dans le noir","Помогают видеть в темноте"),L("They help the duck make eggs","Chúng giúp vịt đẻ trứng","帮助鸭子下蛋","卵を作るのに役立つ","알을 낳게 해요","Ayudan a poner huevos","Elles aident à pondre des œufs","Помогают нести яйца")],a:0,why:L("Webbed feet push against the water, so the duck can swim.","Chân màng đẩy nước nên vịt bơi được.","蹼足推水，所以鸭子能游泳。","水かきが水を押すので、アヒルは泳げます。","물갈퀴가 물을 밀어 오리가 헤엄칠 수 있어요.","Las patas palmeadas empujan el agua y el pato nada.","Les pattes palmées poussent l'eau, le canard peut nager.","Перепонки толкают воду, и утка может плавать.")},
+{s:"LS1",q:L("Which plant part takes in water from the soil?","Bộ phận nào của cây hút nước từ đất?","植物的哪个部位从土壤中吸收水？","植物のどの部分が土から水を吸いますか？","식물의 어느 부분이 흙에서 물을 흡수할까요?","¿Qué parte de la planta absorbe agua del suelo?","Quelle partie de la plante absorbe l'eau du sol ?","Какая часть растения впитывает воду из почвы?"),opts:[L("Flowers","Hoa","花","花","꽃","Flores","Fleurs","Цветы"),L("Petals","Cánh hoa","花瓣","花びら","꽃잎","Pétalos","Pétales","Лепестки"),L("Seeds","Hạt","种子","種","씨앗","Semillas","Graines","Семена"),L("Roots","Rễ","根","根","뿌리","Raíces","Racines","Корни")],a:3,why:L("Roots absorb water and minerals from the soil.","Rễ hút nước và chất khoáng từ đất.","根从土壤中吸收水和矿物质。","根は土から水とミネラルを吸います。","뿌리는 흙에서 물과 무기질을 흡수해요.","Las raíces absorben agua y minerales del suelo.","Les racines absorbent l'eau et les minéraux du sol.","Корни впитывают воду и минералы из почвы.")},
+{s:"LS2",q:L("Bees carry pollen from flower to flower. This helps plants to…","Ong mang phấn từ hoa này sang hoa khác. Điều này giúp cây…","蜜蜂把花粉带到另一朵花。这帮助植物…","蜂は花粉を花から花へ運びます。これは植物が…","벌은 꽃가루를 꽃에서 꽃으로 옮겨요. 이것은 식물이…","Las abejas llevan polen entre flores. Esto ayuda a las plantas a…","Les abeilles transportent le pollen entre les fleurs. Cela aide les plantes à…","Пчёлы переносят пыльцу между цветами. Это помогает растениям…"),opts:[L("drop their leaves","rụng lá","落叶","葉を落とす","잎을 떨어뜨리게 해요","perder sus hojas","perdre leurs feuilles","сбрасывать листья"),L("grow roots in the air","mọc rễ trên không","在空中长根","空中に根を伸ばす","공중에 뿌리를 내리게 해요","crecer raíces en el aire","faire pousser des racines dans l'air","растить корни в воздухе"),L("make seeds","tạo hạt","产生种子","種を作る","씨앗을 만들게 해요","hacer semillas","faire des graines","делать семена"),L("hide from the rain","tránh mưa","躲雨","雨から隠れる","비를 피하게 해요","esconderse de la lluvia","se cacher de la pluie","прятаться от дождя")],a:2,why:L("Pollination helps flowers make seeds for new plants.","Thụ phấn giúp hoa tạo hạt cho cây mới.","传粉帮助花产生种子，长出新植物。","受粉により花は新しい植物の種を作ります。","수분은 꽃이 새 식물을 위한 씨앗을 만들게 해요.","La polinización ayuda a las flores a hacer semillas.","La pollinisation aide les fleurs à faire des graines.","Опыление помогает цветам делать семена.")},
+{s:"LS2",q:L("Grass is eaten by rabbits, and rabbits are eaten by foxes. If all the rabbits disappear, what happens to the foxes?","Thỏ ăn cỏ, cáo ăn thỏ. Nếu thỏ biến mất hết, cáo sẽ thế nào?","兔子吃草，狐狸吃兔子。如果兔子都消失，狐狸会怎样？","ウサギは草を食べ、キツネはウサギを食べます。ウサギがいなくなるとキツネは？","토끼는 풀을 먹고 여우는 토끼를 먹어요. 토끼가 모두 사라지면 여우는 어떻게 될까요?","Los conejos comen hierba y los zorros comen conejos. Si los conejos desaparecen, ¿qué pasa con los zorros?","Les lapins mangent l'herbe et les renards mangent les lapins. Si les lapins disparaissent, que deviennent les renards ?","Кролики едят траву, а лисы едят кроликов. Если кролики исчезнут, что будет с лисами?"),opts:[L("Nothing changes","Không có gì thay đổi","什么都不变","何も変わらない","아무 변화가 없어요","Nada cambia","Rien ne change","Ничего не изменится"),L("They have less food","Cáo có ít thức ăn hơn","它们的食物变少了","食べ物が減る","먹이가 줄어들어요","Tienen menos comida","Ils ont moins de nourriture","У них станет меньше еды"),L("They eat more grass","Cáo ăn nhiều cỏ hơn","它们吃更多草","草をもっと食べる","풀을 더 많이 먹어요","Comen más hierba","Ils mangent plus d'herbe","Они будут есть больше травы"),L("They grow wings","Cáo mọc cánh","它们长出翅膀","羽が生える","날개가 생겨요","Les crecen alas","Des ailes leur poussent","У них вырастут крылья")],a:1,why:L("Foxes lose a food source, so fewer foxes can survive.","Cáo mất một nguồn thức ăn nên ít cáo sống sót hơn.","狐狸失去食物来源，能活下来的更少。","キツネは食べ物を失い、生き残れる数が減ります。","여우는 먹이를 잃어 살아남는 수가 줄어요.","Los zorros pierden una fuente de comida y sobreviven menos.","Les renards perdent une source de nourriture, moins survivent.","Лисы теряют источник пищи, выживет меньше лис.")},
+{s:"LS3",q:L("Which trait does a puppy get from its parents?","Chú chó con nhận đặc điểm nào từ bố mẹ?","小狗从父母那里得到哪个特征？","子犬が親から受け継ぐ特徴はどれですか？","강아지가 부모에게서 받는 특징은 무엇일까요?","¿Qué rasgo recibe un cachorro de sus padres?","Quel trait un chiot reçoit-il de ses parents ?","Какой признак щенок получает от родителей?"),opts:[L("Its favorite toy","Đồ chơi yêu thích","最喜欢的玩具","好きなおもちゃ","좋아하는 장난감","Su juguete favorito","Son jouet préféré","Любимую игрушку"),L("Collar color","Màu vòng cổ","项圈颜色","首輪の色","목걸이 색깔","Color del collar","Couleur du collier","Цвет ошейника"),L("Eye color","Màu mắt","眼睛颜色","目の色","눈 색깔","Color de ojos","Couleur des yeux","Цвет глаз"),L("Its name","Tên của nó","它的名字","名前","이름","Su nombre","Son nom","Его имя")],a:2,why:L("Eye color is an inherited trait passed from parents to offspring.","Màu mắt là đặc điểm di truyền từ bố mẹ sang con.","眼睛颜色是父母传给后代的遗传特征。","目の色は親から子へ受け継がれる特徴です。","눈 색깔은 부모에게서 자손에게 전해지는 유전 특징이에요.","El color de ojos es un rasgo heredado de los padres.","La couleur des yeux est un trait hérité des parents.","Цвет глаз — признак, наследуемый от родителей.")},
+{s:"LS3",q:L("A plant grows in a dark closet with almost no light. How will it most likely look?","Cây mọc trong tủ tối gần như không có ánh sáng. Cây sẽ trông thế nào?","植物长在几乎没有光的暗柜里。它最可能是什么样？","ほとんど光のない暗い棚で育つ植物はどうなりますか？","빛이 거의 없는 어두운 옷장에서 자란 식물은 어떻게 보일까요?","Una planta crece en un armario oscuro casi sin luz. ¿Cómo se verá?","Une plante pousse dans un placard sombre presque sans lumière. Comment sera-t-elle ?","Растение растёт в тёмном шкафу почти без света. Как оно будет выглядеть?"),opts:[L("Pale and weak","Nhợt nhạt và yếu","苍白又虚弱","青白く弱々しい","창백하고 약해요","Pálida y débil","Pâle et faible","Бледным и слабым"),L("Full of flowers","Đầy hoa","开满花","花でいっぱい","꽃이 가득해요","Llena de flores","Pleine de fleurs","Полным цветов"),L("With blue leaves","Lá màu xanh dương","叶子变蓝","葉が青くなる","잎이 파래져요","Con hojas azules","Avec des feuilles bleues","С синими листьями"),L("Taller and stronger than ever","Cao và khỏe hơn bao giờ hết","比以往更高更壮","今までで一番大きく強い","어느 때보다 크고 튼튼해요","Más alta y fuerte que nunca","Plus grande et forte que jamais","Выше и сильнее, чем когда-либо")],a:0,why:L("Without light a plant cannot make food well, so it grows pale and weak. The environment affects traits.","Không có ánh sáng, cây không làm thức ăn tốt nên nhợt và yếu. Môi trường ảnh hưởng đặc điểm.","没有光，植物不能好好制造食物，所以苍白虚弱。环境会影响特征。","光がないと植物は食べ物をうまく作れず、青白く弱くなります。環境が特徴に影響します。","빛이 없으면 식물은 먹이를 잘 만들지 못해 창백하고 약해져요. 환경이 특징에 영향을 줘요.","Sin luz la planta no hace bien su comida y crece pálida y débil. El ambiente afecta los rasgos.","Sans lumière, la plante fabrique mal sa nourriture et devient pâle et faible. L'environnement influence les traits.","Без света растение плохо делает пищу и растёт бледным и слабым. Среда влияет на признаки.")},
+{s:"LS4",q:L("Scientists find a fish fossil in dry desert rock. What does this suggest?","Nhà khoa học tìm thấy hóa thạch cá trong đá sa mạc khô. Điều này cho thấy gì?","科学家在干燥的沙漠岩石中发现鱼化石。这说明什么？","乾いた砂漠の岩から魚の化石が見つかりました。何がわかりますか？","과학자들이 마른 사막 바위에서 물고기 화석을 찾았어요. 이것은 무엇을 뜻할까요?","Científicos hallan un fósil de pez en roca de desierto seco. ¿Qué sugiere?","Des scientifiques trouvent un fossile de poisson dans une roche de désert sec. Qu'est-ce que cela suggère ?","Учёные нашли окаменелость рыбы в сухой пустынной породе. Что это значит?"),opts:[L("The desert was always snowy","Sa mạc luôn có tuyết","沙漠一直有雪","砂漠はいつも雪だった","사막에는 항상 눈이 왔어요","El desierto siempre tuvo nieve","Le désert a toujours été neigeux","В пустыне всегда был снег"),L("Long ago, the area was covered by water","Ngày xưa, nơi này từng ngập nước","很久以前，这里曾被水覆盖","昔、その場所は水に覆われていた","오래전 그곳은 물에 덮여 있었어요","Hace mucho, el lugar estaba cubierto de agua","Autrefois, l'endroit était couvert d'eau","Давным-давно это место было покрыто водой"),L("Fish lived in dry sand","Cá sống trong cát khô","鱼生活在干沙里","魚は乾いた砂に住んでいた","물고기는 마른 모래에 살았어요","Los peces vivían en arena seca","Les poissons vivaient dans le sable sec","Рыбы жили в сухом песке"),L("Rocks can turn into fish","Đá có thể biến thành cá","岩石能变成鱼","岩が魚に変わる","바위가 물고기로 변해요","Las rocas se convierten en peces","Les roches se transforment en poissons","Камни превращаются в рыб")],a:1,why:L("A fish fossil shows the habitat was once water, even if it is dry now.","Hóa thạch cá cho thấy nơi này từng có nước, dù nay đã khô.","鱼化石说明这里曾经有水，即使现在干燥。","魚の化石は、今は乾いていても昔は水があったことを示します。","물고기 화석은 지금은 말랐어도 옛날에는 물이 있었음을 보여줘요.","El fósil de pez muestra que antes había agua, aunque hoy esté seco.","Le fossile de poisson montre qu'il y avait de l'eau autrefois, même si c'est sec aujourd'hui.","Окаменелость рыбы показывает, что раньше здесь была вода, хотя теперь сухо.")},
+{s:"LS4",q:L("A rabbit has white fur in winter snow. How does this help it?","Thỏ có lông trắng giữa tuyết mùa đông. Điều này giúp thỏ thế nào?","兔子在冬雪中有白毛。这怎样帮助它？","冬の雪の中でウサギは白い毛をしています。どう役立ちますか？","겨울 눈 속에서 토끼는 흰 털을 가져요. 어떻게 도움이 될까요?","Un conejo tiene pelaje blanco en la nieve de invierno. ¿Cómo le ayuda?","Un lapin a une fourrure blanche dans la neige d'hiver. Comment cela l'aide-t-il ?","У кролика белый мех в зимнем снегу. Как это ему помогает?"),opts:[L("It finds carrots faster","Thỏ tìm cà rốt nhanh hơn","它找胡萝卜更快","ニンジンを速く見つけられる","당근을 더 빨리 찾아요","Encuentra zanahorias más rápido","Il trouve les carottes plus vite","Он быстрее находит морковь"),L("Its feet stay dry","Chân thỏ luôn khô","它的脚保持干燥","足が濡れない","발이 마른 상태로 유지돼요","Sus patas se mantienen secas","Ses pattes restent sèches","Его лапы остаются сухими"),L("It hears better","Thỏ nghe tốt hơn","它听得更清楚","よく聞こえるようになる","더 잘 듣게 돼요","Oye mejor","Il entend mieux","Он лучше слышит"),L("It hides from predators","Thỏ trốn khỏi kẻ săn mồi","它能躲避捕食者","捕食者から隠れられる","포식자로부터 숨을 수 있어요","Se esconde de los depredadores","Il se cache des prédateurs","Он прячется от хищников")],a:3,why:L("White fur camouflages the rabbit in snow, so predators spot it less easily.","Lông trắng ngụy trang thỏ trong tuyết, kẻ săn mồi khó thấy hơn.","白毛让兔子在雪中伪装，捕食者更难发现它。","白い毛は雪の中でカモフラージュになり、捕食者に見つかりにくくなります。","흰 털은 눈 속에서 위장이 되어 포식자가 찾기 어려워요.","El pelaje blanco camufla al conejo en la nieve y los depredadores lo ven menos.","La fourrure blanche camoufle le lapin dans la neige, les prédateurs le repèrent moins.","Белый мех маскирует кролика в снегу, хищникам труднее его заметить.")},
+]},
+2:{mins:10,qs:[
+{s:"LS1",q:L("Which organelle releases usable energy from food in a cell?","Bào quan nào giải phóng năng lượng dùng được từ thức ăn trong tế bào?","细胞中哪个细胞器从食物释放可用能量？","細胞の中で食物から使えるエネルギーを取り出す小器官は？","세포에서 음식으로부터 사용 가능한 에너지를 방출하는 소기관은?","¿Qué orgánulo libera energía utilizable de los alimentos en la célula?","Quel organite libère l'énergie utilisable des aliments dans la cellule ?","Какая органелла высвобождает полезную энергию из пищи в клетке?"),opts:[L("Mitochondrion","Ti thể","线粒体","ミトコンドリア","미토콘드리아","Mitocondria","Mitochondrie","Митохондрия"),L("Nucleus","Nhân tế bào","细胞核","核","핵","Núcleo","Noyau","Ядро"),L("Ribosome","Ribôxôm","核糖体","リボソーム","리보솜","Ribosoma","Ribosome","Рибосома"),L("Cell wall","Thành tế bào","细胞壁","細胞壁","세포벽","Pared celular","Paroi cellulaire","Клеточная стенка")],a:0,why:L("Mitochondria carry out cellular respiration, releasing energy the cell can use.","Ti thể thực hiện hô hấp tế bào, giải phóng năng lượng tế bào dùng được.","线粒体进行细胞呼吸，释放细胞可用的能量。","ミトコンドリアは細胞呼吸を行い、細胞が使えるエネルギーを放出します。","미토콘드리아는 세포호흡을 하여 세포가 쓸 수 있는 에너지를 방출해요.","Las mitocondrias hacen la respiración celular y liberan energía utilizable.","Les mitochondries font la respiration cellulaire et libèrent de l'énergie utilisable.","Митохондрии проводят клеточное дыхание и высвобождают полезную энергию.")},
+{s:"LS1",q:L("What is the main job of the cell membrane?","Chức năng chính của màng tế bào là gì?","细胞膜的主要作用是什么？","細胞膜の主な働きは何ですか？","세포막의 주된 역할은 무엇일까요?","¿Cuál es la función principal de la membrana celular?","Quel est le rôle principal de la membrane cellulaire ?","Какова главная функция клеточной мембраны?"),opts:[L("It stores the cell's DNA","Lưu trữ DNA của tế bào","储存细胞的 DNA","細胞のDNAを保存する","세포의 DNA를 저장해요","Guarda el ADN de la célula","Elle conserve l'ADN de la cellule","Хранит ДНК клетки"),L("It makes proteins","Tạo protein","制造蛋白质","タンパク質を作る","단백질을 만들어요","Fabrica proteínas","Elle fabrique des protéines","Создаёт белки"),L("It captures sunlight","Hứng ánh sáng mặt trời","捕获阳光","太陽の光を受け取る","햇빛을 받아들여요","Captura la luz del sol","Elle capte la lumière du soleil","Улавливает солнечный свет"),L("It controls what enters and leaves the cell","Kiểm soát chất ra vào tế bào","控制物质进出细胞","物質の出入りを調節する","물질의 출입을 조절해요","Controla lo que entra y sale de la célula","Elle contrôle ce qui entre et sort de la cellule","Контролирует, что входит в клетку и выходит из неё")],a:3,why:L("The membrane is selectively permeable: it lets some substances pass and blocks others.","Màng có tính thấm chọn lọc: cho một số chất qua và chặn chất khác.","细胞膜具有选择透过性：让某些物质通过，阻挡其他物质。","細胞膜は選択的に物質を通し、あるものを通して他を防ぎます。","세포막은 선택적으로 물질을 통과시키고 다른 물질은 막아요.","La membrana es selectivamente permeable: deja pasar unas sustancias y bloquea otras.","La membrane est sélectivement perméable : elle laisse passer certaines substances et en bloque d'autres.","Мембрана избирательно проницаема: одни вещества пропускает, другие нет.")},
+{s:"LS2",q:L("A deer population grows while its food plants decrease. What will most likely happen next?","Quần thể hươu tăng trong khi cây thức ăn giảm. Điều gì dễ xảy ra tiếp theo?","鹿群增长而食物植物减少。接下来最可能发生什么？","シカの数が増え、食べる植物が減っています。次に起こりそうなのは？","사슴 개체수는 늘고 먹이 식물은 줄고 있어요. 다음에 가장 일어날 일은?","Una población de ciervos crece mientras sus plantas alimento disminuyen. ¿Qué pasará probablemente?","Une population de cerfs grandit pendant que ses plantes nourriture diminuent. Que va-t-il probablement se passer ?","Популяция оленей растёт, а пищевых растений становится меньше. Что, скорее всего, будет дальше?"),opts:[L("Deer become predators","Hươu trở thành kẻ săn mồi","鹿变成捕食者","シカが捕食者になる","사슴이 포식자가 돼요","Los ciervos se vuelven depredadores","Les cerfs deviennent des prédateurs","Олени станут хищниками"),L("Plants grow faster without limit","Cây mọc nhanh vô hạn","植物无限快速生长","植物は限りなく速く育つ","식물은 한계 없이 빨리 자라요","Las plantas crecen sin límite","Les plantes poussent sans limite","Растения будут расти без предела"),L("Population growth slows as food becomes limiting","Tăng trưởng quần thể chậm lại vì thức ăn hạn chế","食物成为限制因素，种群增长放慢","食べ物が制限となり、数の増加が遅くなる","먹이가 제한 요소가 되어 개체수 증가가 느려져요","El crecimiento se frena porque la comida limita","La croissance ralentit car la nourriture devient limitante","Рост популяции замедлится, так как пищи станет не хватать"),L("The population grows forever","Quần thể tăng mãi mãi","种群永远增长","数は永遠に増え続ける","개체수는 영원히 늘어나요","La población crece para siempre","La population grandit pour toujours","Популяция будет расти вечно")],a:2,why:L("Limited food is a limiting factor; the population approaches what the habitat can support.","Thức ăn hạn chế là yếu tố giới hạn; quần thể tiến tới mức môi trường nuôi được.","有限的食物是限制因素；种群接近环境能支持的数量。","限られた食べ物が制限要因となり、数は環境が支えられる量に近づきます。","제한된 먹이는 제한 요소예요. 개체수는 서식지가 부양할 수 있는 수준에 가까워져요.","La comida limitada es un factor limitante; la población se acerca a lo que el hábitat soporta.","La nourriture limitée est un facteur limitant ; la population approche ce que l'habitat peut supporter.","Ограниченная пища — лимитирующий фактор; популяция приближается к тому, что среда может выдержать.")},
+{s:"LS2",q:L("How do fungi and bacteria in soil help an ecosystem?","Nấm và vi khuẩn trong đất giúp hệ sinh thái thế nào?","土壤中的真菌和细菌怎样帮助生态系统？","土の中の菌類や細菌は生態系にどう役立ちますか？","흙 속 곰팡이와 세균은 생태계에 어떻게 도움이 될까요?","¿Cómo ayudan los hongos y bacterias del suelo a un ecosistema?","Comment les champignons et bactéries du sol aident-ils un écosystème ?","Как грибы и бактерии в почве помогают экосистеме?"),opts:[L("They stop the rain","Chúng ngăn mưa","它们阻止下雨","雨を止める","비를 멈춰요","Detienen la lluvia","Ils arrêtent la pluie","Они останавливают дождь"),L("They break down dead matter and return nutrients","Chúng phân hủy chất chết và trả lại chất dinh dưỡng","它们分解死物并归还养分","死んだものを分解し、栄養を戻す","죽은 물질을 분해하고 영양분을 되돌려요","Descomponen materia muerta y devuelven nutrientes","Ils décomposent la matière morte et rendent les nutriments","Они разлагают мёртвое вещество и возвращают питательные вещества"),L("They make sunlight","Chúng tạo ánh sáng mặt trời","它们制造阳光","太陽の光を作る","햇빛을 만들어요","Crean luz solar","Ils créent la lumière du soleil","Они создают солнечный свет"),L("They eat all predators","Chúng ăn hết kẻ săn mồi","它们吃掉所有捕食者","捕食者をすべて食べる","모든 포식자를 먹어요","Comen a todos los depredadores","Ils mangent tous les prédateurs","Они съедают всех хищников")],a:1,why:L("Decomposers recycle matter, returning nutrients plants can use again.","Sinh vật phân hủy tái chế vật chất, trả chất dinh dưỡng cho cây dùng lại.","分解者回收物质，把养分还给植物再利用。","分解者は物質をリサイクルし、植物が再び使える栄養を戻します。","분해자는 물질을 재활용해 식물이 다시 쓸 영양분을 되돌려요.","Los descomponedores reciclan la materia y devuelven nutrientes a las plantas.","Les décomposeurs recyclent la matière et rendent les nutriments aux plantes.","Разлагатели перерабатывают вещество и возвращают питательные вещества растениям.")},
+{s:"LS3",q:L("A gene affects a trait mainly by…","Gen ảnh hưởng đặc điểm chủ yếu bằng cách…","基因主要通过什么影响性状？","遺伝子が特徴に影響する主な方法は…","유전자가 형질에 영향을 주는 주된 방법은…","Un gen afecta un rasgo principalmente al…","Un gène influence un trait principalement en…","Ген влияет на признак главным образом тем, что…"),opts:[L("copying the environment","sao chép môi trường","复制环境","環境をコピーする","환경을 복사해요","copiar el ambiente","copier l'environnement","копирует среду"),L("moving into the soil","di chuyển vào đất","进入土壤","土の中へ移動する","흙 속으로 이동해요","pasar al suelo","passer dans le sol","переходит в почву"),L("providing instructions to make a protein","cung cấp chỉ dẫn tạo protein","提供制造蛋白质的指令","タンパク質を作る指示を与える","단백질을 만드는 지시를 제공해요","dar instrucciones para hacer una proteína","donner les instructions pour faire une protéine","даёт инструкции для создания белка"),L("changing the weather","thay đổi thời tiết","改变天气","天気を変える","날씨를 바꿔요","cambiar el clima","changer la météo","меняет погоду")],a:2,why:L("Genes code for proteins, and proteins build structures and do jobs that produce traits.","Gen mã hóa protein, protein xây cấu trúc và làm việc tạo nên đặc điểm.","基因编码蛋白质，蛋白质构建结构并完成工作，从而形成性状。","遺伝子はタンパク質の設計図で、タンパク質が構造を作り働いて特徴を生みます。","유전자는 단백질을 암호화하고, 단백질은 구조를 만들고 일하여 형질을 만들어요.","Los genes codifican proteínas, y las proteínas construyen y trabajan para producir rasgos.","Les gènes codent des protéines, qui construisent et agissent pour produire les traits.","Гены кодируют белки, а белки строят структуры и работают, создавая признаки.")},
+{s:"LS3",q:L("Why do offspring from sexual reproduction vary from their parents?","Vì sao con sinh ra từ sinh sản hữu tính khác bố mẹ?","为什么有性生殖的后代与父母不同？","有性生殖で生まれた子が親と違うのはなぜですか？","유성생식으로 태어난 자손이 부모와 다른 이유는 무엇일까요?","¿Por qué la descendencia de la reproducción sexual varía de sus padres?","Pourquoi les descendants de la reproduction sexuée diffèrent-ils de leurs parents ?","Почему потомство при половом размножении отличается от родителей?"),opts:[L("They receive a mix of genes from two parents","Chúng nhận hỗn hợp gen từ hai bố mẹ","它们从双亲得到混合的基因","両親から遺伝子の組み合わせを受け取る","두 부모에게서 유전자의 조합을 받아요","Reciben una mezcla de genes de dos padres","Ils reçoivent un mélange de gènes des deux parents","Они получают смесь генов от двух родителей"),L("They are exact copies","Chúng là bản sao y hệt","它们是完全相同的复制品","まったく同じコピーである","완전히 똑같은 복사본이에요","Son copias exactas","Ce sont des copies exactes","Они точные копии"),L("The environment writes their genes","Môi trường viết gen của chúng","环境书写它们的基因","環境が遺伝子を書く","환경이 유전자를 써요","El ambiente escribe sus genes","L'environnement écrit leurs gènes","Среда пишет их гены"),L("Mutations never happen","Đột biến không bao giờ xảy ra","突变从不发生","突然変異は決して起こらない","돌연변이는 절대 일어나지 않아요","Las mutaciones nunca ocurren","Les mutations n'arrivent jamais","Мутации никогда не происходят")],a:0,why:L("Combining genes from two parents creates new combinations, increasing variation.","Kết hợp gen từ hai bố mẹ tạo tổ hợp mới, tăng biến dị.","双亲基因结合产生新组合，增加变异。","両親の遺伝子が合わさって新しい組み合わせができ、変異が増えます。","두 부모의 유전자가 합쳐져 새로운 조합이 생기고 변이가 늘어나요.","Combinar genes de dos padres crea nuevas combinaciones y más variación.","Combiner les gènes des deux parents crée de nouvelles combinaisons et plus de variation.","Сочетание генов двух родителей создаёт новые комбинации и больше изменчивости.")},
+{s:"LS4",q:L("Dark moths rest on dark tree bark and light moths on the same bark. Over time, dark moths become more common. Why?","Bướm sẫm đậu trên vỏ cây sẫm, bướm sáng cũng đậu đó. Dần dần bướm sẫm nhiều hơn. Vì sao?","深色蛾停在深色树皮上，浅色蛾也停在那里。久而久之深色蛾变多。为什么？","暗いガと明るいガが暗い樹皮にいます。やがて暗いガが増えます。なぜですか？","어두운 나방과 밝은 나방이 어두운 나무껍질에 있어요. 시간이 지나 어두운 나방이 많아져요. 왜일까요?","Polillas oscuras y claras descansan en corteza oscura. Con el tiempo, las oscuras son más comunes. ¿Por qué?","Des papillons foncés et clairs se posent sur une écorce foncée. Avec le temps, les foncés deviennent plus fréquents. Pourquoi ?","Тёмные и светлые мотыльки сидят на тёмной коре. Со временем тёмных становится больше. Почему?"),opts:[L("Light moths turn dark when touched","Bướm sáng chạm vào là sẫm lại","浅色蛾一碰就变深","明るいガは触れると暗くなる","밝은 나방은 닿으면 어두워져요","Las claras se oscurecen al tocarlas","Les clairs foncent quand on les touche","Светлые мотыльки темнеют при прикосновении"),L("Predators spot dark moths less easily, so more survive and reproduce","Kẻ săn mồi khó thấy bướm sẫm hơn nên nhiều con sống và sinh sản hơn","捕食者更难发现深色蛾，更多深色蛾存活繁殖","捕食者が暗いガを見つけにくく、多くが生き残って子を残す","포식자가 어두운 나방을 찾기 어려워 더 많이 살아남아 번식해요","Los depredadores ven menos a las oscuras, más sobreviven y se reproducen","Les prédateurs repèrent moins les foncés, plus survivent et se reproduisent","Хищники хуже замечают тёмных, больше выживает и размножается"),L("Moths choose their own color","Bướm tự chọn màu của mình","蛾自己选择颜色","ガが自分の色を選ぶ","나방이 자기 색을 골라요","Las polillas eligen su color","Les papillons choisissent leur couleur","Мотыльки сами выбирают свой цвет"),L("Bark changes moth genes directly","Vỏ cây trực tiếp đổi gen của bướm","树皮直接改变蛾的基因","樹皮がガの遺伝子を直接変える","나무껍질이 나방 유전자를 직접 바꿔요","La corteza cambia directamente los genes","L'écorce change directement les gènes","Кора напрямую меняет гены мотыльков")],a:1,why:L("This is natural selection: the helpful trait becomes more common over generations.","Đây là chọn lọc tự nhiên: đặc điểm có lợi trở nên phổ biến qua các thế hệ.","这是自然选择：有利性状在世代中变得更常见。","これは自然選択です。有利な特徴が世代を重ねて増えます。","이것은 자연선택이에요. 유리한 형질이 세대를 거치며 많아져요.","Es selección natural: el rasgo útil se vuelve más común entre generaciones.","C'est la sélection naturelle : le trait utile devient plus fréquent au fil des générations.","Это естественный отбор: полезный признак становится чаще из поколения в поколение.")},
+{s:"LS4",q:L("A bat wing and a human arm have a similar bone pattern. This is evidence that…","Cánh dơi và tay người có cấu trúc xương tương tự. Đây là bằng chứng rằng…","蝙蝠翅膀和人的手臂骨骼结构相似。这证明…","コウモリの翼と人の腕は骨の並びが似ています。これは何の証拠ですか？","박쥐 날개와 사람 팔은 뼈 구조가 비슷해요. 이것은 무엇의 증거일까요?","El ala de un murciélago y el brazo humano tienen huesos similares. Esto es evidencia de que…","L'aile d'une chauve-souris et le bras humain ont des os semblables. C'est une preuve que…","Крыло летучей мыши и рука человека имеют сходное строение костей. Это доказательство того, что…"),opts:[L("they have exactly the same function","chúng có chức năng y hệt","它们功能完全相同","まったく同じ働きをする","기능이 완전히 같아요","tienen exactamente la misma función","ils ont exactement la même fonction","у них совершенно одинаковая функция"),L("bats evolved from humans recently","dơi mới tiến hóa từ người gần đây","蝙蝠最近从人进化而来","コウモリは最近人から進化した","박쥐는 최근 사람에게서 진화했어요","los murciélagos evolucionaron de humanos hace poco","les chauves-souris viennent des humains récemment","летучие мыши недавно произошли от людей"),L("bones never change over time","xương không bao giờ thay đổi theo thời gian","骨骼随时间从不改变","骨は時間とともに決して変わらない","뼈는 시간이 지나도 절대 변하지 않아요","los huesos nunca cambian con el tiempo","les os ne changent jamais avec le temps","кости никогда не меняются со временем"),L("they share a common ancestor","chúng có tổ tiên chung","它们有共同祖先","共通の祖先を持つ","공통 조상을 가져요","comparten un ancestro común","ils partagent un ancêtre commun","у них общий предок")],a:3,why:L("Similar structures with different functions point to descent from a common ancestor.","Cấu trúc tương tự nhưng chức năng khác cho thấy cùng nguồn gốc tổ tiên chung.","结构相似而功能不同，说明来自共同祖先。","働きが違っても構造が似ていることは、共通祖先からの進化を示します。","기능은 달라도 구조가 비슷한 것은 공통 조상에서 왔음을 보여줘요.","Estructuras similares con funciones distintas indican un ancestro común.","Des structures semblables avec des fonctions différentes indiquent un ancêtre commun.","Сходные структуры при разных функциях указывают на общего предка.")},
+]},
+3:{mins:12,qs:[
+{s:"LS1",q:L("A change in a DNA sequence can affect a cell mainly by…","Thay đổi trình tự DNA ảnh hưởng tế bào chủ yếu bằng cách…","DNA 序列的改变主要通过什么影响细胞？","DNA配列の変化が細胞に影響する主な方法は…","DNA 서열의 변화가 세포에 영향을 주는 주된 방법은…","Un cambio en la secuencia de ADN afecta a la célula principalmente al…","Un changement de séquence d'ADN affecte la cellule principalement en…","Изменение последовательности ДНК влияет на клетку главным образом тем, что…"),opts:[L("changing a protein's shape or function","thay đổi hình dạng hoặc chức năng của protein","改变蛋白质的形状或功能","タンパク質の形や働きを変える","단백질의 모양이나 기능을 바꿔요","cambiar la forma o función de una proteína","changer la forme ou la fonction d'une protéine","меняет форму или функцию белка"),L("always improving the cell","luôn làm tế bào tốt hơn","总是让细胞变好","常に細胞を良くする","항상 세포를 좋게 만들어요","mejorar siempre la célula","améliorer toujours la cellule","всегда улучшает клетку"),L("changing every cell at once","thay đổi mọi tế bào cùng lúc","同时改变所有细胞","すべての細胞を一度に変える","모든 세포를 한꺼번에 바꿔요","cambiar todas las células a la vez","changer toutes les cellules à la fois","меняет все клетки сразу"),L("removing the need for energy","loại bỏ nhu cầu năng lượng","消除对能量的需求","エネルギーの必要をなくす","에너지 필요를 없애요","eliminar la necesidad de energía","supprimer le besoin d'énergie","убирает потребность в энергии")],a:0,why:L("DNA codes for proteins; a sequence change can alter the protein and thus cell function.","DNA mã hóa protein; thay đổi trình tự có thể đổi protein và chức năng tế bào.","DNA 编码蛋白质；序列改变可改变蛋白质和细胞功能。","DNAはタンパク質の設計図で、配列の変化はタンパク質と細胞の働きを変えます。","DNA는 단백질을 암호화해요. 서열 변화는 단백질과 세포 기능을 바꿀 수 있어요.","El ADN codifica proteínas; un cambio puede alterar la proteína y la función celular.","L'ADN code des protéines ; un changement peut modifier la protéine et la fonction cellulaire.","ДНК кодирует белки; изменение может изменить белок и функцию клетки.")},
+{s:"LS1",q:L("Blood glucose rises after a meal. Insulin helps cells take up glucose, and glucose falls. This is an example of…","Đường huyết tăng sau bữa ăn. Insulin giúp tế bào hấp thu glucose, đường huyết giảm. Đây là ví dụ của…","餐后血糖升高。胰岛素帮助细胞吸收葡萄糖，血糖下降。这是…的例子","食後に血糖が上がります。インスリンが細胞の糖取り込みを助け、血糖が下がります。これは何の例ですか？","식사 후 혈당이 올라가요. 인슐린이 세포의 포도당 흡수를 도와 혈당이 내려가요. 이것은 무엇의 예일까요?","La glucosa en sangre sube tras comer. La insulina ayuda a las células a absorberla y la glucosa baja. Es un ejemplo de…","La glycémie monte après un repas. L'insuline aide les cellules à absorber le glucose, et il baisse. C'est un exemple de…","После еды глюкоза в крови растёт. Инсулин помогает клеткам поглощать глюкозу, и она падает. Это пример…"),opts:[L("positive feedback amplifying change","điều hòa thuận khuếch đại thay đổi","正反馈放大变化","変化を強める正のフィードバック","변화를 키우는 양성 되먹임","retroalimentación positiva que amplifica el cambio","rétroaction positive amplifiant le changement","положительной обратной связи, усиливающей изменение"),L("no regulation at all","không có điều hòa nào","完全没有调节","調節がまったくない","조절이 전혀 없음","ninguna regulación","aucune régulation","полного отсутствия регуляции"),L("external digestion","tiêu hóa bên ngoài","体外消化","体外消化","체외 소화","digestión externa","digestion externe","внешнего пищеварения"),L("negative feedback maintaining homeostasis","điều hòa ngược duy trì cân bằng nội môi","负反馈维持稳态","恒常性を保つ負のフィードバック","항상성을 유지하는 음성 되먹임","retroalimentación negativa que mantiene la homeostasis","rétroaction négative maintenant l'homéostasie","отрицательной обратной связи, поддерживающей гомеостаз")],a:3,why:L("The response opposes the rise and brings glucose back toward its set point: negative feedback.","Phản ứng chống lại sự tăng và đưa glucose về điểm đặt: điều hòa ngược.","反应对抗升高，使葡萄糖回到设定点：负反馈。","反応が上昇に逆らい、血糖を設定値へ戻します。負のフィードバックです。","반응이 상승에 맞서 포도당을 기준값으로 되돌려요. 음성 되먹임이에요.","La respuesta se opone a la subida y devuelve la glucosa a su punto de ajuste: retroalimentación negativa.","La réponse s'oppose à la hausse et ramène le glucose vers sa valeur cible : rétroaction négative.","Ответ противодействует росту и возвращает глюкозу к норме: отрицательная обратная связь.")},
+{s:"LS2",q:L("Producers store 10,000 kJ of energy. Herbivores that eat them gain only about 1,000 kJ. Why is most energy not transferred?","Sinh vật sản xuất tích trữ 10.000 kJ. Động vật ăn cỏ chỉ nhận khoảng 1.000 kJ. Vì sao phần lớn năng lượng không được chuyển?","生产者储存 10,000 kJ 能量。吃它们的食草动物只获得约 1,000 kJ。为什么大部分能量没有传递？","生産者は10,000 kJを蓄えます。草食動物は約1,000 kJしか得ません。なぜ大部分が移らないのですか？","생산자는 10,000 kJ를 저장해요. 초식동물은 약 1,000 kJ만 얻어요. 왜 대부분의 에너지가 전달되지 않을까요?","Los productores almacenan 10.000 kJ. Los herbívoros ganan solo unos 1.000 kJ. ¿Por qué no se transfiere la mayoría?","Les producteurs stockent 10 000 kJ. Les herbivores n'en gagnent qu'environ 1 000 kJ. Pourquoi la plupart n'est-elle pas transférée ?","Продуценты запасают 10 000 кДж. Травоядные получают лишь около 1 000 кДж. Почему большая часть не передаётся?"),opts:[L("Predators create new energy","Kẻ săn mồi tạo năng lượng mới","捕食者创造新能量","捕食者が新しいエネルギーを作る","포식자가 새 에너지를 만들어요","Los depredadores crean energía nueva","Les prédateurs créent de l'énergie nouvelle","Хищники создают новую энергию"),L("Sunlight stops at producers","Ánh sáng dừng ở sinh vật sản xuất","阳光停在生产者处","光は生産者で止まる","햇빛은 생산자에서 멈춰요","La luz se detiene en los productores","La lumière s'arrête aux producteurs","Свет останавливается на продуцентах"),L("Energy is lost as heat, movement, and waste","Năng lượng mất qua nhiệt, vận động và chất thải","能量以热、运动和废物形式损失","熱や運動、排泄物として失われる","열, 움직임, 노폐물로 에너지가 손실돼요","La energía se pierde como calor, movimiento y desechos","L'énergie se perd en chaleur, mouvement et déchets","Энергия теряется как тепло, движение и отходы"),L("Energy is destroyed by eating","Ăn uống phá hủy năng lượng","进食会消灭能量","食べることでエネルギーが消える","먹는 행위가 에너지를 파괴해요","Comer destruye la energía","Manger détruit l'énergie","Еда уничтожает энергию")],a:2,why:L("Only about 10% of energy passes to the next trophic level; the rest is used or lost as heat and waste.","Chỉ khoảng 10% năng lượng sang bậc dinh dưỡng tiếp theo; phần còn lại dùng hoặc mất qua nhiệt và chất thải.","只有约 10% 能量传到下一营养级；其余被利用或以热和废物损失。","次の栄養段階へ移るのは約10％で、残りは使われるか熱や排泄物として失われます。","다음 영양단계로 전달되는 것은 약 10%뿐이고 나머지는 쓰이거나 열과 노폐물로 손실돼요.","Solo cerca del 10% pasa al siguiente nivel trófico; el resto se usa o se pierde como calor y desechos.","Environ 10 % seulement passe au niveau trophique suivant ; le reste est utilisé ou perdu en chaleur et déchets.","Лишь около 10% переходит на следующий трофический уровень; остальное используется или теряется как тепло и отходы.")},
+{s:"LS2",q:L("Which pair correctly describes carbon movement?","Cặp nào mô tả đúng sự di chuyển của carbon?","哪一对正确描述碳的移动？","炭素の移動を正しく表す組み合わせは？","탄소의 이동을 올바르게 설명한 쌍은 무엇일까요?","¿Qué par describe correctamente el movimiento del carbono?","Quelle paire décrit correctement le mouvement du carbone ?","Какая пара верно описывает движение углерода?"),opts:[L("Carbon never moves between living things and air","Carbon không bao giờ di chuyển giữa sinh vật và không khí","碳从不在生物与空气之间移动","炭素は生物と空気の間を決して移動しない","탄소는 생물과 공기 사이를 절대 이동하지 않아요","El carbono nunca se mueve entre seres vivos y aire","Le carbone ne circule jamais entre êtres vivants et air","Углерод никогда не перемещается между живыми существами и воздухом"),L("Photosynthesis stores carbon in glucose; respiration releases CO₂","Quang hợp tích trữ carbon trong glucose; hô hấp giải phóng CO₂","光合作用把碳储存在葡萄糖中；呼吸释放 CO₂","光合成は炭素をグルコースに蓄え、呼吸はCO₂を放出する","광합성은 탄소를 포도당에 저장하고 호흡은 CO₂를 방출해요","La fotosíntesis guarda carbono en glucosa; la respiración libera CO₂","La photosynthèse stocke le carbone dans le glucose ; la respiration libère du CO₂","Фотосинтез запасает углерод в глюкозе; дыхание выделяет CO₂"),L("Photosynthesis releases CO₂; respiration stores glucose","Quang hợp giải phóng CO₂; hô hấp tích trữ glucose","光合作用释放 CO₂；呼吸储存葡萄糖","光合成はCO₂を放出し、呼吸はグルコースを蓄える","광합성은 CO₂를 방출하고 호흡은 포도당을 저장해요","La fotosíntesis libera CO₂; la respiración guarda glucosa","La photosynthèse libère du CO₂ ; la respiration stocke le glucose","Фотосинтез выделяет CO₂; дыхание запасает глюкозу"),L("Both processes create carbon from nothing","Cả hai quá trình tạo carbon từ hư không","两个过程都无中生有创造碳","どちらも無から炭素を作る","두 과정 모두 무에서 탄소를 만들어요","Ambos procesos crean carbono de la nada","Les deux processus créent du carbone à partir de rien","Оба процесса создают углерод из ничего")],a:1,why:L("Photosynthesis fixes carbon into sugars, and respiration returns CO₂ to the air.","Quang hợp cố định carbon vào đường, hô hấp trả CO₂ về không khí.","光合作用把碳固定到糖中，呼吸把 CO₂ 送回空气。","光合成は炭素を糖に固定し、呼吸はCO₂を空気へ戻します。","광합성은 탄소를 당에 고정하고 호흡은 CO₂를 공기로 되돌려요.","La fotosíntesis fija carbono en azúcares y la respiración devuelve CO₂ al aire.","La photosynthèse fixe le carbone dans les sucres et la respiration rend le CO₂ à l'air.","Фотосинтез фиксирует углерод в сахарах, а дыхание возвращает CO₂ в воздух.")},
+{s:"LS3",q:L("Meiosis increases genetic variation mainly through…","Giảm phân tăng biến dị di truyền chủ yếu nhờ…","减数分裂主要通过什么增加遗传变异？","減数分裂が遺伝的変異を増やす主な方法は…","감수분열이 유전적 변이를 늘리는 주된 방법은…","La meiosis aumenta la variación genética principalmente mediante…","La méiose augmente la variation génétique principalement par…","Мейоз увеличивает генетическую изменчивость главным образом через…"),opts:[L("mutations only in adult cells","đột biến chỉ ở tế bào trưởng thành","仅成体细胞中的突变","成体細胞だけの突然変異","성체 세포에서만의 돌연변이","mutaciones solo en células adultas","mutations seulement dans les cellules adultes","мутации только во взрослых клетках"),L("the environment selecting gametes","môi trường chọn giao tử","环境选择配子","環境による配偶子の選択","환경이 생식세포를 선택함","el ambiente seleccionando gametos","l'environnement sélectionnant les gamètes","отбор гамет средой"),L("crossing over and independent assortment of chromosomes","trao đổi chéo và phân li độc lập của nhiễm sắc thể","交叉互换和染色体自由组合","交叉と染色体の独立分配","교차와 염색체의 독립적 분리","entrecruzamiento y distribución independiente de cromosomas","l'enjambement et l'assortiment indépendant des chromosomes","кроссинговер и независимое распределение хромосом"),L("exact copying of the parent cell","sao chép y hệt tế bào mẹ","精确复制母细胞","親細胞の正確なコピー","모세포의 정확한 복사","copia exacta de la célula madre","copie exacte de la cellule mère","точное копирование родительской клетки")],a:2,why:L("Crossing over and independent assortment shuffle alleles into new combinations in gametes.","Trao đổi chéo và phân li độc lập xáo trộn alen thành tổ hợp mới trong giao tử.","交叉互换和自由组合把等位基因重组成配子中的新组合。","交叉と独立分配が対立遺伝子を混ぜ、配偶子に新しい組み合わせを作ります。","교차와 독립적 분리는 대립유전자를 섞어 생식세포에 새로운 조합을 만들어요.","El entrecruzamiento y la distribución independiente mezclan alelos en nuevas combinaciones.","L'enjambement et l'assortiment indépendant mélangent les allèles en nouvelles combinaisons.","Кроссинговер и независимое распределение перемешивают аллели в новые комбинации.")},
+{s:"LS3",q:L("Two parents are both Aa. What is the probability that an offspring is aa?","Hai bố mẹ đều là Aa. Xác suất con là aa là bao nhiêu?","双亲都是 Aa。后代为 aa 的概率是多少？","両親ともAaです。子がaaになる確率は？","두 부모 모두 Aa예요. 자손이 aa일 확률은 얼마일까요?","Ambos padres son Aa. ¿Cuál es la probabilidad de un hijo aa?","Les deux parents sont Aa. Quelle est la probabilité d'un descendant aa ?","Оба родителя Aa. Какова вероятность потомка aa?"),opts:[L("25%","25%","25%","25％","25%","25 %","25 %","25%"),L("0%","0%","0%","0％","0%","0 %","0 %","0%"),L("50%","50%","50%","50％","50%","50 %","50 %","50%"),L("100%","100%","100%","100％","100%","100 %","100 %","100%")],a:0,why:L("A Punnett square gives AA, Aa, Aa, aa: one of four combinations is aa, so 25%.","Bảng Punnett cho AA, Aa, Aa, aa: một trong bốn tổ hợp là aa, tức 25%.","棋盘法得到 AA、Aa、Aa、aa：四个组合中一个是 aa，即 25%。","パネットの方形ではAA、Aa、Aa、aaとなり、4つ中1つがaaで25％です。","퍼넷 사각형은 AA, Aa, Aa, aa를 주어 네 조합 중 하나가 aa, 즉 25%예요.","El cuadro de Punnett da AA, Aa, Aa, aa: una de cuatro es aa, 25 %.","L'échiquier donne AA, Aa, Aa, aa : une combinaison sur quatre est aa, soit 25 %.","Решётка Пеннета даёт AA, Aa, Aa, aa: одна из четырёх комбинаций aa, то есть 25%.")},
+{s:"LS4",q:L("Bacteria are treated with an antibiotic. A few resistant bacteria survive. What happens next?","Vi khuẩn được xử lý bằng kháng sinh. Một số ít kháng thuốc sống sót. Tiếp theo điều gì xảy ra?","细菌用抗生素处理。少数耐药细菌存活。接下来会怎样？","細菌に抗生物質を使います。抵抗性のある少数が生き残ります。次に何が起こりますか？","세균에 항생제를 사용해요. 저항성 있는 소수가 살아남아요. 다음에는 어떻게 될까요?","Se tratan bacterias con un antibiótico. Sobreviven unas pocas resistentes. ¿Qué pasa después?","On traite des bactéries avec un antibiotique. Quelques résistantes survivent. Que se passe-t-il ensuite ?","Бактерии обрабатывают антибиотиком. Несколько устойчивых выживает. Что будет дальше?"),opts:[L("Susceptible bacteria reproduce fastest","Vi khuẩn nhạy thuốc sinh sản nhanh nhất","敏感细菌繁殖最快","感受性細菌が最も速く増える","감수성 세균이 가장 빨리 번식해요","Las sensibles se reproducen más rápido","Les sensibles se reproduisent le plus vite","Чувствительные бактерии размножаются быстрее всех"),L("Resistant bacteria reproduce and become more common","Vi khuẩn kháng thuốc sinh sản và trở nên phổ biến hơn","耐药细菌繁殖并变得更常见","抵抗性細菌が増えて一般的になる","저항성 세균이 번식해 더 흔해져요","Las resistentes se reproducen y se vuelven más comunes","Les résistantes se reproduisent et deviennent plus fréquentes","Устойчивые бактерии размножаются и становятся чаще"),L("The antibiotic creates the needed mutation in every bacterium","Kháng sinh tạo đột biến cần thiết ở mọi vi khuẩn","抗生素在每个细菌中创造所需突变","抗生物質がすべての細菌に必要な突然変異を作る","항생제가 모든 세균에 필요한 돌연변이를 만들어요","El antibiótico crea la mutación necesaria en cada bacteria","L'antibiotique crée la mutation nécessaire dans chaque bactérie","Антибиотик создаёт нужную мутацию в каждой бактерии"),L("Bacteria learn to resist on purpose","Vi khuẩn cố ý học cách kháng thuốc","细菌故意学会耐药","細菌がわざと抵抗を学ぶ","세균이 일부러 저항을 배워요","Las bacterias aprenden a resistir a propósito","Les bactéries apprennent à résister exprès","Бактерии специально учатся сопротивляться")],a:1,why:L("Selection favors resistant bacteria; their allele frequency rises in the population.","Chọn lọc ưu ái vi khuẩn kháng thuốc; tần suất alen của chúng tăng trong quần thể.","选择有利于耐药细菌；其等位基因频率在种群中上升。","選択は抵抗性細菌に有利で、その対立遺伝子頻度が集団で上がります。","선택은 저항성 세균에 유리하고 그 대립유전자 빈도가 개체군에서 올라가요.","La selección favorece a las resistentes; su frecuencia alélica sube en la población.","La sélection favorise les résistantes ; leur fréquence allélique augmente dans la population.","Отбор благоприятствует устойчивым бактериям; частота их аллеля в популяции растёт.")},
+{s:"LS4",q:L("Two populations are separated for a long time and can no longer interbreed. This is…","Hai quần thể bị tách biệt lâu và không còn giao phối được với nhau. Đây là…","两个种群长期隔离，不能再交配。这是…","2つの集団が長く分かれ、交配できなくなりました。これは…","두 개체군이 오랫동안 분리되어 더 이상 교배할 수 없어요. 이것은…","Dos poblaciones se separan mucho tiempo y ya no pueden cruzarse. Esto es…","Deux populations sont séparées longtemps et ne peuvent plus se croiser. C'est…","Две популяции долго разделены и больше не могут скрещиваться. Это…"),opts:[L("extinction only","chỉ là tuyệt chủng","只是灭绝","絶滅だけ","멸종만","solo extinción","seulement l'extinction","только вымирание"),L("artificial selection","chọn lọc nhân tạo","人工选择","人為選択","인위선택","selección artificial","sélection artificielle","искусственный отбор"),L("homeostasis","cân bằng nội môi","稳态","恒常性","항상성","homeostasis","homéostasie","гомеостаз"),L("speciation","hình thành loài mới","物种形成","種分化","종분화","especiación","spéciation","видообразование")],a:3,why:L("Accumulated differences can reproductively isolate populations, forming new species.","Khác biệt tích lũy có thể cách ly sinh sản các quần thể, tạo loài mới.","积累的差异可使种群生殖隔离，形成新物种。","蓄積した違いが集団を生殖的に隔離し、新しい種を作ります。","쌓인 차이는 개체군을 생식적으로 격리해 새 종을 만들 수 있어요.","Las diferencias acumuladas aíslan reproductivamente y forman especies nuevas.","Les différences accumulées isolent reproductivement et forment de nouvelles espèces.","Накопленные различия могут репродуктивно изолировать популяции, образуя новые виды.")},
+]},
+};
 var SAVE_KEY="biology-bony-v1";
 var SHARED_LANG_KEY="learning-adventure-lang";
 var SHARED_PROGRESS_KEY="learning-adventure-progress";
 var langIdx=0, stars={}, idx=0, view="map", step="cover", learnIdx=0;
 var quizState=null, simState=null;
+var testBest={}, testState=null, testTimer=null;
 function T(k){var a=UI[k];return a?a[langIdx]||a[0]:k;}
 function Tx(a){return a?a[langIdx]||a[0]:"";}
 function $(id){return document.getElementById(id);}
@@ -2097,14 +2191,14 @@ function writePortalSummary(){
   if(typeof all!=="object"||Array.isArray(all))all={};
   var done=starTotal();
   var last=UNITS[idx]||UNITS[nextTarget()];
-  all.biology={done:done,total:39,stars:done,lastTitle:last?Tx(last.title):"",updatedAt:Date.now()};
+  all.biology={done:done,total:39,stars:done,lastTitle:last?Tx(last.title):"",testBest:testBest,updatedAt:Date.now()};
   localStorage.setItem(SHARED_PROGRESS_KEY,JSON.stringify(all));
  }catch(e){}
 }
-function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,idx:idx}));}catch(e){} writePortalSummary(); scheduleSync();}
+function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,idx:idx,testBest:testBest}));}catch(e){} writePortalSummary(); scheduleSync();}
 function loadProgress(){
  try{var d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(d){stars=d.stars||{};idx=d.idx||0;}
+  if(d){stars=d.stars||{};idx=d.idx||0;if(d.testBest&&typeof d.testBest==="object")testBest=d.testBest;}
  }catch(e){}
  var shared=null;
  try{shared=localStorage.getItem(SHARED_LANG_KEY);}catch(e){}
@@ -2117,8 +2211,7 @@ function applySharedLanguage(code){
  langIdx=i>=0?i:0;
  document.documentElement.lang=LANGS[langIdx][0];
  document.title=T("appTitle");
- renderChrome();
- if(view==="map")renderMap();else renderCard();
+ renderCurrent();
 }
 function lvUnits(lv){return UNITS.map(function(u,i){return i;}).filter(function(i){return UNITS[i].lv===lv;});}
 function posInLevel(i){return lvUnits(UNITS[i].lv).indexOf(i);}
@@ -2889,26 +2982,27 @@ function nodePos(j,n,band){
 function renderChrome(){
  var u=UNITS[idx];
  $("avatarBtn").innerHTML=mascotSVG(44);
- $("levelPill").textContent=view==="map"?T("appTitle"):(T("lv"+u.lv)+" · "+(posInLevel(idx)+1)+"/"+lvUnits(u.lv).length);
+ $("levelPill").textContent=view==="map"?T("appTitle"):(view==="test"?("📝 "+T("test")):(T("lv"+u.lv)+" · "+(posInLevel(idx)+1)+"/"+lvUnits(u.lv).length));
  $("heartPill").innerHTML="⭐ "+starTotal()+"/"+UNITS.length;
  var pl=$("portalLink");if(pl){pl.textContent="⌂ "+T("portal");pl.setAttribute("aria-label",T("portal"));}
  $("progFill").style.width=(starTotal()/UNITS.length*100)+"%";
  $("progCount").textContent=starTotal()+"/"+UNITS.length;
- $("phone").className="phone lv"+(view==="map"?1:u.lv)+(view==="map"?" mapview":"");
- var nav=[["map","🗺️",T("map")],["learn","📖",T("learn")],["trophy","🏆",T("trophy")],["roadmap","🧭",T("roadmap")]];
+ $("phone").className="phone lv"+(view==="map"?1:(view==="test"?(testState?testState.lv:1):u.lv))+(view==="map"?" mapview":"");
+ var nav=[["map","🗺️",T("map")],["learn","📖",T("learn")],["test","📝",T("test")],["trophy","🏆",T("trophy")],["roadmap","🧭",T("roadmap")]];
  $("bottomNav").innerHTML=nav.map(function(n){
-   var on=(n[0]==="map"&&view==="map")||(n[0]==="learn"&&view==="card");
-   return '<button class="nav-item'+(on?" on":"")+'" data-nav="'+n[0]+'"><span style="font-size:24px;line-height:1">'+n[1]+'</span>'+esc(n[2])+'</button>';
+   var on=(n[0]==="map"&&view==="map")||(n[0]==="learn"&&view==="card")||(n[0]==="test"&&view==="test");
+   return '<button class="nav-item'+(on?" on":"")+'" data-nav="'+n[0]+'"><span style="font-size:22px;line-height:1">'+n[1]+'</span>'+esc(n[2])+'</button>';
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"),function(b){
    b.onclick=function(){var n=b.getAttribute("data-nav");
      if(n==="map")showMap();
      else if(n==="learn")openExp(idx);
+     else if(n==="test")showTestHome();
      else if(n==="trophy")openTrophies();
      else openRoadmap();};
  });
 }
-function showMap(){view="map";renderChrome();renderMap();}
+function showMap(){clearTestTimer();testState=null;view="map";renderChrome();renderMap();}
 function renderMap(){
  var bands=[17,49,81], html='<div class="map-card"><div class="map-hero">'+heroSVG()+'</div><div class="map-stage">';
  for(var lv=1;lv<=3;lv++){
@@ -2926,16 +3020,126 @@ function renderMap(){
  }
  var nt=nextTarget();
  html+='</div><div class="map-cta"><button class="cta-btn map-continue" id="continueBtn"><span class="cta-kicker">'+esc(T("continueBtn"))+'</span><span class="cta-title">'+esc(UNITS[nt].e+" "+Tx(UNITS[nt].title))+'</span></button>'
- +'<button class="cta-btn map-exam-btn" id="roadBtn">🧭 '+esc(T("roadmap"))+'</button></div></div>';
+ +'<button class="cta-btn map-exam-btn" id="testBtn">📝 '+esc(T("test"))+'</button></div></div>';
  $("deck").innerHTML=html;
  Array.prototype.forEach.call(document.querySelectorAll("[data-node]"),function(b){
    b.onclick=function(){var i=+b.getAttribute("data-node");if(isUnlocked(i))openExp(i);else openLocked();};
  });
  $("continueBtn").onclick=function(){openExp(nt);};
- $("roadBtn").onclick=openRoadmap;
+ $("testBtn").onclick=showTestHome;
 }
+
+function clearTestTimer(){if(testTimer){clearInterval(testTimer);testTimer=null;}}
+function renderCurrent(){
+ renderChrome();
+ if(view==="map")renderMap();
+ else if(view==="test"){
+   if(!testState)renderTestHome();
+   else if(testState.phase==="done")renderTestResult();
+   else renderTestQuestion();
+ }
+ else renderCard();
+}
+function showTestHome(){clearTestTimer();testState=null;view="test";renderChrome();renderTestHome();}
+function renderTestHome(){
+ var icons={1:"🐣",2:"🔬",3:"🧬"};
+ var html='<div class="card test-card"><div class="cover-head"><h1>📝 '+esc(T("test"))+'</h1></div>'
+ +'<div class="test-body"><p class="test-intro">'+esc(T("testIntro"))+'</p>';
+ for(var lv=1;lv<=3;lv++){
+   var t=TESTS[lv], best=testBest[lv];
+   html+='<div class="test-tile"><div class="t-ico">'+icons[lv]+'</div><div class="t-main">'
+   +'<h3>'+esc(T("lv"+lv))+'</h3>'
+   +'<div class="test-meta">'+esc(T("grades"+lv))+' · '+t.qs.length+' '+esc(T("questionsWord"))+' · ⏱ '+t.mins+' '+esc(T("minutesWord"))+'</div>'
+   +(best?'<div class="test-best">🏆 '+esc(T("bestScore"))+': '+best.pct+'% ('+best.correct+'/'+best.total+')</div>':'')
+   +'</div><button class="cta-btn" data-start-test="'+lv+'">▶ '+esc(T("startTest"))+'</button></div>';
+ }
+ html+='<p class="test-note">'+esc(T("testOriginal"))+' LS1 · LS2 · LS3 · LS4</p></div></div>';
+ $("deck").innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-start-test]"),function(b){
+   b.onclick=function(){startTest(+b.getAttribute("data-start-test"));};
+ });
+}
+function startTest(lv){
+ clearTestTimer();
+ var t=TESTS[lv];
+ testState={lv:lv,q:0,answers:t.qs.map(function(){return -1;}),endsAt:Date.now()+t.mins*60000,phase:"run",timeUp:false,correct:0,pct:0};
+ view="test";renderChrome();renderTestQuestion();
+ testTimer=setInterval(testTick,250);
+}
+function fmtTime(ms){
+ var sec=Math.max(0,Math.ceil(ms/1000));
+ var m=Math.floor(sec/60), s2=sec%60;
+ return m+":"+(s2<10?"0":"")+s2;
+}
+function testTick(){
+ if(!testState||testState.phase!=="run"){clearTestTimer();return;}
+ var left=testState.endsAt-Date.now();
+ if(left<=0){submitTest(true);return;}
+ var el=$("testTimer");
+ if(el){el.textContent="⏱ "+fmtTime(left);el.className="test-timer"+(left<60000?" low":"");}
+}
+function renderTestQuestion(){
+ var t=TESTS[testState.lv], item=t.qs[testState.q];
+ var left=testState.endsAt-Date.now();
+ var opts=item.opts.map(function(o,j){
+   return '<button class="choice ex-opt'+(testState.answers[testState.q]===j?" sel":"")+'" data-test-opt="'+j+'"><span class="choice-txt">'+("ABCD"[j])+". "+esc(Tx(o))+'</span></button>';
+ }).join("");
+ var last=testState.q===t.qs.length-1;
+ var answered=testState.answers[testState.q]>=0;
+ $("deck").innerHTML='<div class="card test-card"><div class="cover-head"><h1>📝 '+esc(T("test"))+' · '+esc(T("lv"+testState.lv))+'</h1></div>'
+ +'<div class="test-body"><div class="test-head-row"><span class="chip">'+esc(T(item.s.toLowerCase()))+'</span>'
+ +'<span class="chip">'+(testState.q+1)+"/"+t.qs.length+'</span>'
+ +'<span class="test-timer'+(left<60000?" low":"")+'" id="testTimer">⏱ '+fmtTime(left)+'</span></div>'
+ +'<p class="ex-q">'+esc(Tx(item.q))+'</p><div class="choices ex-opts">'+opts+'</div></div>'
+ +'<div class="controls test-nav"><button class="cta-btn test-prev" id="testPrev" '+(testState.q===0?"disabled":"")+'>← '+esc(T("backBtn"))+'</button>'
+ +(last
+   ? '<button class="cta-btn" id="testSubmit" '+(answered?"":"disabled")+'>✓ '+esc(T("submitTest"))+'</button>'
+   : '<button class="cta-btn" id="testNext" '+(answered?"":"disabled")+'>'+esc(T("next"))+' →</button>')
+ +'</div></div>';
+ Array.prototype.forEach.call(document.querySelectorAll("[data-test-opt]"),function(b){
+   b.onclick=function(){testState.answers[testState.q]=+b.getAttribute("data-test-opt");renderTestQuestion();};
+ });
+ var pv=$("testPrev");if(pv)pv.onclick=function(){if(testState.q>0){testState.q--;renderTestQuestion();}};
+ var nx=$("testNext");if(nx)nx.onclick=function(){if(testState.q<t.qs.length-1){testState.q++;renderTestQuestion();}};
+ var sb=$("testSubmit");if(sb)sb.onclick=function(){submitTest(false);};
+}
+function submitTest(auto){
+ if(!testState||testState.phase!=="run")return;
+ clearTestTimer();
+ var t=TESTS[testState.lv], correct=0;
+ t.qs.forEach(function(item,j){if(testState.answers[j]===item.a)correct++;});
+ testState.correct=correct;
+ testState.pct=Math.round(correct/t.qs.length*100);
+ testState.phase="done";testState.timeUp=!!auto;
+ var prev=testBest[testState.lv];
+ if(!prev||testState.pct>prev.pct){
+   testBest[testState.lv]={pct:testState.pct,correct:correct,total:t.qs.length,at:Date.now()};
+ }
+ saveProgress();
+ renderChrome();renderTestResult();
+ if(testState.pct>=70)confetti();
+}
+function renderTestResult(){
+ var t=TESTS[testState.lv];
+ var html='<div class="card test-card"><div class="cover-head"><h1>📝 '+esc(T("resultTitle"))+' · '+esc(T("lv"+testState.lv))+'</h1></div>'
+ +'<div class="test-body"><div class="score-hero"><div class="score-pct">'+testState.pct+'%</div>'
+ +'<p>'+testState.correct+"/"+t.qs.length+" ✓"+(testState.timeUp?"<br>"+esc(T("timeUp")):"")+'</p></div>';
+ t.qs.forEach(function(item,j){
+   var mine=testState.answers[j], ok=mine===item.a;
+   html+='<div class="review-card"><p class="r-q">'+(j+1)+". "+esc(Tx(item.q))+' <span class="chip">'+esc(T(item.s.toLowerCase()))+'</span></p>'
+   +'<p class="'+(ok?"r-ok":"r-bad")+'">'+(ok?"✓ ":"✗ ")+esc(T("yourAnswer"))+": "+(mine>=0?esc(Tx(item.opts[mine])):esc(T("noAnswer")))+'</p>'
+   +(ok?"":'<p class="r-ok">✓ '+esc(T("correctAnswer"))+": "+esc(Tx(item.opts[item.a]))+'</p>')
+   +'<p class="r-why"><b>'+esc(T("whyWord"))+":</b> "+esc(Tx(item.why))+'</p></div>';
+ });
+ html+='</div><div class="controls test-nav"><button class="cta-btn test-prev" id="testAll">📝 '+esc(T("allTests"))+'</button>'
+ +'<button class="cta-btn" id="testRetake">↻ '+esc(T("retake"))+'</button></div></div>';
+ $("deck").innerHTML=html;
+ $("testAll").onclick=showTestHome;
+ $("testRetake").onclick=function(){startTest(testState.lv);};
+}
+
 function openLocked(){openSheet("info",'<div class="sheet-head"><h2>🔒</h2><button class="round-btn" data-close>✕</button></div><div style="text-align:center">'+mascotSVG(110)+'<p class="lesson-text">'+esc(T("locked"))+'</p></div>');}
-function openExp(i){idx=i;view="card";step="cover";learnIdx=0;quizState=null;simState=null;saveProgress();renderChrome();renderCard();}
+function openExp(i){clearTestTimer();testState=null;idx=i;view="card";step="cover";learnIdx=0;quizState=null;simState=null;saveProgress();renderChrome();renderCard();}
 function stepsHTML(){
  var steps=[["learn","📖",T("learn")],["lab","🧪",T("lab")],["quiz","✏️",T("quiz")]];
  return '<div class="step-bar">'+steps.map(function(s){
@@ -3121,6 +3325,10 @@ function openTrophies(){
    html+='<div class="ach-row"><span>'+esc(T("lv"+lv))+'</span><span class="a-star">'+done+"/"+us.length+' ⭐</span></div>'
    +'<div class="topic-track"><div class="topic-fill" style="width:'+(done/us.length*100)+'%"></div></div>';
  }
+ for(var lv2=1;lv2<=3;lv2++){
+   var best=testBest[lv2];
+   html+='<div class="ach-row"><span>📝 '+esc(T("test"))+" · "+esc(T("lv"+lv2))+'</span><span class="a-star">'+(best?best.pct+"%":"—")+'</span></div>';
+ }
  openSheet("quiz",html);
 }
 
@@ -3138,15 +3346,21 @@ function setSyncState(s,err){syncState=s;syncError=err||"";}
 function mergeRemote(data){
  if(!data)return;
  if(data.stars){Object.keys(data.stars).forEach(function(k){if(data.stars[k])stars[k]=1;});}
- try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,idx:idx}));}catch(e){}
+ if(data.testBest&&typeof data.testBest==="object"){
+   Object.keys(data.testBest).forEach(function(k){
+     var r=data.testBest[k];
+     if(r&&typeof r.pct==="number"&&(!testBest[k]||r.pct>testBest[k].pct))testBest[k]=r;
+   });
+ }
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({stars:stars,idx:idx,testBest:testBest}));}catch(e){}
  writePortalSummary();
  document.documentElement.lang=LANGS[langIdx][0];document.title=T("appTitle");
- renderChrome();if(view==="map")renderMap();else renderCard();
+ renderCurrent();
 }
 function pushSync(){
  if(!fbReady||!fbUser)return Promise.resolve();
  setSyncState("syncing");
- return syncDocRef().set({stars:stars,updatedAt:Date.now()},{merge:true})
+ return syncDocRef().set({stars:stars,testBest:testBest,updatedAt:Date.now()},{merge:true})
   .then(function(){setSyncState("synced");})
   .catch(function(e){setSyncState("error");});
 }

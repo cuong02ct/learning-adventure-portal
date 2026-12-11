@@ -646,7 +646,7 @@ svg text{font-family:var(--font)}
 .stepper .s-label b{font-size:18px}
 .big-choice{font-size:var(--t-btn)}
 /* bottom nav + step bar: labels always on one line */
-.nav-item{font-size:var(--t-label);font-weight:800;white-space:nowrap}
+.nav-item{font-size:var(--t-label);font-weight:800;white-space:nowrap;min-width:0}
 .step-btn{flex:1 1 auto;min-width:0;font-size:var(--t-label);font-weight:800;padding:5px 8px;gap:5px}
 .step-btn .s-ico{font-size:16px}
 .cover-lock p{font-size:var(--t-btn);font-weight:800;line-height:1.4;text-wrap:balance}
@@ -2701,6 +2701,7 @@ var UI3={
   speech3:["Trộn đi, thành phẩm siêu đẹp luôn!","Mix it — the result looks amazing!","混合吧，成品超漂亮！","混ぜてみて、すごくきれいだよ！","섞어 봐요, 결과가 정말 예뻐요!","¡Mézclalo, queda precioso!","Mélange, le résultat est superbe !","Смешай — получится очень красиво!"],
   home:["Trang chủ","Home","主页","ホーム","홈","Inicio","Accueil","Главная"],
   exps:["Thí nghiệm","Experiments","实验","実験","실험","Experimentos","Expériences","Эксперименты"],
+  test:["Kiểm tra","Test","测试","テスト","테스트","Prueba","Test","Тест"],
   achievements:["Thành tích","Achievements","成就","実績","업적","Logros","Réussites","Достижения"],
   chooseExp:["Chọn thí nghiệm","Choose an experiment","选择实验","実験を選ぶ","실험 고르기","Elige un experimento","Choisis une expérience","Выбери опыт"],
   errDomain:["Tên miền này chưa được phép đăng nhập Google. Hãy thêm tên miền của trang vào Firebase Authentication → Settings → Authorized domains, rồi thử lại.","This domain isn't allowed for Google sign-in yet. Add this site's domain in Firebase Authentication → Settings → Authorized domains, then try again.","此域名尚未允许 Google 登录。请在 Firebase Authentication → Settings → Authorized domains 中添加本站域名后重试。","このドメインはGoogleログインが許可されていません。Firebase Authentication → Settings → Authorized domains に追加して再試行してください。","이 도메인은 Google 로그인이 허용되지 않았습니다. Firebase Authentication → Settings → Authorized domains에 추가한 뒤 다시 시도하세요.","Este dominio aún no permite iniciar sesión con Google. Añádelo en Firebase Authentication → Settings → Authorized domains e inténtalo de nuevo.","Ce domaine n'est pas encore autorisé pour la connexion Google. Ajoute-le dans Firebase Authentication → Settings → Authorized domains, puis réessaie.","Этот домен пока не разрешён для входа через Google. Добавьте его в Firebase Authentication → Settings → Authorized domains и попробуйте снова."],
@@ -3810,6 +3811,7 @@ var ICON_TOOLS="<svg viewBox='0 0 24 24' fill='none' stroke='#0b8fd6' stroke-wid
 var ICON_CLOCK="<svg viewBox='0 0 24 24' fill='none' stroke='#0b8fd6' stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3.5 2'/></svg>";
 var ICON_HOME="<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3z'/></svg>";
 var ICON_EXP="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linejoin='round' aria-hidden='true'><path d='M9.5 3h5M10.5 3v5.2L5 18a2.4 2.4 0 0 0 2.1 3.6h9.8A2.4 2.4 0 0 0 19 18l-5.5-9.8V3'/><path d='M7.6 14.5h8.8' stroke-linecap='round'/></svg>";
+var ICON_TEST="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='4' width='14' height='17' rx='2.5'/><path d='M9 4.5V3h6v1.5M9 10h6M9 14h4'/><path d='m15.5 17.5 1.8 1.8 3.2-3.6' stroke='#159947'/></svg>";
 var ICON_TROPHY="<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M5 3h14v2h3v3a5 5 0 0 1-5 5h-.4A6 6 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A6 6 0 0 1 7.4 13H7a5 5 0 0 1-5-5V5h3zm14 4v3.8A3 3 0 0 0 21 8V7zM5 7H3v1a3 3 0 0 0 2 2.8z'/></svg>";
 
 /* ---------- island art for the adventure map ---------- */
@@ -3969,7 +3971,7 @@ function renderMap(){
       "<span class='node-label lv"+e.level+(current?" current":"")+"' style='left:clamp(54px,"+NODE_POS[i][0]+"%,calc(100% - 54px));top:calc("+NODE_POS[i][1]+"% + "+(wide?30:24)+"px)'>"+Tx(e.t)+"</span>";
   }).join("");
   var examBadge=(examBest.regents||examBest.ap)?"<span class='n-badge'>★</span>":"";
-  var challengeNode="<button class='node challenge' id='challengeNode' style='left:7.5%;top:88%' aria-label='"+T5("challenge")+"' title='"+T5("challenge")+"'>🏆"+examBadge+"</button>";
+  var challengeNode="<button class='node challenge' id='challengeNode' style='left:7.5%;top:88%' aria-label='"+T3("test")+" — "+T5("challenge")+"' title='"+T3("test")+" — "+T5("challenge")+"'>🏆"+examBadge+"</button>";
   var ctaTitle=target<0?T2("playAgain"):Tx(EXPS[target].t);
   var ctaHTML=(target<0?"":"<span class='cta-kicker'>▶ "+T4("continueBtn")+"</span>")+
     "<span class='cta-title'>"+(target<0?"↺ ":"")+ctaTitle+"</span>";
@@ -3990,7 +3992,7 @@ function renderMap(){
       "<button class='round-btn help' id='mapHelp' aria-label='?'>?</button>"+
     "</div>"+
     "<div class='map-cta'><button class='cta-btn map-continue"+ctaCls+"' id='mapCta'>"+ctaHTML+"</button>"+
-    "<button class='cta-btn map-exam-btn' id='mapExamBtn'><span class='cta-ico' aria-hidden='true'>🏆</span>"+
+    "<button class='cta-btn map-exam-btn' id='mapExamBtn'><span class='cta-ico' aria-hidden='true'>📝</span>"+
     "<span class='cta-text'>"+T5("challengeShort")+"</span></button></div>"+
   "</section>";
   Array.prototype.forEach.call(document.querySelectorAll("[data-node]"),function(b){
@@ -4060,7 +4062,7 @@ function renderChrome(){
   var themeLevel=view==="exam"?3:(view==="map"?(nextTarget()<0?3:EXPS[nextTarget()].level):e.level);
   $("phone").className="phone lv"+themeLevel+(view==="map"?" mapview":"");
   $("avatarBtn").innerHTML=bearAvatarSVG();
-  $("levelPill").innerHTML=view==="exam"?("🎓 "+T5("examTitle")):(view==="map"?("🗺 "+T4("map")):("★ "+lvName(e.level)));
+  $("levelPill").innerHTML=view==="exam"?("📝 "+T3("test")):(view==="map"?("🗺 "+T4("map")):("★ "+lvName(e.level)));
   $("heartPill").innerHTML="<span class='heart'>♥</span>"+starCount();
   var portalLink=$("portalLink");
   if(portalLink){
@@ -4083,16 +4085,22 @@ function renderChrome(){
     $("sidePrev").innerHTML=ICON_L; $("sideNext").innerHTML=ICON_R;
     $("sidePrev").disabled=view==="map"||idx===0; $("sideNext").disabled=view==="map"||idx===EXPS.length-1;
   }
-  var nav=[["home",ICON_HOME,T3("home")],["exps",ICON_EXP,T3("exps")],["ach",ICON_TROPHY,T3("achievements")]];
+  var nav=[["home",ICON_HOME,T3("home")],["exps",ICON_EXP,T3("exps")],["test",ICON_TEST,T3("test")],["ach",ICON_TROPHY,T3("achievements")]];
   $("bottomNav").innerHTML=nav.map(function(n){
-    var on=(n[0]==="home"&&view==="map")||(n[0]==="exps"&&view==="card");
-    return "<button class='nav-item"+(on?" on":"")+"' data-nav='"+n[0]+"'>"+n[1]+"<span>"+n[2]+"</span></button>";
+    var on=(n[0]==="home"&&view==="map")||(n[0]==="exps"&&view==="card")||(n[0]==="test"&&view==="exam");
+    return "<button class='nav-item"+(on?" on":"")+"' data-nav='"+n[0]+"'"+(on?" aria-current='page'":"")+">"+n[1]+"<span>"+n[2]+"</span></button>";
   }).join("");
   Array.prototype.forEach.call($("bottomNav").children,function(b){
     b.onclick=function(){
       var k=b.getAttribute("data-nav");
       if(k==="home")showMap();
       else if(k==="exps"){if(view==="map")openExp(idx);else openExpList();}
+      else if(k==="test"){
+        /* Test lives inside Chemistry: open the Regents/AP hub.
+           Leaving a running test pauses its clock (see resume note). */
+        if(view==="exam"&&exam&&!exam.submitted){captureExamInput();showMap();}
+        openExamHub();
+      }
       else openAchievements();
     };
   });
@@ -4669,7 +4677,7 @@ function openAchievements(){
         "<span class='a-name'>"+Tx(e.t)+"<br><small style='color:var(--muted)'>"+lvName(e.level)+" · "+lvGrades(e.level)+" · "+T3("expLabel")+" "+(levelIndex(i)+1)+"&nbsp;/&nbsp;"+levelCount(e.level)+(isUnlocked(i)?"":" · 🔒")+"</small></span>"+
         "<span class='a-star'>★</span></div>";
     }).join("")+
-    "<div class='settings-label' style='margin-top:18px'>🎓 "+T5("examTitle")+" · "+lvName(3)+"</div>"+
+    "<div class='settings-label' style='margin-top:18px'>📝 "+T3("test")+" · "+T5("examTitle")+" · "+lvName(3)+"</div>"+
     ["regents","ap"].map(function(kind){
       return "<div class='ach-exam-row'><span class='a-emoji'>"+EXAMS[kind].icon+"</span>"+
         "<span class='a-name'>"+T5(EXAMS[kind].nameKey)+"<br><small style='color:var(--muted)'>"+examBestText(kind)+"</small></span>"+
@@ -4795,7 +4803,7 @@ function openPeriodic(){
 var UI5={
   examTitle:["Thi thử cấp 3","High-school practice exams","高中模拟考试","高校模擬試験","고등학교 모의고사","Exámenes de práctica","Examens d'entraînement","Пробные экзамены"],
   challenge:["Thử thách cuối đảo","Island final challenge","海岛终极挑战","島の最終チャレンジ","섬 최종 도전","Desafío final de la isla","Défi final de l'île","Финальный вызов острова"],
-  challengeShort:["Thi thử","Mock exam","模拟考试","模擬試験","모의고사","Examen","Examen","Экзамен"],
+  challengeShort:["Kiểm tra","Test","测试","テスト","테스트","Prueba","Test","Тест"],
   disclaimer:["Đề mô phỏng tự soạn theo dạng Regents Chemistry (New York) và AP Chemistry — không phải đề chính thức của NYSED hay College Board, không sao chép đề thật.","Original practice exams in the style of Regents Chemistry (New York) and AP Chemistry — not official NYSED or College Board exams, and no real exam questions are copied.","按纽约 Regents Chemistry 与 AP Chemistry 形式自编的模拟题——不是 NYSED 或 College Board 的官方试题，未复制真题。","ニューヨーク州 Regents Chemistry と AP Chemistry の形式で作成した模擬試験です。NYSED や College Board の公式問題ではなく、実問題の複写もありません。","뉴욕 Regents Chemistry와 AP Chemistry 형식으로 자체 제작한 모의고사입니다. NYSED나 College Board의 공식 시험이 아니며 실제 문제를 복사하지 않았습니다.","Exámenes originales al estilo de Regents Chemistry (Nueva York) y AP Chemistry: no son exámenes oficiales de NYSED ni de College Board y no copian preguntas reales.","Examens originaux dans le style Regents Chemistry (New York) et AP Chemistry — ce ne sont pas des examens officiels NYSED ou College Board, aucune question réelle n'est copiée.","Оригинальные пробные экзамены в стиле Regents Chemistry (Нью-Йорк) и AP Chemistry — не официальные экзамены NYSED или College Board, реальные вопросы не скопированы."],
   regentsName:["Kiểu Regents Chemistry","Regents Chemistry style","Regents Chemistry 型","Regents Chemistry 形式","Regents Chemistry 형식","Estilo Regents Chemistry","Style Regents Chemistry","В стиле Regents Chemistry"],
   apName:["Kiểu AP Chemistry","AP Chemistry style","AP Chemistry 型","AP Chemistry 形式","AP Chemistry 형식","Estilo AP Chemistry","Style AP Chemistry","В стиле AP Chemistry"],
@@ -5117,6 +5125,10 @@ function examAnswered(q,i){
 function examAnsweredCount(){
   return EXAMS[exam.kind].qs.filter(function(q,i){return examAnswered(q,i);}).length;
 }
+function escHtml(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
 function fmtClock(sec){
   sec=Math.max(0,sec);
   var m=Math.floor(sec/60),s=sec%60;
@@ -5129,7 +5141,7 @@ function examBestText(kind){
 }
 function openExamHub(){
   var active=exam&&!exam.submitted;
-  $("menuSheet").innerHTML=sheetHead("🎓 "+T5("examTitle"))+
+  $("menuSheet").innerHTML=sheetHead("📝 "+T3("test")+" · "+T5("examTitle"))+
     "<p style='margin:0;font-weight:800;color:var(--muted);line-height:1.5'>"+T5("examHubNote")+"<br>"+lvName(3)+" · "+lvGrades(3)+" · US 9–12</p>"+
     ["regents","ap"].map(function(kind){
       var d=EXAMS[kind];

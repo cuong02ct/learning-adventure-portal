@@ -126,6 +126,13 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 .bottomnav button{flex:1;min-height:52px;border:none;border-radius:16px;background:none;font-weight:900;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap}
 .bottomnav button .ni{font-size:21px;line-height:1}
 .bottomnav button.on{background:#e3f1ff;color:var(--deep)}
+.exam-timer{flex:0 0 auto;background:rgba(255,255,255,.94);color:var(--deep);font-weight:900;font-size:15px;border-radius:999px;padding:7px 13px;box-shadow:0 3px 0 rgba(0,0,0,.2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.exam-timer.warn{background:#fdecea;color:var(--bad)}
+.exam-timer[hidden]{display:none}
+.review-list{width:100%;max-width:600px;text-align:left;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.review-item{background:#f7fbff;border:3px solid #d5e3f2;border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.4;color:#2c4a6b}
+.review-item.right{border-color:var(--good);background:#e7f8ee}.review-item.wrong{border-color:var(--bad);background:#fdecea}
+.review-item b{color:var(--ink)}
 
 /* rich scenery */
 .map-hero{display:block;position:relative;overflow:hidden;padding:0;min-height:196px;border-radius:26px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
@@ -178,7 +185,7 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
       </div>
       <div class="map-actions">
         <button class="big-btn" id="continueBtn"><small id="continueSmall"></small><span id="continueName"></span></button>
-        <button class="big-btn" id="examBtn"><small>🏆</small><span id="examName"></span></button>
+        <button class="big-btn" id="examBtn"><small id="examSmall">📝 TEST</small><span id="examName"></span></button>
       </div>
     </section>
     <section class="view" id="view-card"><div class="deck"><div class="card" id="coverCard"></div></div></section>
@@ -190,7 +197,7 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
     </section>
     <section class="view" id="view-road"><div class="scroll" id="roadScroll"></div></section>
     <section class="view" id="view-exam">
-      <div class="lesson-head"><button class="back-btn" id="examBack">←</button><h2 id="examTitle"></h2></div>
+      <div class="lesson-head"><button class="back-btn" id="examBack">←</button><h2 id="examTitle"></h2><div class="exam-timer" id="examTimer" hidden>⏱️ 10:00</div></div>
       <div class="panel"><div class="panel-body" id="examBody"></div><div class="panel-foot" id="examFoot"></div></div>
     </section>
   </main>
@@ -711,14 +718,14 @@ ru:{example:"Пример",misconception:"Частая ошибка",prompt:"П�
 
 var LI={vi:0,en:1,zh:2,ja:3,ko:4,es:5,fr:6,ru:7};
 var T={
-vi:{levels:["Tiểu học","Trung học cơ sở","Trung học phổ thông"],map:"Bản đồ",road:"Lộ trình",exam:"Thi thử",cont:"Tiếp tục",learn:"Học",exp:"Thí nghiệm",quiz:"Bài tập",start:"Bắt đầu ▶",back:"Quay lại",next:"Tiếp ▶",prev:"◀ Trước",toExp:"Làm thí nghiệm ▶",toQuiz:"Làm bài tập ▶",finish:"Hoàn thành ✓",locked:"Hoàn thành bài trước để mở khóa nhé!",key:"Ý chính",formula:"Công thức / quy tắc",tryit:"Thử nghiệm",remember:"Ghi nhớ",adjust:"Điều chỉnh",qFormula:"Công thức / quy tắc chính của bài này là gì?",qIdea:"Ý nào đúng nhất với bài học?",correct:"Đúng rồi! 🎉",wrong:"Chưa đúng, đáp án đúng đã được tô xanh.",result:"Kết quả",again:"Làm lại",home:"Về bản đồ",have:"Đã có",coverage:"Bảng phủ chuẩn NGSS — Vật lý (PS2 · PS3 · PS4)",apNote:"Phần mở rộng Physics / AP Physics (ngoài NGSS)",mapSub:"Đi theo đường mòn, mở khóa từng bài và sưu tầm sao cùng Einstein nhỏ nhé!",island:"Đảo",question:"Câu",score:"Điểm",examIntro:"10 câu trộn từ cả 3 đảo. Sẵn sàng chưa?",examStart:"Bắt đầu thi ▶"},
-en:{levels:["Elementary","Middle School","High School"],map:"Map",road:"Roadmap",exam:"Mock Test",cont:"Continue",learn:"Learn",exp:"Experiment",quiz:"Practice",start:"Start ▶",back:"Back",next:"Next ▶",prev:"◀ Back",toExp:"Do the experiment ▶",toQuiz:"Practice time ▶",finish:"Finish ✓",locked:"Finish the previous lesson to unlock!",key:"Key idea",formula:"Formula / rule",tryit:"Try it",remember:"Remember",adjust:"Adjust",qFormula:"What is the main formula / rule of this lesson?",qIdea:"Which idea best matches this lesson?",correct:"Correct! 🎉",wrong:"Not quite — the right answer is highlighted.",result:"Result",again:"Try again",home:"Back to map",have:"Covered",coverage:"NGSS coverage — Physics (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics extension (beyond NGSS)",mapSub:"Follow the trail, unlock each lesson and collect stars with little Einstein!",island:"Island",question:"Question",score:"Score",examIntro:"10 mixed questions from all 3 islands. Ready?",examStart:"Start test ▶"},
-zh:{levels:["小学","初中","高中"],map:"地图",road:"路线图",exam:"模拟考试",cont:"继续",learn:"学习",exp:"实验",quiz:"练习",start:"开始 ▶",back:"返回",next:"下一步 ▶",prev:"◀ 上一步",toExp:"做实验 ▶",toQuiz:"做练习 ▶",finish:"完成 ✓",locked:"先完成上一课才能解锁！",key:"要点",formula:"公式 / 规则",tryit:"试一试",remember:"记住",adjust:"调节",qFormula:"本课的主要公式 / 规则是什么？",qIdea:"哪一条最符合本课内容？",correct:"答对了！🎉",wrong:"不对，正确答案已标绿。",result:"结果",again:"再试一次",home:"回到地图",have:"已有",coverage:"NGSS 覆盖表 — 物理 (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics 扩展（NGSS 之外）",mapSub:"沿着小路前进，解锁每一课，和小爱因斯坦一起收集星星！",island:"岛",question:"题",score:"分数",examIntro:"来自三个岛的 10 道混合题。准备好了吗？",examStart:"开始考试 ▶"},
-ja:{levels:["小学校","中学校","高校"],map:"マップ",road:"ロードマップ",exam:"模擬テスト",cont:"つづける",learn:"まなぶ",exp:"実験",quiz:"練習",start:"スタート ▶",back:"もどる",next:"つぎへ ▶",prev:"◀ まえへ",toExp:"実験する ▶",toQuiz:"練習する ▶",finish:"完了 ✓",locked:"前のレッスンを終えると開くよ！",key:"大事な考え",formula:"公式・ルール",tryit:"ためそう",remember:"覚えよう",adjust:"調整",qFormula:"このレッスンの主な公式・ルールは？",qIdea:"レッスンに合う考えはどれ？",correct:"正解！🎉",wrong:"ちがうよ。正しい答えが緑色だよ。",result:"結果",again:"もう一度",home:"マップへ",have:"収録済み",coverage:"NGSS カバレッジ — 物理 (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics 拡張（NGSS 外）",mapSub:"道を進んでレッスンを開き、小さなアインシュタインと星を集めよう！",island:"島",question:"問題",score:"スコア",examIntro:"3つの島から10問。準備はいい？",examStart:"テスト開始 ▶"},
-ko:{levels:["초등학교","중학교","고등학교"],map:"지도",road:"로드맵",exam:"모의고사",cont:"계속하기",learn:"배우기",exp:"실험",quiz:"연습",start:"시작 ▶",back:"돌아가기",next:"다음 ▶",prev:"◀ 이전",toExp:"실험하기 ▶",toQuiz:"연습하기 ▶",finish:"완료 ✓",locked:"이전 수업을 마쳐야 열려요!",key:"핵심 생각",formula:"공식 / 규칙",tryit:"해 보기",remember:"기억하기",adjust:"조절",qFormula:"이 수업의 주요 공식 / 규칙은 무엇인가요?",qIdea:"수업 내용과 가장 잘 맞는 생각은?",correct:"정답! 🎉",wrong:"아쉬워요. 정답이 초록색으로 표시됐어요.",result:"결과",again:"다시 하기",home:"지도로",have:"포함됨",coverage:"NGSS 커버리지 — 물리 (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics 확장 (NGSS 외)",mapSub:"길을 따라 수업을 열고 작은 아인슈타인과 별을 모아요!",island:"섬",question:"문제",score:"점수",examIntro:"세 섬에서 섞인 10문제. 준비됐나요?",examStart:"시험 시작 ▶"},
-es:{levels:["Primaria","Secundaria","Bachillerato"],map:"Mapa",road:"Ruta",exam:"Examen",cont:"Continuar",learn:"Aprender",exp:"Experimento",quiz:"Práctica",start:"Empezar ▶",back:"Volver",next:"Siguiente ▶",prev:"◀ Atrás",toExp:"Hacer el experimento ▶",toQuiz:"A practicar ▶",finish:"Terminar ✓",locked:"¡Termina la lección anterior para desbloquear!",key:"Idea clave",formula:"Fórmula / regla",tryit:"Pruébalo",remember:"Recuerda",adjust:"Ajustar",qFormula:"¿Cuál es la fórmula / regla principal?",qIdea:"¿Qué idea coincide mejor con la lección?",correct:"¡Correcto! 🎉",wrong:"Casi: la respuesta correcta está en verde.",result:"Resultado",again:"Intentar de nuevo",home:"Volver al mapa",have:"Incluido",coverage:"Cobertura NGSS — Física (PS2 · PS3 · PS4)",apNote:"Extensión Physics / AP Physics (fuera de NGSS)",mapSub:"Sigue el sendero, desbloquea lecciones y recoge estrellas con el pequeño Einstein.",island:"Isla",question:"Pregunta",score:"Puntos",examIntro:"10 preguntas mezcladas de las 3 islas. ¿Listo?",examStart:"Empezar examen ▶"},
-fr:{levels:["Primaire","Collège","Lycée"],map:"Carte",road:"Parcours",exam:"Examen blanc",cont:"Continuer",learn:"Apprendre",exp:"Expérience",quiz:"Exercices",start:"Commencer ▶",back:"Retour",next:"Suivant ▶",prev:"◀ Précédent",toExp:"Faire l'expérience ▶",toQuiz:"Aux exercices ▶",finish:"Terminer ✓",locked:"Termine la leçon précédente pour débloquer !",key:"Idée clé",formula:"Formule / règle",tryit:"À toi d'essayer",remember:"À retenir",adjust:"Régler",qFormula:"Quelle est la formule / règle principale ?",qIdea:"Quelle idée correspond le mieux à la leçon ?",correct:"Correct ! 🎉",wrong:"Pas tout à fait — la bonne réponse est en vert.",result:"Résultat",again:"Réessayer",home:"Retour à la carte",have:"Inclus",coverage:"Couverture NGSS — Physique (PS2 · PS3 · PS4)",apNote:"Extension Physics / AP Physics (hors NGSS)",mapSub:"Suis le sentier, débloque les leçons et collecte des étoiles avec le petit Einstein !",island:"Île",question:"Question",score:"Score",examIntro:"10 questions mélangées des 3 îles. Prêt ?",examStart:"Commencer ▶"},
-ru:{levels:["Начальная школа","Средняя школа","Старшая школа"],map:"Карта",road:"Маршрут",exam:"Пробный тест",cont:"Продолжить",learn:"Учиться",exp:"Эксперимент",quiz:"Практика",start:"Начать ▶",back:"Назад",next:"Далее ▶",prev:"◀ Назад",toExp:"Провести эксперимент ▶",toQuiz:"К практике ▶",finish:"Завершить ✓",locked:"Заверши предыдущий урок, чтобы открыть!",key:"Главная идея",formula:"Формула / правило",tryit:"Попробуй",remember:"Запомни",adjust:"Регулировать",qFormula:"Какова главная формула / правило урока?",qIdea:"Какая идея лучше всего подходит к уроку?",correct:"Верно! 🎉",wrong:"Не совсем — правильный ответ подсвечен зелёным.",result:"Результат",again:"Ещё раз",home:"На карту",have:"Есть",coverage:"Покрытие NGSS — Физика (PS2 · PS3 · PS4)",apNote:"Расширение Physics / AP Physics (вне NGSS)",mapSub:"Иди по тропинке, открывай уроки и собирай звёзды с маленьким Эйнштейном!",island:"Остров",question:"Вопрос",score:"Счёт",examIntro:"10 смешанных вопросов с 3 островов. Готов?",examStart:"Начать тест ▶"}
+vi:{levels:["Tiểu học","Trung học cơ sở","Trung học phổ thông"],map:"Bản đồ",road:"Lộ trình",exam:"Kiểm tra",cont:"Tiếp tục",learn:"Học",exp:"Thí nghiệm",quiz:"Bài tập",start:"Bắt đầu ▶",back:"Quay lại",next:"Tiếp ▶",prev:"◀ Trước",toExp:"Làm thí nghiệm ▶",toQuiz:"Làm bài tập ▶",finish:"Hoàn thành ✓",locked:"Hoàn thành bài trước để mở khóa nhé!",key:"Ý chính",formula:"Công thức / quy tắc",tryit:"Thử nghiệm",remember:"Ghi nhớ",adjust:"Điều chỉnh",qFormula:"Công thức / quy tắc chính của bài này là gì?",qIdea:"Ý nào đúng nhất với bài học?",correct:"Đúng rồi! 🎉",wrong:"Chưa đúng, đáp án đúng đã được tô xanh.",result:"Kết quả",again:"Làm lại",home:"Về bản đồ",have:"Đã có",coverage:"Bảng phủ chuẩn NGSS — Vật lý (PS2 · PS3 · PS4)",apNote:"Phần mở rộng Physics / AP Physics (ngoài NGSS)",mapSub:"Đi theo đường mòn, mở khóa từng bài và sưu tầm sao cùng Einstein nhỏ nhé!",island:"Đảo",question:"Câu",score:"Điểm",examIntro:"10 câu trộn từ cả 3 đảo, làm trong 10 phút. Chấm điểm và giải thích từng câu. Sẵn sàng chưa?",examStart:"Bắt đầu kiểm tra ▶",examMeta:"10 câu · 10 phút",timeUp:"Hết giờ!",timeUsed:"Thời gian làm bài",review:"Xem lại đáp án"},
+en:{levels:["Elementary","Middle School","High School"],map:"Map",road:"Roadmap",exam:"Test",cont:"Continue",learn:"Learn",exp:"Experiment",quiz:"Practice",start:"Start ▶",back:"Back",next:"Next ▶",prev:"◀ Back",toExp:"Do the experiment ▶",toQuiz:"Practice time ▶",finish:"Finish ✓",locked:"Finish the previous lesson to unlock!",key:"Key idea",formula:"Formula / rule",tryit:"Try it",remember:"Remember",adjust:"Adjust",qFormula:"What is the main formula / rule of this lesson?",qIdea:"Which idea best matches this lesson?",correct:"Correct! 🎉",wrong:"Not quite — the right answer is highlighted.",result:"Result",again:"Try again",home:"Back to map",have:"Covered",coverage:"NGSS coverage — Physics (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics extension (beyond NGSS)",mapSub:"Follow the trail, unlock each lesson and collect stars with little Einstein!",island:"Island",question:"Question",score:"Score",examIntro:"10 mixed questions from all 3 islands in 10 minutes. Scored, with an explanation for every question. Ready?",examStart:"Start Test ▶",examMeta:"10 questions · 10 min",timeUp:"Time's up!",timeUsed:"Time used",review:"Review answers"},
+zh:{levels:["小学","初中","高中"],map:"地图",road:"路线图",exam:"测试",cont:"继续",learn:"学习",exp:"实验",quiz:"练习",start:"开始 ▶",back:"返回",next:"下一步 ▶",prev:"◀ 上一步",toExp:"做实验 ▶",toQuiz:"做练习 ▶",finish:"完成 ✓",locked:"先完成上一课才能解锁！",key:"要点",formula:"公式 / 规则",tryit:"试一试",remember:"记住",adjust:"调节",qFormula:"本课的主要公式 / 规则是什么？",qIdea:"哪一条最符合本课内容？",correct:"答对了！🎉",wrong:"不对，正确答案已标绿。",result:"结果",again:"再试一次",home:"回到地图",have:"已有",coverage:"NGSS 覆盖表 — 物理 (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics 扩展（NGSS 之外）",mapSub:"沿着小路前进，解锁每一课，和小爱因斯坦一起收集星星！",island:"岛",question:"题",score:"分数",examIntro:"来自三个岛的 10 道混合题，限时 10 分钟。每题都有评分和讲解。准备好了吗？",examStart:"开始测试 ▶",examMeta:"10题 · 10分钟",timeUp:"时间到！",timeUsed:"用时",review:"查看答案"},
+ja:{levels:["小学校","中学校","高校"],map:"マップ",road:"ロードマップ",exam:"テスト",cont:"つづける",learn:"まなぶ",exp:"実験",quiz:"練習",start:"スタート ▶",back:"もどる",next:"つぎへ ▶",prev:"◀ まえへ",toExp:"実験する ▶",toQuiz:"練習する ▶",finish:"完了 ✓",locked:"前のレッスンを終えると開くよ！",key:"大事な考え",formula:"公式・ルール",tryit:"ためそう",remember:"覚えよう",adjust:"調整",qFormula:"このレッスンの主な公式・ルールは？",qIdea:"レッスンに合う考えはどれ？",correct:"正解！🎉",wrong:"ちがうよ。正しい答えが緑色だよ。",result:"結果",again:"もう一度",home:"マップへ",have:"収録済み",coverage:"NGSS カバレッジ — 物理 (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics 拡張（NGSS 外）",mapSub:"道を進んでレッスンを開き、小さなアインシュタインと星を集めよう！",island:"島",question:"問題",score:"スコア",examIntro:"3つの島から10問、制限時間10分。採点と解説つき。準備はいい？",examStart:"テスト開始 ▶",examMeta:"10問 · 10分",timeUp:"時間切れ！",timeUsed:"かかった時間",review:"答えを見直す"},
+ko:{levels:["초등학교","중학교","고등학교"],map:"지도",road:"로드맵",exam:"테스트",cont:"계속하기",learn:"배우기",exp:"실험",quiz:"연습",start:"시작 ▶",back:"돌아가기",next:"다음 ▶",prev:"◀ 이전",toExp:"실험하기 ▶",toQuiz:"연습하기 ▶",finish:"완료 ✓",locked:"이전 수업을 마쳐야 열려요!",key:"핵심 생각",formula:"공식 / 규칙",tryit:"해 보기",remember:"기억하기",adjust:"조절",qFormula:"이 수업의 주요 공식 / 규칙은 무엇인가요?",qIdea:"수업 내용과 가장 잘 맞는 생각은?",correct:"정답! 🎉",wrong:"아쉬워요. 정답이 초록색으로 표시됐어요.",result:"결과",again:"다시 하기",home:"지도로",have:"포함됨",coverage:"NGSS 커버리지 — 물리 (PS2 · PS3 · PS4)",apNote:"Physics / AP Physics 확장 (NGSS 외)",mapSub:"길을 따라 수업을 열고 작은 아인슈타인과 별을 모아요!",island:"섬",question:"문제",score:"점수",examIntro:"세 섬에서 섞인 10문제, 제한 시간 10분. 채점과 설명이 함께 나와요. 준비됐나요?",examStart:"테스트 시작 ▶",examMeta:"10문제 · 10분",timeUp:"시간 종료!",timeUsed:"걸린 시간",review:"답 다시 보기"},
+es:{levels:["Primaria","Secundaria","Bachillerato"],map:"Mapa",road:"Ruta",exam:"Prueba",cont:"Continuar",learn:"Aprender",exp:"Experimento",quiz:"Práctica",start:"Empezar ▶",back:"Volver",next:"Siguiente ▶",prev:"◀ Atrás",toExp:"Hacer el experimento ▶",toQuiz:"A practicar ▶",finish:"Terminar ✓",locked:"¡Termina la lección anterior para desbloquear!",key:"Idea clave",formula:"Fórmula / regla",tryit:"Pruébalo",remember:"Recuerda",adjust:"Ajustar",qFormula:"¿Cuál es la fórmula / regla principal?",qIdea:"¿Qué idea coincide mejor con la lección?",correct:"¡Correcto! 🎉",wrong:"Casi: la respuesta correcta está en verde.",result:"Resultado",again:"Intentar de nuevo",home:"Volver al mapa",have:"Incluido",coverage:"Cobertura NGSS — Física (PS2 · PS3 · PS4)",apNote:"Extensión Physics / AP Physics (fuera de NGSS)",mapSub:"Sigue el sendero, desbloquea lecciones y recoge estrellas con el pequeño Einstein.",island:"Isla",question:"Pregunta",score:"Puntos",examIntro:"10 preguntas mezcladas de las 3 islas en 10 minutos. Con puntuación y explicación en cada pregunta. ¿Listo?",examStart:"Empezar la prueba ▶",examMeta:"10 preguntas · 10 min",timeUp:"¡Se acabó el tiempo!",timeUsed:"Tiempo usado",review:"Revisar respuestas"},
+fr:{levels:["Primaire","Collège","Lycée"],map:"Carte",road:"Parcours",exam:"Test",cont:"Continuer",learn:"Apprendre",exp:"Expérience",quiz:"Exercices",start:"Commencer ▶",back:"Retour",next:"Suivant ▶",prev:"◀ Précédent",toExp:"Faire l'expérience ▶",toQuiz:"Aux exercices ▶",finish:"Terminer ✓",locked:"Termine la leçon précédente pour débloquer !",key:"Idée clé",formula:"Formule / règle",tryit:"À toi d'essayer",remember:"À retenir",adjust:"Régler",qFormula:"Quelle est la formule / règle principale ?",qIdea:"Quelle idée correspond le mieux à la leçon ?",correct:"Correct ! 🎉",wrong:"Pas tout à fait — la bonne réponse est en vert.",result:"Résultat",again:"Réessayer",home:"Retour à la carte",have:"Inclus",coverage:"Couverture NGSS — Physique (PS2 · PS3 · PS4)",apNote:"Extension Physics / AP Physics (hors NGSS)",mapSub:"Suis le sentier, débloque les leçons et collecte des étoiles avec le petit Einstein !",island:"Île",question:"Question",score:"Score",examIntro:"10 questions mélangées des 3 îles en 10 minutes. Score et explication pour chaque question. Prêt ?",examStart:"Commencer le test ▶",examMeta:"10 questions · 10 min",timeUp:"Temps écoulé !",timeUsed:"Temps utilisé",review:"Revoir les réponses"},
+ru:{levels:["Начальная школа","Средняя школа","Старшая школа"],map:"Карта",road:"Маршрут",exam:"Тест",cont:"Продолжить",learn:"Учиться",exp:"Эксперимент",quiz:"Практика",start:"Начать ▶",back:"Назад",next:"Далее ▶",prev:"◀ Назад",toExp:"Провести эксперимент ▶",toQuiz:"К практике ▶",finish:"Завершить ✓",locked:"Заверши предыдущий урок, чтобы открыть!",key:"Главная идея",formula:"Формула / правило",tryit:"Попробуй",remember:"Запомни",adjust:"Регулировать",qFormula:"Какова главная формула / правило урока?",qIdea:"Какая идея лучше всего подходит к уроку?",correct:"Верно! 🎉",wrong:"Не совсем — правильный ответ подсвечен зелёным.",result:"Результат",again:"Ещё раз",home:"На карту",have:"Есть",coverage:"Покрытие NGSS — Физика (PS2 · PS3 · PS4)",apNote:"Расширение Physics / AP Physics (вне NGSS)",mapSub:"Иди по тропинке, открывай уроки и собирай звёзды с маленьким Эйнштейном!",island:"Остров",question:"Вопрос",score:"Счёт",examIntro:"10 смешанных вопросов с 3 островов за 10 минут. Оценка и объяснение к каждому вопросу. Готов?",examStart:"Начать тест ▶",examMeta:"10 вопросов · 10 мин",timeUp:"Время вышло!",timeUsed:"Затраченное время",review:"Посмотреть ответы"}
 };
 var SHORT={vi:["Tiểu học","THCS","THPT"],en:["Elementary","Middle","High"],zh:["小学","初中","高中"],ja:["小学校","中学校","高校"],ko:["초등","중학교","고등학교"],es:["Primaria","Secundaria","Bachillerato"],fr:["Primaire","Collège","Lycée"],ru:["Начальная","Средняя","Старшая"]};
 var ICONS={push:"🛒",speed:"🏎️",sound:"🔊",light:"💡",signal:"📡",balance:"⚖️",magnet:"🧲",energy:"⚡",collision:"💥",sun:"☀️",gravity:"🍎",field:"🌀",heat:"🌡️",wave:"🌊",circuit:"🔌",projectile:"🎯",momentum:"🎱",orbit:"🛰️",photon:"✨",pendulum:"🕰️",lens:"🔍"};
@@ -799,10 +806,10 @@ function unlocked(l){var a=byLevel(l.lv),i=a.indexOf(l);return i===0||stars(a[i-
 function totalStars(){return Object.keys(state.progress).reduce(function(s,k){return s+state.progress[k]},0)}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function show(view){state.view=view;["map","card","lesson","road","exam"].forEach(function(v){$("view-"+v).classList.toggle("on",v===view)});renderNav();if(view!=="lesson"&&view!=="card")stopSim()}
+function show(view){state.view=view;["map","card","lesson","road","exam"].forEach(function(v){$("view-"+v).classList.toggle("on",v===view)});renderNav();if(view!=="lesson"&&view!=="card")stopSim();if(view!=="exam"&&typeof stopExamTimer==="function")stopExamTimer()}
 function renderHeader(){var lv=state.level;$("portalLink").textContent="⌂ "+(PORTAL_LABEL[state.lang]||"Portal");$("portalLink").setAttribute("aria-label",PORTAL_LABEL[state.lang]||"Portal");$("phone").className="phone lv"+lv;$("levelPill").textContent="🏝️ "+t().levels[lv-1];$("starPill").textContent="⭐ "+totalStars();
 var a=byLevel(lv),done=a.filter(function(l){return stars(l)>0}).length;$("progFill").style.width=(done/a.length*100)+"%";$("progCount").textContent=done+"/"+a.length}
-function renderNav(){var items=[["map","🗺️",t().map],["road","🧭",t().road],["exam","🏆",t().exam]];
+function renderNav(){var items=[["map","🗺️",t().map],["road","🧭",t().road],["exam","📝",t().exam]];
 $("bottomNav").innerHTML=items.map(function(it){return '<button data-nav="'+it[0]+'" class="'+(state.view===it[0]?"on":"")+'"><span class="ni">'+it[1]+'</span>'+esc(it[2])+'</button>'}).join("");
 Array.prototype.forEach.call($("bottomNav").querySelectorAll("button"),function(b){b.onclick=function(){var v=b.dataset.nav;if(v==="road")renderRoad();if(v==="exam")renderExamIntro();if(v==="map")renderMap();show(v)}})}
 function renderMap(){renderHeader();var lv=state.level;
@@ -815,7 +822,7 @@ return '<button class="node '+(st?"done":"")+(un?"":" locked")+'" data-id="'+l.i
 Array.prototype.forEach.call($("nodes").querySelectorAll(".node"),function(n){n.onclick=function(){var l=LESSONS.filter(function(x){return x.id===n.dataset.id})[0];
 if(!unlocked(l)){alert2(t().locked);return}state.sel=l;renderCard();show("card")}});
 var next=a.filter(function(l){return unlocked(l)&&!stars(l)})[0]||a[a.length-1];
-$("continueSmall").textContent="▶ "+t().cont;$("continueName").textContent=title(next);$("examName").textContent=t().exam;
+$("continueSmall").textContent="▶ "+t().cont;$("continueName").textContent=title(next);$("examSmall").textContent="📝 "+t().exam.toUpperCase();$("examName").textContent=t().examMeta;$("examBtn").setAttribute("aria-label",t().exam+" · "+t().examMeta);
 $("continueBtn").onclick=function(){state.sel=next;renderCard();show("card")};
 $("examBtn").onclick=function(){renderExamIntro();show("exam")}}
 function alert2(msg){var d=document.createElement("div");d.textContent=msg;d.style.cssText="position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#17304f;color:#fff;font-weight:800;font-size:14px;padding:12px 18px;border-radius:16px;z-index:9;max-width:88%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3)";$("phone").appendChild(d);setTimeout(function(){d.remove()},2200)}
@@ -879,24 +886,50 @@ var o=cur.opts[+btn.dataset.i];if(o.ok)ls.correct++;
 Array.prototype.forEach.call($("panelBody").querySelectorAll(".opt"),function(b,i){b.disabled=true;if(cur.opts[i].ok)b.classList.add("right");else if(b===btn)b.classList.add("wrong")});
 $("qFb").innerHTML=esc(o.ok?t().correct:t().wrong)+"<br>"+esc(lab().why)+": "+esc(cur.why);$("qFb").style.color=o.ok?"var(--good)":"var(--bad)";
 $("panelFoot").querySelector("button").disabled=false}})}
-/* exam */
-var examState=null;
-function renderExamIntro(){stopSim();$("examTitle").textContent="🏆 "+t().exam;$("examFoot").innerHTML="";
-$("examBody").innerHTML=heroBanner()+'<h3>🏆 '+esc(t().exam)+'</h3><p>'+esc(t().examIntro)+'</p>';
+/* Test (inside this subject): timed, scored, explained */
+var examState=null,EXAM_SECONDS=600;
+function fmtTime(s){s=Math.max(0,s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function renderExamTimer(){var el=$("examTimer");if(!el)return;
+if(!examState||examState.finished){el.hidden=true;return}
+el.hidden=false;el.textContent="⏱️ "+fmtTime(examState.secondsLeft);
+el.classList.toggle("warn",examState.secondsLeft<=60);
+el.setAttribute("aria-label",t().exam+" · "+fmtTime(examState.secondsLeft))}
+function stopExamTimer(){if(examState&&examState.timerId){clearInterval(examState.timerId);examState.timerId=null}}
+function startExamTimer(){stopExamTimer();renderExamTimer();
+examState.timerId=setInterval(function(){if(!examState||examState.finished)return;
+examState.secondsLeft--;renderExamTimer();
+if(examState.secondsLeft<=0)finishExam(true)},1000)}
+function renderExamIntro(){stopSim();stopExamTimer();examState=null;renderExamTimer();
+$("examTitle").textContent="📝 "+t().exam;$("examFoot").innerHTML="";
+$("examBody").innerHTML=heroBanner()+'<h3>📝 '+esc(t().exam)+'</h3><p>'+esc(t().examIntro)+'</p><div class="note">⏱️ '+esc(t().examMeta)+'</div>';
 $("examFoot").innerHTML='<button class="nav-btn primary" id="examStart">'+esc(t().examStart)+'</button>';
 $("examStart").onclick=function(){var pool=shuffled(LESSONS,Date.now()%100000).slice(0,10);
-examState={qs:pool.map(function(l){return makeQuestions(l)[Math.floor(Math.random()*3)]}),i:0,score:0,answered:false};renderExamQ()}}
-function renderExamQ(){var es=examState;
-if(es.i>=es.qs.length){$("examBody").innerHTML='<div class="big-ico">🎓</div><h3>'+esc(t().score)+": "+es.score+"/"+es.qs.length+'</h3><div class="result-stars">'+"★".repeat(Math.round(es.score/es.qs.length*3))+'</div>';
+examState={qs:pool.map(function(l){var q=makeQuestions(l)[Math.floor(Math.random()*3)];q.lesson=title(l);return q}),
+i:0,score:0,answered:false,secondsLeft:EXAM_SECONDS,timerId:null,finished:false};
+startExamTimer();renderExamQ()}}
+function finishExam(timeUp){var es=examState;if(!es||es.finished)return;
+es.finished=true;stopExamTimer();renderExamTimer();
+var used=EXAM_SECONDS-Math.max(0,es.secondsLeft);
+var review=es.qs.map(function(q,i){var right=q.opts.filter(function(o){return o.ok})[0];
+var cls=q.picked?(q.wasCorrect?" right":" wrong"):"";
+return '<div class="review-item'+cls+'"><b>'+esc(t().question)+" "+(i+1)+" · "+esc(q.lesson||"")+'</b><br>'+esc(q.q)
++'<br>'+(q.picked?(q.wasCorrect?"✅ ":"❌ ")+esc(q.picked):"—")+(q.wasCorrect?"":"<br>✅ "+esc(right?right.x:""))
++'<br>'+esc(lab().why)+": "+esc(q.why)+'</div>'}).join("");
+$("examBody").innerHTML='<div class="big-ico">🎓</div>'+(timeUp?'<h3>⏱️ '+esc(t().timeUp)+'</h3>':"")
++'<h3>'+esc(t().score)+": "+es.score+"/"+es.qs.length+'</h3><div class="result-stars">'+"★".repeat(Math.round(es.score/es.qs.length*3))+'</div>'
++'<p>⏱️ '+esc(t().timeUsed)+": "+fmtTime(used)+'</p><h3>'+esc(t().review)+'</h3><div class="review-list">'+review+'</div>';
+$("examBody").scrollTop=0;
 $("examFoot").innerHTML='<button class="nav-btn" id="exAgain">'+esc(t().again)+'</button><button class="nav-btn primary" id="exHome">'+esc(t().home)+'</button>';
-$("exAgain").onclick=renderExamIntro;$("exHome").onclick=function(){renderMap();show("map")};return}
-var cur=es.qs[es.i];es.answered=false;
+$("exAgain").onclick=renderExamIntro;$("exHome").onclick=function(){renderMap();show("map")}}
+function renderExamQ(){var es=examState;if(!es)return;
+if(es.i>=es.qs.length){finishExam(false);return}
+var cur=es.qs[es.i];es.answered=false;renderExamTimer();
 $("examBody").innerHTML='<p class="q-text">'+esc(t().question)+" "+(es.i+1)+"/"+es.qs.length+" · "+esc(cur.q)+'</p><div class="opts">'
 +cur.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o.x)+'</button>'}).join("")+'</div><div class="feedback" id="exFb"></div>';
 $("examFoot").innerHTML='<button class="nav-btn primary" id="exNext" disabled>'+esc(t().next)+'</button>';
 $("exNext").onclick=function(){es.i++;renderExamQ()};
-Array.prototype.forEach.call($("examBody").querySelectorAll(".opt"),function(btn){btn.onclick=function(){if(es.answered)return;es.answered=true;
-var o=cur.opts[+btn.dataset.i];if(o.ok)es.score++;
+Array.prototype.forEach.call($("examBody").querySelectorAll(".opt"),function(btn){btn.onclick=function(){if(es.answered||es.finished)return;es.answered=true;
+var o=cur.opts[+btn.dataset.i];cur.picked=o.x;cur.wasCorrect=!!o.ok;if(o.ok)es.score++;
 Array.prototype.forEach.call($("examBody").querySelectorAll(".opt"),function(b,i){b.disabled=true;if(cur.opts[i].ok)b.classList.add("right");else if(b===btn)b.classList.add("wrong")});
 $("exFb").innerHTML=esc(o.ok?t().correct:t().wrong)+"<br>"+esc(lab().why)+": "+esc(cur.why);$("exFb").style.color=o.ok?"var(--good)":"var(--bad)";$("exNext").disabled=false}})}
 /* roadmap */
@@ -933,7 +966,7 @@ if(state.view==="map")renderMap();
 else if(state.view==="road")renderRoad();
 else if(state.view==="card"&&state.sel)renderCard();
 else if(state.view==="lesson"&&lessonState&&!(lessonState.step===2&&lessonState.answered&&lessonState.q<3))renderLesson();
-else if(state.view==="exam"){if(examState)$("examTitle").textContent="🏆 "+t().exam;else renderExamIntro()}}
+else if(state.view==="exam"){if(examState&&!examState.finished){$("examTitle").textContent="📝 "+t().exam;renderExamTimer()}else renderExamIntro()}}
 window.addEventListener("storage",function(e){if(e.key===SHARED_LANG_KEY)applyLanguage(e.newValue)});
 </script>
 <script>
@@ -1024,7 +1057,7 @@ $("avatarBtn").innerHTML=mascotSVG();$("mapMascot").innerHTML=mascotSVG();
 $("avatarBtn").onclick=function(){renderMap();show("map")};
 $("levelPill").onclick=function(){state.level=state.level%3+1;renderMap();show("map")};
 $("lessonBack").onclick=function(){stopSim();if(state.sel){renderCard();show("card")}else{renderMap();show("map")}};
-$("examBack").onclick=function(){renderMap();show("map")};
+$("examBack").onclick=function(){stopExamTimer();examState=null;renderExamTimer();renderMap();show("map")};
 renderMap();renderNav();initFirebase();
 </script>
 </body></html>
