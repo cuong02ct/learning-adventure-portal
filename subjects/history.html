@@ -226,6 +226,63 @@ input[type=range].big{width:100%;height:44px;accent-color:var(--deep)}
 
 .art-label{position:absolute;left:12px;top:12px;z-index:3;background:rgba(255,255,255,.94);color:var(--ink);font-weight:900;font-size:13px;line-height:1.2;border-radius:999px;padding:6px 12px;box-shadow:0 4px 10px rgba(23,48,79,.25);max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scene .art-label{top:12px;left:12px;max-width:calc(100% - 76px)}
+
+/* ===== anti-truncation: labels wrap instead of being cut with ellipsis ===== */
+.level-pill{white-space:normal;line-height:1.15;min-width:0;overflow-wrap:break-word;text-align:center}
+.island-tabs button{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:break-word}
+.steps span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;overflow-wrap:break-word;display:flex;align-items:center;justify-content:center}
+.chip{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;overflow-wrap:break-word;display:flex;align-items:center;justify-content:center}
+.exp-label{white-space:normal;line-height:1.25;overflow-wrap:break-word}
+.art-label{white-space:normal;overflow:visible;text-overflow:clip;border-radius:16px;overflow-wrap:break-word}
+.bottomnav button{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:break-word}
+.big-btn small{white-space:normal;line-height:1.2}
+.node .nt{-webkit-line-clamp:3;max-width:132px;overflow-wrap:break-word}
+.cover-head h1,.bubble,.panel-body p,.panel-body h3,.opt,.sort-btn,.tl-label,.formula,.map-hero-copy,.lesson-head h2,.sheet,.modal-sheet,.road-row .rt,.exam-level,.exam-set,.feedback,.src-tag,.exam-note{overflow-wrap:break-word}
+.road-row .code{min-width:0;white-space:normal;overflow-wrap:break-word}
+.pin-name{white-space:normal;text-align:center;max-width:130px;line-height:1.15;overflow-wrap:break-word}
+
+/* ===== foldable inner screen (Galaxy Z Fold5 etc.): near-square viewport =====
+   The inner display is ~690x830 CSS px (portrait) / ~840x690 (landscape).
+   Without this, the layout stayed locked to the 432px phone column while
+   vw-based font sizes grew with the wider screen, so text was cut off.
+   Aspect-ratio bounds keep tall phones, iPads and desktops untouched. */
+@media(min-width:500px) and (max-width:1179px) and (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3){
+  .phone{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0;box-shadow:none}
+  .topbar{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .progress,.island-tabs,.map-actions{padding-left:20px;padding-right:20px}
+  .scroll{padding-left:20px;padding-right:20px}
+  .deck,.panel{margin-left:18px;margin-right:18px}
+  .nodes{grid-template-columns:repeat(4,1fr);gap:16px 10px}
+  .node{min-height:104px}
+  .node .nt{max-width:150px;font-size:12.5px}
+  .map-hero{min-height:212px}
+  .map-hero-copy{max-width:min(62%,460px)}
+  .cover-head{padding:18px 24px 6px}
+  .cover-head h1{font-size:30px}
+  .bubble{font-size:16px;margin-left:20px;margin-right:20px}
+  .chips{padding-left:20px;padding-right:20px}
+  .start-row{padding-left:20px;padding-right:20px}
+  .panel-body{padding:20px 26px}
+  .exam-sets{grid-template-columns:1fr 1fr}
+  .lesson-head,.steps{padding-left:20px;padding-right:20px}
+}
+/* Fold inner screen in landscape: short height, so the cover card goes
+   two-column (like desktop) instead of squeezing/cutting the text. */
+@media(min-width:620px) and (max-width:1179px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){
+  .nodes{grid-template-columns:repeat(6,1fr)}
+  .map-hero{min-height:170px}
+  .map-hero .mascot{width:100px;height:100px}
+  .card{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:auto 1fr auto auto}
+  .cover-head{grid-column:1}
+  .scene{grid-column:1;grid-row:2/5;margin-bottom:14px;min-height:0}
+  .bubble{grid-column:2;grid-row:2;align-self:end;margin-left:6px;margin-right:18px}
+  .chips{grid-column:2;padding-left:6px;padding-right:18px}
+  .start-row{grid-column:2;padding-left:6px;padding-right:18px}
+  .lesson-art{max-width:460px}
+  .panel-body{padding:14px 24px}
+  .big-btn{min-height:52px}
+  .bottomnav button{min-height:46px}
+}
 </style></head>
 <body>
 <div class="phone lv1" id="phone">

@@ -1466,6 +1466,64 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
   .test-tile .t-ico{font-size:30px}
   .score-hero .score-pct{font-size:42px}
 }
+
+/* ===== Foldable inner screens (Galaxy Z Fold5: ~673x807, rotated 807x673) =====
+   The near-square aspect falls between the phone and tablet rules: the framed
+   stage plus side arrows squeeze the card, and one-line labels get clipped.
+   Go full-bleed to reclaim the width and let every label wrap instead of
+   truncating. Aspect bounds exclude phones, iPads and PC windows. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(min-width:560px) and (max-width:1100px) and (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3){
+  .side-arrow{display:none!important}
+  .phone{width:100vw;height:100dvh;border:none;border-radius:0;box-shadow:none}
+  .deck{margin:0 10px}
+  /* never cut text off on the fold screen: wrap, don't truncate */
+  .level-pill,.portal-link,.chip,.step-btn,.nav-item,.choice,.choice-txt,
+  .plaque,.plaque .p-name,.plaque .p-sub,.cta-kicker,.cta-title,
+  .map-cta .map-exam-btn,.map-exam-btn .cta-text,.bucket-btn,.ex-type,.ex-count,
+  .ex-tf .ex-opt,.exam-nav .cta-btn,.exam-timer,.exam-submit-btn,.exam-unit,
+  .road-row .r-tag,.r-tag,.set-btn small,.test-timer,.ctl label .val,.topic-head b{
+    white-space:normal;overflow:visible;text-overflow:clip;
+  }
+  .cover-head h1,.cover-sub,.speech,.bubble,.lesson-text h2,.lesson-text p,
+  .ex-q p,.ex-opt,.quiz-q,.quiz-opt,.sheet-head h2,.info-box p,.test-intro,
+  .cta-btn,.cta-text,.road-row .r-name{overflow-wrap:break-word}
+  .topbar{gap:8px;padding-left:14px;padding-right:14px}
+  .avatar{width:44px;height:44px}
+  .level-pill{max-width:none;flex:0 1 auto;min-width:0;line-height:1.2;text-align:center}
+  .heart-pill,.portal-link{flex:0 0 auto}
+  .progress{padding-left:14px;padding-right:14px}
+  .chips{flex-wrap:wrap}
+  .chip{flex:1 1 28%;min-width:0;line-height:1.25;text-align:center}
+  .step-btn{flex:1 1 0;min-width:0;height:auto;line-height:1.25}
+  .nav-item{min-width:0;line-height:1.2}
+  .choice{height:auto;line-height:1.25}
+  .plaque,.map-card.wide .plaque{max-width:calc(100% - 24px);line-height:1.25}
+  .node-label{width:min(112px,30vw)}
+  .map-cta .cta-btn{min-height:56px}
+  .sheet-wrap{align-items:center;padding:14px}
+  .sheet{width:min(660px,96vw);max-height:94dvh;border-radius:26px}
+  .exp-grid{grid-template-columns:repeat(3,1fr)}
+}
+/* fold portrait: shorter map hero so the stage keeps its height */
+@media(min-width:560px) and (max-width:1100px) and (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3) and (orientation:portrait){
+  .map-hero{flex-basis:clamp(92px,14dvh,124px)}
+  .bear-wrap{width:29%;max-width:150px}
+  .speech{left:30%;right:12px}
+}
+/* narrow phones: keep the subject pill fully readable, never truncated */
+@media(max-width:430px){
+  .level-pill{font-size:13px;padding:6px 11px;max-width:none}
+}
+/* fold landscape: side column gets a fair share of the reclaimed width */
+@media(min-width:560px) and (max-width:1100px) and (min-aspect-ratio:3/4) and (max-aspect-ratio:4/3) and (orientation:landscape){
+  .card:has(.cover-head){grid-template-columns:minmax(0,1.05fr) minmax(272px,.95fr)}
+  .card:has(.ex-scene){grid-template-columns:minmax(0,1.05fr) minmax(272px,.95fr)}
+  .controls{flex-basis:272px}
+  .lesson-text{flex-basis:300px}
+  .map-hero{height:104px}
+  .card:has(.cover-head) .speech{left:min(34%,150px);right:12px}
+}
 </style>
 </head>
 <body>
