@@ -1,5 +1,5 @@
 // Learning Adventure service worker (PWA offline cache)
-const CACHE_VERSION = "learning-adventure-v14-20261211";
+const CACHE_VERSION = "learning-adventure-v15-20261212";
 const PRECACHE = [
   "./",
   "index.html",

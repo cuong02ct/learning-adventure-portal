@@ -105,6 +105,9 @@ background:radial-gradient(rgba(255,255,255,.5) 2.2px,transparent 2.6px),linear-
 .steps i{flex:1;height:8px;border-radius:99px;background:#dcebf7}
 .steps i.on{background:linear-gradient(90deg,#ffb020,#ff8a3d)}
 .chip{flex:0 0 auto;align-self:flex-start;display:inline-block;background:#eaf4ff;color:#2563a8;font-size:12px;font-weight:900;border-radius:999px;padding:4px 11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip.c3{background:#fff1cf;color:#7a5200;letter-spacing:.02em}
+.c3tag{display:inline-block;background:#fff1cf;color:#7a5200;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 8px;margin-left:5px;white-space:nowrap;vertical-align:1px}
 .stage h2{flex:0 0 auto;font-size:clamp(17px,2.7dvh,22px);margin:8px 0 4px;font-weight:900;line-height:1.22}
 .scene{font-size:104px;text-align:center;line-height:1.15;padding:12px 0 4px}
 .scene-art{flex:1 1 auto;min-height:58px;width:min(100%,640px);margin:9px auto;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px rgba(23,50,79,.2);border:4px solid #eaf4ff;background:#bfe9ff}
@@ -263,6 +266,7 @@ table.cov{width:100%;border-collapse:collapse;font-size:14px;font-weight:700}
 table.cov th,table.cov td{border-bottom:1.5px solid #e3eef8;padding:9px 6px;text-align:left;vertical-align:top;line-height:1.4}
 table.cov th{color:var(--mut);font-size:12.5px}
 .done-tag{color:#0c8a72;font-weight:900;white-space:nowrap}
+@media(max-width:559px){table.cov{table-layout:fixed;font-size:12.5px}table.cov th,table.cov td{padding:7px 4px;overflow-wrap:break-word}table.cov th:nth-child(1),table.cov td:nth-child(1){width:27%}table.cov th:nth-child(2),table.cov td:nth-child(2){width:45%}table.cov th:nth-child(3),table.cov td:nth-child(3){width:28%}table.cov th:nth-child(4),table.cov td:nth-child(4){display:none}}
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#17324f;color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:13px 22px;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 /* tablet and up */
@@ -1554,7 +1558,7 @@ var I18N={
 en:{mascot:"Globe Buddy",close:"Close",
 levels:[["Elementary Island","Grades 1–5 · Maps, continents, climate, world regions"],["Middle School Island","Grades 6–8 · Coordinates, plate tectonics, population, trade"],["High School Island","Grades 9–12 · AP Human Geography, GIS, globalization"]],
 cont:["North America","South America","Europe","Africa","Asia","Oceania","Atlantic Ocean","Pacific Ocean","Indian Ocean"],
-road:{intro:"Content follows the U.S. C3 Framework (College, Career & Civic Life) for geography, plus an AP Human Geography extension in high school. There are 36 lessons in total: each has 4 Learn cards → an interactive Explore activity → Remember–Understand–Apply practice.",heads:["C3 Theme","Covered content","Level",""],done:"✓ Covered",list:"The 36 lessons",
+road:{intro:"Content follows the U.S. C3 Framework (College, Career & Civic Life) for geography, plus an AP Human Geography extension in high school. There are 36 lessons in total: each has 4 Learn cards → an interactive Explore activity → Remember–Understand–Apply practice. Each lesson is tagged with its primary C3 indicator (D2.Geo…) in the lesson header and in the list below.",heads:["C3 Theme","Covered content","Level",""],done:"✓ Covered",list:"The 36 lessons",
 rows:[["Spatial thinking","Maps, directions, coordinates, scale, projections, GIS and remote sensing","Elementary → High"],["Places and regions","Continents, oceans, world regions, formal/functional/perceptual regions","Elementary → High"],["Physical systems","Landforms, rivers and seas, climate, climate zones, ocean currents, plate tectonics","Elementary → Middle"],["Human systems","Population, urbanization, culture, agriculture, industry, trade, political geography","Middle → High"],["Environment and society","Resources, energy, natural hazards, climate change, sustainable development","Middle → High"],["Geographic application","Reading maps, locating places, spatial analysis, GIS decision-making","All levels"],["AP Human Geography extension","Demographic transition, cultural diffusion, von Thünen, Weber, Christaller, HDI","High school"]]},
 result:["Excellent! You answered all 3 questions correctly. The next lesson is unlocked!","Well done! 2 out of 3 correct. The next lesson is unlocked!","Finished! Review the lesson to earn more stars."],
 units:[
@@ -1778,7 +1782,7 @@ units:[
 zh:{mascot:"地球宝宝",close:"关闭",
 levels:[["小学岛","1–5年级 · 地图、大陆、气候、各大洲"],["初中岛","6–8年级 · 坐标、板块构造、人口、贸易"],["高中岛","9–12年级 · AP人文地理、GIS、全球化"]],
 cont:["北美洲","南美洲","欧洲","非洲","亚洲","大洋洲","大西洋","太平洋","印度洋"],
-road:{intro:"内容遵循美国地理 C3 框架（大学、职业与公民生活），高中阶段另加 AP 人文地理拓展。共 36 课：每课包括 4 张学习卡 → 互动探索 → 记忆–理解–应用练习。",heads:["C3主题","已涵盖内容","学段",""],done:"✓ 已涵盖",list:"36课清单",
+road:{intro:"内容遵循美国地理 C3 框架（大学、职业与公民生活），高中阶段另加 AP 人文地理拓展。共 36 课：每课包括 4 张学习卡 → 互动探索 → 记忆–理解–应用练习。 每课都在课内和下方清单中标注了其主要 C3 指标代码（D2.Geo…）。",heads:["C3主题","已涵盖内容","学段",""],done:"✓ 已涵盖",list:"36课清单",
 rows:[["空间思维","地图、方向、坐标、比例尺、投影、GIS与遥感","小学 → 高中"],["地点与区域","大陆、海洋、世界区域、正式/功能/感知区域","小学 → 高中"],["自然系统","地形、河流与海洋、气候、气候带、洋流、板块构造","小学 → 初中"],["人文系统","人口、城市化、文化、农业、工业、贸易、政治地理","初中 → 高中"],["环境与社会","资源、能源、自然灾害、气候变化、可持续发展","初中 → 高中"],["地理应用","读图、定位、空间分析、用GIS做决策","所有学段"],["AP人文地理拓展","人口转变、文化扩散、杜能、韦伯、克里斯塔勒、HDI","高中"]]},
 result:["太出色了！3道题全部答对。下一课已解锁！","很好！答对了3题中的2题。下一课已解锁！","完成啦！再学一次可以拿到更多星星。"],
 units:[
@@ -2002,7 +2006,7 @@ units:[
 ja:{mascot:"ちきゅうちゃん",close:"閉じる",
 levels:[["小学校の島","1〜5年生 · 地図、大陸、気候、世界の地域"],["中学校の島","6〜8年生 · 座標、プレート、人口、貿易"],["高校の島","9〜12年生 · AP人文地理、GIS、グローバル化"]],
 cont:["北アメリカ","南アメリカ","ヨーロッパ","アフリカ","アジア","オセアニア","大西洋","太平洋","インド洋"],
-road:{intro:"内容はアメリカの地理のC3フレームワーク（College, Career & Civic Life）に沿い、高校ではAP人文地理の発展を含みます。全36レッスン：各レッスンは「まなぶ」カード4枚 → インタラクティブな「たんけん」 → 「おぼえる・りかい・おうよう」の練習です。",heads:["C3テーマ","カバー内容","学年",""],done:"✓ あり",list:"36レッスン一覧",
+road:{intro:"内容はアメリカの地理のC3フレームワーク（College, Career & Civic Life）に沿い、高校ではAP人文地理の発展を含みます。全36レッスン：各レッスンは「まなぶ」カード4枚 → インタラクティブな「たんけん」 → 「おぼえる・りかい・おうよう」の練習です。 各レッスンには、レッスン内と下のリストに主要なC3指標コード（D2.Geo…）を表示しています。",heads:["C3テーマ","カバー内容","学年",""],done:"✓ あり",list:"36レッスン一覧",
 rows:[["空間的思考","地図、方位、座標、縮尺、投影、GISとリモートセンシング","小学校 → 高校"],["場所と地域","大陸、海洋、世界の地域、形式的・機能的・知覚的地域","小学校 → 高校"],["自然システム","地形、川と海、気候、気候帯、海流、プレートテクトニクス","小学校 → 中学校"],["人間システム","人口、都市化、文化、農業、工業、貿易、政治地理","中学校 → 高校"],["環境と社会","資源、エネルギー、自然災害、気候変動、持続可能な開発","中学校 → 高校"],["地理の応用","地図の読み方、位置の特定、空間分析、GISによる意思決定","全学年"],["AP人文地理の発展","人口転換、文化拡散、チューネン、ウェーバー、クリスタラー、HDI","高校"]]},
 result:["すばらしい！3問とも正解。次のレッスンが開いたよ！","よくできました！3問中2問正解。次のレッスンが開いたよ！","クリア！もう一度学ぶと星が増えるよ。"],
 units:[
@@ -2226,7 +2230,7 @@ units:[
 ko:{mascot:"지구 친구",close:"닫기",
 levels:[["초등학교 섬","1–5학년 · 지도, 대륙, 기후, 세계 지역"],["중학교 섬","6–8학년 · 좌표, 판 구조, 인구, 무역"],["고등학교 섬","9–12학년 · AP 인문지리, GIS, 세계화"]],
 cont:["북아메리카","남아메리카","유럽","아프리카","아시아","오세아니아","대서양","태평양","인도양"],
-road:{intro:"내용은 미국의 지리 C3 프레임워크(대학·직업·시민 생활)를 따르며, 고등학교에서는 AP 인문지리 확장을 포함합니다. 총 36개 수업: 각 수업은 배우기 카드 4장 → 인터랙티브 탐험 → 기억–이해–적용 연습으로 이루어져 있습니다.",heads:["C3 주제","포함된 내용","학년",""],done:"✓ 포함",list:"36개 수업 목록",
+road:{intro:"내용은 미국의 지리 C3 프레임워크(대학·직업·시민 생활)를 따르며, 고등학교에서는 AP 인문지리 확장을 포함합니다. 총 36개 수업: 각 수업은 배우기 카드 4장 → 인터랙티브 탐험 → 기억–이해–적용 연습으로 이루어져 있습니다. 각 수업에는 수업 화면과 아래 목록에 주요 C3 지표 코드(D2.Geo…)가 표시됩니다.",heads:["C3 주제","포함된 내용","학년",""],done:"✓ 포함",list:"36개 수업 목록",
 rows:[["공간적 사고","지도, 방향, 좌표, 축척, 투영, GIS와 원격탐사","초등학교 → 고등학교"],["장소와 지역","대륙, 해양, 세계 지역, 형식적/기능적/지각적 지역","초등학교 → 고등학교"],["자연 시스템","지형, 강과 바다, 기후, 기후대, 해류, 판 구조","초등학교 → 중학교"],["인간 시스템","인구, 도시화, 문화, 농업, 공업, 무역, 정치지리","중학교 → 고등학교"],["환경과 사회","자원, 에너지, 자연재해, 기후변화, 지속가능한 발전","중학교 → 고등학교"],["지리 응용","지도 읽기, 위치 찾기, 공간 분석, GIS 의사결정","전 학년"],["AP 인문지리 확장","인구 변천, 문화 확산, 튀넨, 베버, 크리스탈러, HDI","고등학교"]]},
 result:["훌륭해요! 3문제를 모두 맞혔어요. 다음 수업이 열렸어요!","잘했어요! 3문제 중 2문제를 맞혔어요. 다음 수업이 열렸어요!","완료했어요! 다시 배우면 별을 더 받을 수 있어요."],
 units:[
@@ -2450,7 +2454,7 @@ units:[
 es:{mascot:"Globito",close:"Cerrar",
 levels:[["Isla de Primaria","Grados 1–5 · Mapas, continentes, clima, regiones del mundo"],["Isla de Secundaria","Grados 6–8 · Coordenadas, placas tectónicas, población, comercio"],["Isla de Bachillerato","Grados 9–12 · AP Human Geography, SIG, globalización"]],
 cont:["América del Norte","América del Sur","Europa","África","Asia","Oceanía","Océano Atlántico","Océano Pacífico","Océano Índico"],
-road:{intro:"El contenido sigue el marco C3 (College, Career & Civic Life) de EE. UU. para geografía, con una extensión de AP Human Geography en bachillerato. Hay 36 lecciones en total: cada una tiene 4 tarjetas de Aprender → una actividad interactiva de Explorar → práctica de Recordar–Comprender–Aplicar.",heads:["Tema C3","Contenido cubierto","Nivel",""],done:"✓ Cubierto",list:"Las 36 lecciones",
+road:{intro:"El contenido sigue el marco C3 (College, Career & Civic Life) de EE. UU. para geografía, con una extensión de AP Human Geography en bachillerato. Hay 36 lecciones en total: cada una tiene 4 tarjetas de Aprender → una actividad interactiva de Explorar → práctica de Recordar–Comprender–Aplicar. Cada lección muestra su indicador C3 principal (D2.Geo…) en la lección y en la lista siguiente.",heads:["Tema C3","Contenido cubierto","Nivel",""],done:"✓ Cubierto",list:"Las 36 lecciones",
 rows:[["Pensamiento espacial","Mapas, direcciones, coordenadas, escala, proyecciones, SIG y teledetección","Primaria → Bachillerato"],["Lugares y regiones","Continentes, océanos, regiones del mundo, regiones formales/funcionales/perceptuales","Primaria → Bachillerato"],["Sistemas físicos","Relieve, ríos y mares, clima, zonas climáticas, corrientes oceánicas, placas tectónicas","Primaria → Secundaria"],["Sistemas humanos","Población, urbanización, cultura, agricultura, industria, comercio, geografía política","Secundaria → Bachillerato"],["Medio ambiente y sociedad","Recursos, energía, peligros naturales, cambio climático, desarrollo sostenible","Secundaria → Bachillerato"],["Aplicación geográfica","Leer mapas, localizar lugares, análisis espacial, decisiones con SIG","Todos los niveles"],["Extensión AP Human Geography","Transición demográfica, difusión cultural, von Thünen, Weber, Christaller, IDH","Bachillerato"]]},
 result:["¡Excelente! Respondiste bien las 3 preguntas. ¡La siguiente lección está desbloqueada!","¡Muy bien! 2 de 3 correctas. ¡La siguiente lección está desbloqueada!","¡Terminaste! Repasa la lección para ganar más estrellas."],
 units:[
@@ -2674,7 +2678,7 @@ units:[
 fr:{mascot:"Petit Globe",close:"Fermer",
 levels:[["Île de l'École primaire","Classes 1–5 · Cartes, continents, climat, régions du monde"],["Île du Collège","Classes 6–8 · Coordonnées, plaques tectoniques, population, commerce"],["Île du Lycée","Classes 9–12 · AP Human Geography, SIG, mondialisation"]],
 cont:["Amérique du Nord","Amérique du Sud","Europe","Afrique","Asie","Océanie","Océan Atlantique","Océan Pacifique","Océan Indien"],
-road:{intro:"Le contenu suit le cadre C3 (College, Career & Civic Life) des États-Unis pour la géographie, avec une extension AP Human Geography au lycée. Il y a 36 leçons au total : chacune comprend 4 cartes Apprendre → une activité Explorer interactive → des exercices Mémoriser–Comprendre–Appliquer.",heads:["Thème C3","Contenu couvert","Niveau",""],done:"✓ Couvert",list:"Les 36 leçons",
+road:{intro:"Le contenu suit le cadre C3 (College, Career & Civic Life) des États-Unis pour la géographie, avec une extension AP Human Geography au lycée. Il y a 36 leçons au total : chacune comprend 4 cartes Apprendre → une activité Explorer interactive → des exercices Mémoriser–Comprendre–Appliquer. Chaque leçon affiche son indicateur C3 principal (D2.Geo…) dans la leçon et dans la liste ci-dessous.",heads:["Thème C3","Contenu couvert","Niveau",""],done:"✓ Couvert",list:"Les 36 leçons",
 rows:[["Pensée spatiale","Cartes, directions, coordonnées, échelle, projections, SIG et télédétection","Primaire → Lycée"],["Lieux et régions","Continents, océans, régions du monde, régions formelles/fonctionnelles/perceptuelles","Primaire → Lycée"],["Systèmes physiques","Relief, fleuves et mers, climat, zones climatiques, courants océaniques, plaques tectoniques","Primaire → Collège"],["Systèmes humains","Population, urbanisation, culture, agriculture, industrie, commerce, géographie politique","Collège → Lycée"],["Environnement et société","Ressources, énergie, risques naturels, changement climatique, développement durable","Collège → Lycée"],["Application géographique","Lire des cartes, localiser des lieux, analyse spatiale, décisions avec SIG","Tous niveaux"],["Extension AP Human Geography","Transition démographique, diffusion culturelle, von Thünen, Weber, Christaller, IDH","Lycée"]]},
 result:["Excellent ! Tu as répondu juste aux 3 questions. La leçon suivante est débloquée !","Très bien ! 2 bonnes réponses sur 3. La leçon suivante est débloquée !","Terminé ! Revois la leçon pour gagner plus d'étoiles."],
 units:[
@@ -2898,7 +2902,7 @@ units:[
 ru:{mascot:"Глобус",close:"Закрыть",
 levels:[["Остров начальной школы","1–5 классы · Карты, материки, климат, регионы мира"],["Остров средней школы","6–8 классы · Координаты, тектонические плиты, население, торговля"],["Остров старшей школы","9–12 классы · AP Human Geography, ГИС, глобализация"]],
 cont:["Северная Америка","Южная Америка","Европа","Африка","Азия","Океания","Атлантический океан","Тихий океан","Индийский океан"],
-road:{intro:"Содержание следует американской рамке C3 (College, Career & Civic Life) для географии, с расширением AP Human Geography в старшей школе. Всего 36 уроков: каждый состоит из 4 карточек «Учиться» → интерактивного «Исследовать» → практики «Запомнить–Понять–Применить».",heads:["Тема C3","Охваченное содержание","Уровень",""],done:"✓ Охвачено",list:"36 уроков",
+road:{intro:"Содержание следует американской рамке C3 (College, Career & Civic Life) для географии, с расширением AP Human Geography в старшей школе. Всего 36 уроков: каждый состоит из 4 карточек «Учиться» → интерактивного «Исследовать» → практики «Запомнить–Понять–Применить». В каждом уроке и в списке ниже указан его основной индикатор C3 (D2.Geo…).",heads:["Тема C3","Охваченное содержание","Уровень",""],done:"✓ Охвачено",list:"36 уроков",
 rows:[["Пространственное мышление","Карты, направления, координаты, масштаб, проекции, ГИС и дистанционное зондирование","Начальная → Старшая"],["Места и регионы","Материки, океаны, регионы мира, формальные/функциональные/перцептуальные регионы","Начальная → Старшая"],["Природные системы","Рельеф, реки и моря, климат, климатические зоны, океанические течения, тектонические плиты","Начальная → Средняя"],["Человеческие системы","Население, урбанизация, культура, сельское хозяйство, промышленность, торговля, политическая география","Средняя → Старшая"],["Окружающая среда и общество","Ресурсы, энергия, природные опасности, изменение климата, устойчивое развитие","Средняя → Старшая"],["Географическое применение","Чтение карт, определение мест, пространственный анализ, решения с ГИС","Все уровни"],["Расширение AP Human Geography","Демографический переход, культурная диффузия, фон Тюнен, Вебер, Кристаллер, ИЧР","Старшая школа"]]},
 result:["Отлично! Ты правильно ответил на все 3 вопроса. Следующий урок открыт!","Хорошо! 2 из 3 правильно. Следующий урок открыт!","Готово! Повтори урок, чтобы получить больше звёзд."],
 units:[
@@ -4420,8 +4424,9 @@ function renderHome(){
    +'<div class="prog"><i style="width:'+Math.round(done/list.length*100)+'%"></i></div>'
    +'<div class="meta"><span>'+done+'/'+list.length+' '+S().lessons+'</span><span>⭐ '+st+'/'+(list.length*3)+'</span></div></button>';
  });
- h+='</div><div class="actions" style="grid-template-columns:1fr">'
-  +'<button class="bigbtn" onclick="openLesson('+nu+')"><span>▶️ '+S().cont+'<small>'+esc(unitTitle(nu))+'</small></span></button></div>'
+ h+='</div><div class="actions">'
+  +'<button class="bigbtn" onclick="openLesson('+nu+')"><span>▶️ '+S().cont+'<small>'+esc(unitTitle(nu))+'</small></span></button>'
+  +'<button class="bigbtn alt" onclick="openRoadmap()"><span>🧭 '+esc(S().road)+'<small>'+esc(S().roadSub)+'</small></span></button></div>'
   +wondersEntryHTML();
  app.innerHTML=h;
 }
@@ -4634,7 +4639,7 @@ function renderLesson(){
  var v=state.view,u=UNITS[v.unit],lu=LU(v.unit),step=v.step;
  var h=headerHTML()+'<div class="backrow"><button class="backbtn" onclick="openLevel('+u.lv+')">← '+S().back+'</button><h2>'+esc(unitTitle(v.unit))+'</h2></div>';
  h+='<div class="lesson"><div class="stage step'+step+'">'+stepsHTML(Math.min(step,7))
-  +'<span class="chip">'+esc(lu.th)+' · '+phaseLabel(step)+'</span>';
+  +'<div class="chiprow"><span class="chip">'+esc(lu.th)+' · '+phaseLabel(step)+'</span>'+c3ChipHTML(v.unit)+'</div>';
  if(step<4){
   var f=lu.facts[step];
   h+=sceneArt(v.unit)
@@ -4666,7 +4671,7 @@ function renderLesson(){
  }
  h+='</div>';
  /* side panel on wide screens */
- h+='<div class="stage sidepanel" style="min-height:0"><span class="chip">'+levelName(u.lv)+'</span>'
+ h+='<div class="stage sidepanel" style="min-height:0"><div class="chiprow"><span class="chip">'+levelName(u.lv)+'</span>'+c3ChipHTML(v.unit)+'</div>'
   +'<h2>'+esc(unitTitle(v.unit))+'</h2>'+sceneArt(v.unit,true)
   +'<div class="fact">'+lu.facts.map(function(f){return "• "+esc(f);}).join("<br>")+'</div>'
   +'<div class="cardfoot"><button class="speakbtn" onclick="speakAll()">🔊 '+S().listen+'</button></div></div>';
@@ -4784,6 +4789,59 @@ function buildExplore(u){
 function openSheet(html){document.getElementById("sheet").innerHTML=html;document.getElementById("overlay").classList.add("show");}
 function closeSheet(){document.getElementById("overlay").classList.remove("show");}
 document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeSheet();});
+/* ================= C3 Framework alignment (internal table) =================
+   Primary indicator per lesson, D2.Geo (Dimension 2, Geography) from the
+   C3 Framework (NCSS, 2013; June 2017 revision, pp. 40-44). One primary
+   code per lesson, chosen for the lesson's actual facts/explore/quiz;
+   secondary links are noted where a lesson genuinely spans two.
+   Grade bands follow the islands: Elementary (grades 1-5) splits into
+   K-2 for the seven foundation lessons and 3-5 for the five world-region
+   lessons; Middle = 6-8; High/AP = 9-12. AP-extension content (e.g.
+   von Thunen, Weber) goes beyond C3; its code is the nearest C3
+   alignment, not a claim that C3 requires that model.
+   Categories: 1-3 Geographic Representations · 4-6 Human-Environment
+   Interaction · 7-9 Human Population · 10-12 Global Interconnections.
+   #  Lesson (vi)                              Code           Why this code
+   0  Ban do va phuong huong                   D2.Geo.2.K-2   use maps/symbols/north arrow to describe places
+   1  Luc dia va dai duong                     D2.Geo.3.K-2   globe/map identifies continents and oceans of places
+   2  Trai Dat quay: ngay va dem               D2.Geo.4.K-2   sunlight/day-night as environmental characteristic shaping life
+   3  Dia hinh: nui, doi, dong bang            D2.Geo.6.K-2   identify environmental characteristics (landforms) of places
+   4  Song, ho va bien                         D2.Geo.6.K-2   identify water features; 2nd: 9.K-2 settlements by rivers/deltas
+   5  Thoi tiet va khi hau                     D2.Geo.4.K-2   weather/climate affect lives in a place or region
+   6  Bon mua trong nam                        D2.Geo.4.K-2   seasonal climate characteristics by hemisphere/equator
+   7  Chau A                                   D2.Geo.10.3-5  why environmental characteristics vary across a world region
+   8  Chau Au                                  D2.Geo.7.3-5   movement of people/goods/ideas (EU, euro, Danube); 2nd: 10.3-5
+   9  Chau Phi                                 D2.Geo.10.3-5  Sahara/Nile/savanna: regional environmental variation
+   10 Chau My                                  D2.Geo.10.3-5  Amazon/Andes regional variation; 2nd: 7.3-5 Panama Canal movement
+   11 Chau Dai Duong va Nam Cuc                D2.Geo.6.3-5   environment influences population distribution (empty Antarctica)
+   12 Toa do: kinh do va vi do                 D2.Geo.1.6-8   represent location/spatial patterns on maps (grid, time zones)
+   13 Doc ban do: ti le, ky hieu, phep chieu   D2.Geo.3.6-8   mapping techniques: scale, legend, projection, contour lines
+   14 Kien tao mang: nui lua va dong dat       D2.Geo.2.6-8   location vs changing environmental characteristics (Ring of Fire)
+   15 Doi khi hau, gio va mua                  D2.Geo.10.6-8  how environmental characteristics vary among world regions
+   16 Dong bien va chu trinh nuoc              D2.Geo.2.6-8   location vs environmental characteristics (Gulf Stream, El Nino)
+   17 Dan so va phan bo dan cu                 D2.Geo.8.6-8   human-environment relations shape settlement patterns/density
+   18 Do thi hoa va cac sieu do thi            D2.Geo.12.6-8  population-distribution change affects land use (megacities)
+   19 Van hoa, ngon ngu va ton giao            D2.Geo.6.6-8   human characteristics connected to identities/cultures; 2nd: 7.6-8
+   20 Nong nghiep va luong thuc               D2.Geo.11.6-8  environment + production shape world trade (coffee/cocoa)
+   21 Tai nguyen va nang luong                D2.Geo.4.6-8   economic decisions influence environments and daily lives
+   22 Thuong mai toan cau                      D2.Geo.11.6-8  production/environment relationship in world-trade patterns
+   23 Moi truong va thien tai                  D2.Geo.9.6-8   long-term human-induced environmental change (deforestation, plastic)
+   24 Tu duy khong gian, GIS va vien tham      D2.Geo.1.9-12  geospatial tech creates maps of spatial patterns; 2nd: 3.9-12 scale
+   25 Dan so hoc: thap tuoi, chuyen doi        D2.Geo.7.9-12  population composition/distribution change over time
+   26 Di cu: luc day va luc hut                D2.Geo.7.9-12  migration patterns and population distribution
+   27 Khuech tan van hoa va canh quan          D2.Geo.7.9-12  spatial diffusion of cultural practices
+   28 Ngon ngu va ton giao the gioi            D2.Geo.7.9-12  diffusion of languages/religions from hearths; 2nd: 5.9-12 policy
+   29 Dia ly chinh tri: quoc gia, bien gioi    D2.Geo.2.9-12  location vs political/cultural/economic dynamics
+   30 Nong nghiep hien dai, an ninh luong thuc D2.Geo.10.9-12 environmental/cultural change shapes land use (von Thunen rings)
+   31 Cong nghiep, chuoi cung ung va Weber     D2.Geo.8.9-12  economic activities shape spatial patterns (location, clusters)
+   32 Mo hinh do thi va quy hoach              D2.Geo.8.9-12  spatial patterns within/among urban regions (Burgess/Hoyt/Christaller)
+   33 Phat trien va bat binh dang toan cau     D2.Geo.5.9-12  political/economic decisions shape places (HDI, Rostow, inequality)
+   34 Bien doi khi hau, phat trien ben vung    D2.Geo.9.9-12  long-term climate change: settlement, resources, land use
+   35 Cac vung the gioi va toan cau hoa        D2.Geo.11.9-12 economic globalization, conflict and cooperation
+*/
+var UNIT_C3=["D2.Geo.2.K-2","D2.Geo.3.K-2","D2.Geo.4.K-2","D2.Geo.6.K-2","D2.Geo.6.K-2","D2.Geo.4.K-2","D2.Geo.4.K-2","D2.Geo.10.3-5","D2.Geo.7.3-5","D2.Geo.10.3-5","D2.Geo.10.3-5","D2.Geo.6.3-5","D2.Geo.1.6-8","D2.Geo.3.6-8","D2.Geo.2.6-8","D2.Geo.10.6-8","D2.Geo.2.6-8","D2.Geo.8.6-8","D2.Geo.12.6-8","D2.Geo.6.6-8","D2.Geo.11.6-8","D2.Geo.4.6-8","D2.Geo.11.6-8","D2.Geo.9.6-8","D2.Geo.1.9-12","D2.Geo.7.9-12","D2.Geo.7.9-12","D2.Geo.7.9-12","D2.Geo.7.9-12","D2.Geo.2.9-12","D2.Geo.10.9-12","D2.Geo.8.9-12","D2.Geo.8.9-12","D2.Geo.5.9-12","D2.Geo.9.9-12","D2.Geo.11.9-12"];
+function c3Category(code){var n=parseInt(code.split(".")[2],10);return n<=3?"Geographic Representations":n<=6?"Human-Environment Interaction":n<=9?"Human Population":"Global Interconnections";}
+function c3ChipHTML(i){var c=UNIT_C3[i];return c?'<span class="chip c3" title="C3 Framework · '+c3Category(c)+'">C3 · '+c+'</span>':"";}
 var C3_ROWS=[
 ["Tư duy không gian","Bản đồ, phương hướng, tọa độ, tỉ lệ, phép chiếu, GIS và viễn thám","Tiểu học → THPT"],
 ["Địa điểm và vùng","Lục địa, đại dương, các châu và vùng thế giới, vùng chính thức/chức năng/nhận thức","Tiểu học → THPT"],
@@ -4795,16 +4853,17 @@ var C3_ROWS=[
 ];
 function openRoadmap(){
  var d=loc();
- var intro=d?d.road.intro:"Nội dung bám khung <b>C3 Framework</b> (College, Career &amp; Civic Life) của Mỹ cho môn địa lý, cộng phần mở rộng <b>AP Human Geography</b> ở cấp THPT. Tổng cộng <b>36 bài</b>: mỗi bài gồm Học 4 thẻ → Khám phá tương tác → Bài tập Nhớ–Hiểu–Vận dụng.";
- var heads=d?d.road.heads:["Chủ đề C3","Nội dung đã có","Cấp",""];
- var rows=d?d.road.rows:C3_ROWS;
+ var road=(d&&d.road)?d.road:(state.lang==="vi"?null:I18N.en.road);
+ var intro=road?road.intro:"Nội dung bám khung <b>C3 Framework</b> (College, Career &amp; Civic Life) của Mỹ cho môn địa lý, cộng phần mở rộng <b>AP Human Geography</b> ở cấp THPT. Tổng cộng <b>36 bài</b>: mỗi bài gồm Học 4 thẻ → Khám phá tương tác → Bài tập Nhớ–Hiểu–Vận dụng. Mỗi bài được gắn mã chỉ báo C3 chính (D2.Geo…) ngay trong bài và trong danh sách dưới đây.";
+ var heads=road?road.heads:["Chủ đề C3","Nội dung đã có","Cấp",""];
+ var rows=road?road.rows:C3_ROWS;
  var h='<button class="closebtn" onclick="closeSheet()" aria-label="'+esc(tx("close","Đóng"))+'">✕</button><h2>🧭 '+esc(S().title)+' · '+esc(S().road)+'</h2>'
  +'<p>'+intro+'</p>'
  +'<table class="cov"><tr><th>'+esc(heads[0])+'</th><th>'+esc(heads[1])+'</th><th>'+esc(heads[2])+'</th><th></th></tr>';
- rows.forEach(function(r){h+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="done-tag">'+esc(d?d.road.done:"✓ Đã có")+'</td></tr>';});
- h+='</table><h3>'+esc(d?d.road.list:"Danh sách 36 bài")+'</h3>';
+ rows.forEach(function(r){h+='<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="done-tag">'+esc(road?road.done:"✓ Đã có")+'</td></tr>';});
+ h+='</table><h3>'+esc(road?road.list:"Danh sách 36 bài")+'</h3>';
  LEVELS.forEach(function(L,lv){
-  h+='<p><b>'+levelName(lv)+'</b> — '+levelUnits(lv).map(function(i){return esc(unitTitle(i));}).join(" · ")+'</p>';
+  h+='<p><b>'+levelName(lv)+'</b> — '+levelUnits(lv).map(function(i){return esc(unitTitle(i))+'<span class="c3tag" title="C3 Framework · '+c3Category(UNIT_C3[i])+'">'+UNIT_C3[i]+'</span>';}).join(" · ")+'</p>';
  });
  openSheet(h);
 }
