@@ -1482,6 +1482,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
   .ex-body:has(.exam-confirm) .qgrid{display:none}
 }
 </style>
+
+<style id="razer-edge-fix">
+/* Razer Edge / tall narrow portrait + large system font: frame fits the
+   visible (small) viewport, header + bottom nav always on screen, middle
+   content scrolls internally instead of clipping. */
+@media (max-width:599px) and (orientation:portrait){
+html,body{height:100%}
+body{align-items:stretch!important;justify-content:flex-start!important}
+.phone{width:100vw!important;height:100svh!important;max-height:100svh;border:none!important;border-radius:0!important;box-shadow:none!important}
+.topbar,.portalbar,#portalbar,.progress{flex:0 0 auto;position:relative;z-index:30}
+.topbar{padding-top:calc(8px + env(safe-area-inset-top,0px))!important}
+.portalbar,#portalbar{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+.bottom-nav,.bottomnav,#bottomnav{flex:0 0 auto;position:relative;z-index:70}
+main,#app,.deck,.view{min-height:0}
+#app{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.scroll,.lesson-body,.ex-body,.play-body,.stage{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lesson-visual{min-height:110px}
+.lesson-text{max-height:46svh;overflow-y:auto}
+.sheet-wrap,.overlay{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-sizing:border-box}
+.sheet{max-height:100%!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+}
+</style>
 </head>
 <body>
 <button class="side-arrow" id="sidePrev" aria-label="←"></button>
@@ -4269,7 +4291,8 @@ window.addEventListener("resize",function(){
 });
 function openExp(i){
   idx=Math.max(0,Math.min(EXPS.length-1,i));
-  view="card";mode="cover";lessonIdx=0;
+  delete exState[EXPS[idx].id]; /* fresh attempt: reshuffle exercise options */
+  view="card";mode="lesson";lessonIdx=0;
   renderChrome();renderCard();
 }
 function showMap(){
@@ -4291,8 +4314,8 @@ function stepsHTML(active){
   var steps=[["lesson","📖",T4("learn")],["play","🧪",T3("exps")],["exercise","✏️",T4("exercise")]];
   return "<div class='step-bar'>"+steps.map(function(s){
     var mark=(s[0]==="exercise"&&stars[cur().id])?" ★":"";
-    return "<button class='step-btn"+(s[0]===active?" on":"")+"' data-stepmode='"+s[0]+"' "+(locked?"disabled":"")+">"+
-      "<span class='s-ico'>"+s[1]+"</span>"+s[2]+mark+"</button>";
+    return "<span class='step-btn"+(s[0]===active?" on":"")+"' aria-current='"+(s[0]===active?"step":"false")+"'>"+
+      "<span class='s-ico'>"+s[1]+"</span>"+s[2]+mark+"</span>";
   }).join("")+"</div>";
 }
 function wireSteps(){
@@ -4520,6 +4543,18 @@ function optText(o){
   if(o.t)return Array.isArray(o.t)?Tx(o.t):o.t;
   return Tx(o);
 }
+/* Shuffle answer options each attempt so the correct answer is not
+   stuck in the first position. Order-sensitive sets (true/false,
+   yes/no, "all/none of the above") keep their original order. */
+function laOptPerm(n,texts){
+  var id=[];for(var i=0;i<n;i++)id.push(i);
+  var joined=(texts||[]).join(" | ");
+  if(n<3)return id;
+  if(/all of the above|none of the above|tất cả các đáp án trên|không đáp án nào ở trên/i.test(joined))return id;
+  var a=id.slice();
+  for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}
+  return a;
+}
 function exerciseHTML(e){
   var st=exSt(e),qs=exQuestions(e);
   var head="<article class='card' id='card'>"+
@@ -4567,13 +4602,15 @@ function exerciseHTML(e){
       }).join("");
   }else{
     var pick2=st.picks[st.q];
-    body="<div class='ex-opts'>"+q.opts.map(function(o,i){
+    if(!st.perms)st.perms={};
+    if(!st.perms[st.q])st.perms[st.q]=laOptPerm(q.opts.length,q.opts.map(function(o){return optText(o);}));
+    body="<div class='ex-opts'>"+st.perms[st.q].map(function(i,pos){var o=q.opts[i];
       var cls="ex-opt";
       if(pick2!==undefined){
         if(i===q.a&&pick2===q.a)cls+=" right";
         else if(i===pick2)cls+=" wrong";
       }
-      return "<button class='"+cls+"' data-exopt='"+i+"'><span class='letter'>"+"ABC"[i]+"</span>"+optText(o)+"</button>";
+      return "<button class='"+cls+"' data-exopt='"+i+"'><span class='letter'>"+"ABCD"[pos]+"</span>"+optText(o)+"</button>";
     }).join("")+"</div>";
   }
   var doneQ=!!st.done[st.q];
@@ -4625,7 +4662,7 @@ function wireCard(e,s){
     else speak(mode==="cover"?T3("speech"+e.level):Tx(e.d));
   };
   if(mode==="lesson"){
-    $("backBtn").onclick=function(){mode="cover";renderCard();};
+    $("backBtn").onclick=function(){showMap();};
     $("helpBtn").onclick=openInfo;
     $("lessonPrev").onclick=function(){lessonIdx--;renderCard();};
     $("lessonNext").onclick=function(){
@@ -4634,7 +4671,7 @@ function wireCard(e,s){
     };
   }else if(mode==="exercise"){
     var st=exSt(e),qs=exQuestions(e),q=qs[st.q];
-    $("backBtn").onclick=function(){mode="cover";renderCard();};
+    $("backBtn").onclick=function(){showMap();};
     $("helpBtn").onclick=openInfo;
     if(st.q>=qs.length){
       var nt=nextTarget();
@@ -4708,7 +4745,7 @@ function wireCard(e,s){
     Array.prototype.forEach.call(document.querySelectorAll("[data-btn]"),function(b){
       b.onclick=function(){s[b.getAttribute("data-btn")]++;updateStage();};
     });
-    $("backBtn").onclick=function(){mode="cover";renderCard();};
+    $("backBtn").onclick=function(){showMap();};
     $("resetBtn").onclick=function(){
       expState[e.id]=JSON.parse(JSON.stringify(e.init));
       renderCard();
@@ -4748,9 +4785,9 @@ function updateStage(){
 function goTo(i){
   i=Math.max(0,Math.min(EXPS.length-1,i));
   view="card";
-  if(i===idx){mode="cover";renderChrome();renderCard();return;}
+  if(i===idx){mode="lesson";renderChrome();renderCard();return;}
   var dir=i>idx?1:-1;
-  idx=i;mode="cover";lessonIdx=0;
+  idx=i;delete exState[EXPS[idx].id];mode="lesson";lessonIdx=0;
   renderChrome();renderCard(dir);
 }
 function attachSwipe(card){
@@ -8513,5 +8550,312 @@ renderChrome();
 renderCard();
 initFirebase();
 </script>
+<!-- LA_PAYWALL_BEGIN chemistry -->
+<script>window.LA_PAYWALL_SUBJECT="chemistry";</script>
+<script>
+/* Learning Adventure paywall (injected by tools/inject_paywall.py).
+   Model (2026-12-14): free download; per subject the first 3 lessons of
+   each level (Elementary/Middle/High) and the first fixed test set of
+   each level are free; random test mode is part of the locked content.
+   One-time Play Billing product "full_unlock" (0.99 USD) opens
+   everything. On the web/PWA the same locks apply but purchase happens
+   in the Android app (no web payment).
+   Entitlement: native bridge window.AndroidBilling (purchase/restore/
+   getState) + callbacks window.onBillingState(json)/onBillingError(msg).
+   Cached in localStorage so locks render correctly offline; the native
+   side re-verifies against Play on every launch and pushes corrections. */
+(function () {
+  "use strict";
+  var SUBJECT = window.LA_PAYWALL_SUBJECT || "portal";
+  var LS_UNLOCKED = "learning-adventure-unlocked";
+  var LS_PRICE = "learning-adventure-unlock-price";
+  var FREE_LESSONS = 3;
+
+  var STR = {
+    en: { title: "Unlock the full adventure!", body: "The first 3 lessons of every level in all 6 subjects are free. Unlock once to open all 273 lessons and every test set — no ads, no subscription.", buy: "Unlock everything", restore: "Restore purchase", later: "Maybe later", web: "Buy in the Android app", webNote: "Purchases are made in the Learning Adventure Android app on Google Play. This web version cannot take payment.", err: "Purchase could not be completed. Please try again.", unlocked: "Full version unlocked. Happy learning!", free: "Free trial lessons are open — tap a lesson without a lock." },
+    vi: { title: "Mở khóa toàn bộ chuyến phiêu lưu!", body: "3 bài đầu của mỗi cấp ở cả 6 môn đều miễn phí. Mở khóa một lần để học đủ 273 bài và mọi đề kiểm tra — không quảng cáo, không thuê bao.", buy: "Mở khóa toàn bộ", restore: "Khôi phục giao dịch", later: "Để sau", web: "Mua trong app Android", webNote: "Việc mua hàng thực hiện trong app Learning Adventure trên Google Play. Bản web này không thu tiền.", err: "Chưa mua được. Anh/chị thử lại giúp em nhé.", unlocked: "Đã mở khóa bản đầy đủ. Chúc bé học vui!", free: "Các bài học thử miễn phí đang mở — chạm vào bài không có ổ khóa." },
+    zh: { title: "解锁完整冒险！", body: "6 门课每个级别的前 3 节课免费。一次解锁即可打开全部 273 节课和所有测试题——无广告、无订阅。", buy: "解锁全部内容", restore: "恢复购买", later: "以后再说", web: "在安卓应用中购买", webNote: "购买在 Google Play 的 Learning Adventure 安卓应用中完成，此网页版不收款。", err: "购买未完成，请重试。", unlocked: "完整版已解锁，祝学习愉快！", free: "免费试学课程已开放——点击没有锁的课程。" },
+    ja: { title: "すべての冒険を開こう！", body: "6教科とも各レベルの最初の3レッスンは無料です。一度の購入で全273レッスンとすべてのテストが開きます。広告なし、定期購読なし。", buy: "すべてを解除", restore: "購入を復元", later: "あとで", web: "Androidアプリで購入", webNote: "購入はGoogle PlayのLearning Adventure Androidアプリで行います。このWeb版では支払いできません。", err: "購入を完了できませんでした。もう一度お試しください。", unlocked: "完全版が解除されました。楽しく学ぼう！", free: "無料体験レッスンが開いています。鍵のないレッスンをタップしてね。" },
+    ko: { title: "전체 모험을 열어 보세요!", body: "6과목 모두 각 단계의 처음 3개 수업은 무료입니다. 한 번 구매하면 273개 수업과 모든 시험 세트가 열립니다. 광고 없음, 구독 없음.", buy: "전부 잠금 해제", restore: "구매 복원", later: "나중에", web: "안드로이드 앱에서 구매", webNote: "구매는 Google Play의 Learning Adventure 안드로이드 앱에서 합니다. 이 웹 버전은 결제를 받지 않습니다.", err: "구매를 완료하지 못했습니다. 다시 시도해 주세요.", unlocked: "전체 버전이 열렸습니다. 즐겁게 공부하세요!", free: "무료 체험 수업이 열려 있어요. 자물쇠 없는 수업을 눌러 보세요." },
+    es: { title: "¡Desbloquea toda la aventura!", body: "Las primeras 3 lecciones de cada nivel en las 6 materias son gratis. Desbloquea una vez para abrir las 273 lecciones y todos los exámenes: sin anuncios ni suscripción.", buy: "Desbloquear todo", restore: "Restaurar compra", later: "Más tarde", web: "Comprar en la app Android", webNote: "La compra se hace en la app Android de Learning Adventure en Google Play. Esta versión web no cobra.", err: "No se pudo completar la compra. Inténtalo de nuevo.", unlocked: "Versión completa desbloqueada. ¡A aprender!", free: "Las lecciones gratuitas están abiertas: toca una sin candado." },
+    fr: { title: "Débloque toute l'aventure !", body: "Les 3 premières leçons de chaque niveau dans les 6 matières sont gratuites. Un seul achat ouvre les 273 leçons et tous les tests — sans pub, sans abonnement.", buy: "Tout débloquer", restore: "Restaurer l'achat", later: "Plus tard", web: "Acheter dans l'app Android", webNote: "L'achat se fait dans l'app Android Learning Adventure sur Google Play. Cette version web ne prend pas de paiement.", err: "Achat impossible. Réessaie, s'il te plaît.", unlocked: "Version complète débloquée. Bonne découverte !", free: "Les leçons gratuites sont ouvertes : touche-en une sans cadenas." },
+    ru: { title: "Открой всё приключение!", body: "Первые 3 урока каждого уровня по всем 6 предметам бесплатны. Одна покупка открывает все 273 урока и все тесты — без рекламы и подписки.", buy: "Открыть всё", restore: "Восстановить покупку", later: "Позже", web: "Купить в Android-приложении", webNote: "Покупка делается в Android-приложении Learning Adventure в Google Play. Эта веб-версия оплату не принимает.", err: "Покупку не удалось завершить. Попробуй ещё раз.", unlocked: "Полная версия открыта. Приятной учёбы!", free: "Бесплатные уроки открыты — нажми урок без замка." },
+    de: { title: "Schalte das ganze Abenteuer frei!", body: "Die ersten 3 Lektionen jeder Stufe in allen 6 Fächern sind kostenlos. Ein Kauf öffnet alle 273 Lektionen und alle Tests — ohne Werbung, ohne Abo.", buy: "Alles freischalten", restore: "Kauf wiederherstellen", later: "Später", web: "In der Android-App kaufen", webNote: "Der Kauf erfolgt in der Learning-Adventure-Android-App bei Google Play. Diese Webversion nimmt keine Zahlung entgegen.", err: "Kauf konnte nicht abgeschlossen werden. Bitte erneut versuchen.", unlocked: "Vollversion freigeschaltet. Viel Spaß beim Lernen!", free: "Die kostenlosen Lektionen sind offen — tippe auf eine ohne Schloss." },
+    pt: { title: "Desbloqueie toda a aventura!", body: "As 3 primeiras lições de cada nível nas 6 matérias são grátis. Um único pagamento abre as 273 lições e todos os testes — sem anúncios, sem assinatura.", buy: "Desbloquear tudo", restore: "Restaurar compra", later: "Depois", web: "Comprar no app Android", webNote: "A compra é feita no app Android Learning Adventure no Google Play. Esta versão web não recebe pagamento.", err: "Não foi possível concluir a compra. Tente de novo.", unlocked: "Versão completa desbloqueada. Bons estudos!", free: "As lições gratuitas estão abertas — toque em uma sem cadeado." },
+    hi: { title: "पूरा रोमांच खोलो!", body: "6 विषयों में हर स्तर के पहले 3 पाठ मुफ़्त हैं। एक बार खरीदने से सभी 273 पाठ और हर टेस्ट खुल जाता है — बिना विज्ञापन, बिना सदस्यता।", buy: "सब कुछ खोलो", restore: "खरीद बहाल करो", later: "बाद में", web: "Android ऐप में खरीदो", webNote: "खरीद Google Play पर Learning Adventure Android ऐप में होती है। यह वेब संस्करण भुगतान नहीं लेता।", err: "खरीद पूरी नहीं हो सकी। फिर से कोशिश करो।", unlocked: "पूरा संस्करण खुल गया। मज़े से पढ़ो!", free: "मुफ़्त पाठ खुले हैं — बिना ताले वाला पाठ चुनो।" },
+    id: { title: "Buka seluruh petualangan!", body: "3 pelajaran pertama setiap tingkat di 6 mata pelajaran gratis. Sekali beli membuka semua 273 pelajaran dan semua set tes — tanpa iklan, tanpa langganan.", buy: "Buka semuanya", restore: "Pulihkan pembelian", later: "Nanti saja", web: "Beli di aplikasi Android", webNote: "Pembelian dilakukan di aplikasi Android Learning Adventure di Google Play. Versi web ini tidak menerima pembayaran.", err: "Pembelian belum berhasil. Coba lagi ya.", unlocked: "Versi lengkap terbuka. Selamat belajar!", free: "Pelajaran gratis sudah terbuka — ketuk pelajaran tanpa gembok." }
+  };
+
+  function lang() {
+    try {
+      var l = localStorage.getItem("learning-adventure-lang");
+      if (l && STR[l]) return l;
+    } catch (e) {}
+    return "en";
+  }
+  function t() { return STR[lang()] || STR.en; }
+  function isUnlocked() {
+    try { return localStorage.getItem(LS_UNLOCKED) === "1"; } catch (e) { return false; }
+  }
+  function price() {
+    try { return localStorage.getItem(LS_PRICE) || "$0.99"; } catch (e) { return "$0.99"; }
+  }
+  function bridge() {
+    var b = window.AndroidBilling;
+    return (b && typeof b.purchase === "function") ? b : null;
+  }
+
+  /* ---------- modal ---------- */
+  var modal = null, errEl = null, noteEl = null;
+  function buildModal() {
+    if (modal) return modal;
+    var style = document.createElement("style");
+    style.textContent =
+      ".la-pw-wrap{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(38,26,12,.55);padding:18px;box-sizing:border-box}" +
+      ".la-pw-wrap.on{display:flex}" +
+      ".la-pw{background:#fffaf0;color:#4a3421;border:3px solid #f0b35e;border-radius:22px;max-width:420px;width:100%;padding:24px 22px 18px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.35);font-family:inherit;box-sizing:border-box}" +
+      ".la-pw .la-pw-ico{font-size:44px;line-height:1}" +
+      ".la-pw h2{margin:10px 0 8px;font-size:22px;line-height:1.25}" +
+      ".la-pw p{margin:0 0 14px;font-size:15.5px;line-height:1.5}" +
+      ".la-pw .la-pw-buy{display:block;width:100%;border:0;border-radius:999px;padding:14px 18px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(180deg,#ffb03a,#f07f13);box-shadow:0 4px 0 #c25e00;cursor:pointer;font-family:inherit}" +
+      ".la-pw .la-pw-buy:active{transform:translateY(2px);box-shadow:0 2px 0 #c25e00}" +
+      ".la-pw .la-pw-row{display:flex;gap:10px;margin-top:12px}" +
+      ".la-pw .la-pw-alt{flex:1;border:2px solid #e8cfa5;background:#fff;color:#7a5a33;border-radius:999px;padding:10px 8px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}" +
+      ".la-pw .la-pw-note{display:none;margin:12px 0 0;font-size:13.5px;color:#8a6a42}" +
+      ".la-pw .la-pw-err{display:none;margin:12px 0 0;font-size:13.5px;color:#b3261e;font-weight:700}" +
+      ".la-paylocked{position:relative!important}" +
+      ".la-paylocked::after{content:'🔒';position:absolute;top:-7px;right:-7px;font-size:15px;line-height:1;background:#fff;border:2px solid #f0b35e;border-radius:999px;padding:2px 3px;z-index:3;pointer-events:none}";
+    document.head.appendChild(style);
+    modal = document.createElement("div");
+    modal.className = "la-pw-wrap";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.innerHTML =
+      '<div class="la-pw"><div class="la-pw-ico" aria-hidden="true">🔓⭐</div>' +
+      "<h2></h2><p></p>" +
+      '<button type="button" class="la-pw-buy"></button>' +
+      '<div class="la-pw-row"><button type="button" class="la-pw-alt la-pw-restore"></button>' +
+      '<button type="button" class="la-pw-alt la-pw-later"></button></div>' +
+      '<p class="la-pw-note"></p><p class="la-pw-err"></p></div>';
+    document.body.appendChild(modal);
+    errEl = modal.querySelector(".la-pw-err");
+    noteEl = modal.querySelector(".la-pw-note");
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) hidePaywall();
+    });
+    modal.querySelector(".la-pw-later").addEventListener("click", hidePaywall);
+    modal.querySelector(".la-pw-buy").addEventListener("click", function () {
+      var b = bridge();
+      if (b) { clearMsg(); b.purchase(); }
+      else { noteEl.textContent = t().webNote; noteEl.style.display = "block"; }
+    });
+    modal.querySelector(".la-pw-restore").addEventListener("click", function () {
+      var b = bridge();
+      if (b && typeof b.restore === "function") { clearMsg(); b.restore(); }
+      else { noteEl.textContent = t().webNote; noteEl.style.display = "block"; }
+    });
+    return modal;
+  }
+  function clearMsg() {
+    if (errEl) errEl.style.display = "none";
+    if (noteEl) noteEl.style.display = "none";
+  }
+  function showPaywall() {
+    if (isUnlocked()) return;
+    buildModal();
+    var s = t(), b = bridge();
+    modal.querySelector("h2").textContent = s.title;
+    modal.querySelector("p").textContent = s.body;
+    modal.querySelector(".la-pw-buy").textContent =
+      b ? (s.buy + " · " + price()) : s.web;
+    modal.querySelector(".la-pw-restore").textContent = s.restore;
+    modal.querySelector(".la-pw-later").textContent = s.later;
+    clearMsg();
+    modal.classList.add("on");
+  }
+  function hidePaywall() { if (modal) modal.classList.remove("on"); }
+
+  /* ---------- entitlement from native ---------- */
+  window.onBillingState = function (json) {
+    var st = json;
+    try { if (typeof json === "string") st = JSON.parse(json); } catch (e) { st = null; }
+    if (!st) return;
+    try {
+      localStorage.setItem(LS_UNLOCKED, st.unlocked ? "1" : "0");
+      if (st.price) localStorage.setItem(LS_PRICE, st.price);
+    } catch (e) {}
+    if (st.unlocked) { hidePaywall(); refreshBadges(); }
+    if (window.LA_PAYWALL_ON_STATE) window.LA_PAYWALL_ON_STATE(st);
+  };
+  window.onBillingError = function (msg) {
+    buildModal();
+    if (!modal.classList.contains("on")) showPaywall();
+    errEl.textContent = t().err + (msg ? " (" + msg + ")" : "");
+    errEl.style.display = "block";
+  };
+  function syncFromNative() {
+    var b = bridge();
+    if (b && typeof b.getState === "function") {
+      try { window.onBillingState(b.getState()); } catch (e) {}
+    }
+  }
+
+  /* ---------- lock checks ---------- */
+  function guard(allowed) {
+    if (isUnlocked() || allowed) return true;
+    showPaywall();
+    return false;
+  }
+  function wrap(name, check) {
+    var orig = window[name];
+    if (typeof orig !== "function" || orig.__laWrapped) return;
+    var fn = function () {
+      var allowed = false;
+      try { allowed = !!check.apply(null, arguments); } catch (e) { allowed = false; }
+      if (!guard(allowed)) return undefined;
+      return orig.apply(this, arguments);
+    };
+    fn.__laWrapped = true;
+    window[name] = fn;
+  }
+
+  /* Position (0-based) of a lesson inside its level, per subject data. */
+  function lessonPos(subject, arg) {
+    if (subject === "biology") return window.posInLevel(arg);
+    if (subject === "chemistry") return window.levelIndex(arg);
+    if (subject === "geography") {
+      var u = window.UNITS[arg];
+      return window.levelUnits(u.lv).indexOf(arg);
+    }
+    if (subject === "math") {
+      var m = window.UNITS[arg];
+      return window.levelUnits(m[0]).indexOf(arg);
+    }
+    /* history / physics: arg is the lesson object */
+    return window.byLevel(arg.lv).indexOf(arg);
+  }
+  function lessonFree(subject, arg) {
+    return lessonPos(subject, arg) < FREE_LESSONS;
+  }
+
+  if (SUBJECT === "biology" || SUBJECT === "chemistry") {
+    wrap("openExp", function (i) { return lessonFree(SUBJECT, i); });
+    if (SUBJECT === "chemistry") {
+      wrap("goTo", function (i) { return lessonFree(SUBJECT, i); });
+      wrap("startExam", function (kind, setNo) { return setNo === 1; });
+    } else {
+      wrap("startTest", function (lv, setNo) { return setNo === 1; });
+    }
+  } else if (SUBJECT === "geography") {
+    wrap("tapNode", function (i) { return lessonFree(SUBJECT, i); });
+    wrap("openLesson", function (i) { return lessonFree(SUBJECT, i); });
+    wrap("startTest", function (lv, setNo) { return setNo === 1; });
+  } else if (SUBJECT === "math") {
+    wrap("openUnit", function (i) { return lessonFree(SUBJECT, i); });
+    wrap("startSet", function (grp, setIdx) { return setIdx === 0; });
+    wrap("startExam", function () { return false; }); /* random mode */
+  } else if (SUBJECT === "history" || SUBJECT === "physics") {
+    wrap("startLesson", function (l) { return lessonFree(SUBJECT, l); });
+    if (SUBJECT === "physics") {
+      wrap("startExam", function (lv, setIdx) { return setIdx === 0; });
+    }
+  }
+
+  /* Capture-phase clicks: paywall wins over the sequential-progress lock
+     so tapping any paid lesson/set shows the purchase modal. */
+  document.addEventListener("click", function (ev) {
+    if (isUnlocked()) return;
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    if (el.closest(".la-pw-wrap")) return;
+
+    if (SUBJECT === "history") {
+      var start = el.closest("#examStart");
+      if (start) {
+        var okSet = window.examMode === "sets" && window.examSetNo === 1;
+        if (!okSet) { ev.preventDefault(); ev.stopPropagation(); showPaywall(); }
+        return;
+      }
+    }
+    var node = el.closest("[data-node]");
+    if (node && (SUBJECT === "biology" || SUBJECT === "chemistry")) {
+      var i = +node.getAttribute("data-node");
+      if (!lessonFree(SUBJECT, i)) {
+        ev.preventDefault(); ev.stopPropagation(); showPaywall();
+      }
+      return;
+    }
+    var lnode = el.closest(".node[data-id]");
+    if (lnode && (SUBJECT === "history" || SUBJECT === "physics")) {
+      var l = (window.LESSONS || []).filter(function (x) {
+        return x.id === lnode.dataset.id;
+      })[0];
+      if (l && !lessonFree(SUBJECT, l)) {
+        ev.preventDefault(); ev.stopPropagation(); showPaywall();
+      }
+    }
+  }, true);
+
+  /* ---------- lock badges on lesson nodes / inline test buttons ---------- */
+  function badge(el, locked) {
+    if (!el) return;
+    if (locked && !isUnlocked()) el.classList.add("la-paylocked");
+    else el.classList.remove("la-paylocked");
+  }
+  function refreshBadges() {
+    if (SUBJECT === "portal") return;
+    try {
+      document.querySelectorAll("[data-node]").forEach(function (n) {
+        badge(n, !lessonFree(SUBJECT, +n.getAttribute("data-node")));
+      });
+      document.querySelectorAll(".node[data-id]").forEach(function (n) {
+        var l = (window.LESSONS || []).filter(function (x) {
+          return x.id === n.dataset.id;
+        })[0];
+        if (l) badge(n, !lessonFree(SUBJECT, l));
+      });
+      document.querySelectorAll("[onclick]").forEach(function (n) {
+        var oc = n.getAttribute("onclick") || "";
+        var m;
+        if ((m = oc.match(/^(?:tapNode|openLesson|openUnit)\((\d+)\)/))) {
+          badge(n, !lessonFree(SUBJECT, +m[1]));
+        } else if ((m = oc.match(/^startTest\(\d+,(\d+)\)/))) {
+          badge(n, +m[1] !== 1);
+        } else if ((m = oc.match(/^startSet\(\d+,(\d+)\)/))) {
+          badge(n, +m[1] !== 0);
+        } else if (/^startExam\(\d+\)/.test(oc) && SUBJECT === "math") {
+          badge(n, true);
+        }
+      });
+    } catch (e) {}
+  }
+  var badgeTimer = null;
+  function scheduleBadges() {
+    if (badgeTimer) return;
+    badgeTimer = setTimeout(function () { badgeTimer = null; refreshBadges(); }, 60);
+  }
+  if (window.MutationObserver && document.body) {
+    new MutationObserver(scheduleBadges).observe(document.body, {
+      childList: true, subtree: true
+    });
+  }
+
+  /* Public API (Portal Settings row + tests). */
+  window.LA_PAYWALL = {
+    subject: SUBJECT,
+    freeLessonsPerLevel: FREE_LESSONS,
+    isUnlocked: isUnlocked,
+    price: price,
+    show: showPaywall,
+    strings: function () { return t(); },
+    lessonFree: function (arg) { return lessonFree(SUBJECT, arg); }
+  };
+
+  syncFromNative();
+  scheduleBadges();
+})();
+
+</script>
+<!-- LA_PAYWALL_END -->
 </body>
 </html>
