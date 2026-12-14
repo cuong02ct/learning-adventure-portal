@@ -4358,7 +4358,11 @@ function LU(i){
 function starsOf(i){return state.progress[i]||0;}
 function totalStars(){var n=0;for(var k in state.progress)n+=state.progress[k];return n;}
 function levelUnits(lv){var r=[];UNITS.forEach(function(u,i){if(u.lv===lv)r.push(i);});return r;}
-function isUnlocked(i){return true;} /* Private web build: all lessons open, no paywall/progression lock. */
+function isUnlocked(i){
+ var u=UNITS[i],list=levelUnits(u.lv),pos=list.indexOf(i);
+ if(pos<=0)return true;
+ return starsOf(list[pos-1])>0;
+} /* Private web build: all lessons open, no paywall/progression lock. */
 function nextUnit(){
  for(var lv=0;lv<3;lv++){var list=levelUnits(lv);
   for(var j=0;j<list.length;j++){if(isUnlocked(list[j])&&!starsOf(list[j]))return list[j];}}

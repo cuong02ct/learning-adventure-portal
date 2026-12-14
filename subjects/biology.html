@@ -2530,7 +2530,7 @@ function applySharedLanguage(code){
 }
 function lvUnits(lv){return UNITS.map(function(u,i){return i;}).filter(function(i){return UNITS[i].lv===lv;});}
 function posInLevel(i){return lvUnits(UNITS[i].lv).indexOf(i);}
-function isUnlocked(i){return true;} /* Private web build: all lessons open, no paywall/progression lock. */
+function isUnlocked(i){var p=posInLevel(i);if(p===0)return true;var prev=lvUnits(UNITS[i].lv)[p-1];return !!stars[prev];} /* Private web build: all lessons open, no paywall/progression lock. */
 function starTotal(){return Object.keys(stars).filter(function(k){return stars[k];}).length;}
 function nextTarget(){for(var lv=1;lv<=3;lv++){var us=lvUnits(lv);for(var j=0;j<us.length;j++){if(!stars[us[j]]&&isUnlocked(us[j]))return us[j];}}return UNITS.length-1;}
 function mascotSVG(size){

@@ -878,7 +878,7 @@ function title(l){return l.titles[LI[state.lang]]||l.titles[1]}
 function loc(arr){return arr[LI[state.lang]]||arr[1]||arr[0]}
 function byLevel(lv){return LESSONS.filter(function(l){return l.lv===lv})}
 function stars(l){return state.progress[l.id]||0}
-function unlocked(l){return true;} /* Private web build: all lessons open, no paywall/progression lock. */
+function unlocked(l){var a=byLevel(l.lv),i=a.indexOf(l);return i===0||stars(a[i-1])>0} /* Private web build: all lessons open, no paywall/progression lock. */
 function totalStars(){return Object.keys(state.progress).reduce(function(s,k){return s+state.progress[k]},0)}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}

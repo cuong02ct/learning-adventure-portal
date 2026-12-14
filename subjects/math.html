@@ -1187,7 +1187,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function starsOf(i){return state.progress[i]||0;}
 function totalStars(){var n=0;for(var k in state.progress)n+=state.progress[k];return n;}
 function levelUnits(lv){var r=[];UNITS.forEach(function(u,i){if(u[0]===lv)r.push(i);});return r;}
-function isUnlocked(i){return true;} /* Private web build: all lessons open, no paywall/progression lock. */
+function isUnlocked(i){var list=levelUnits(UNITS[i][0]),pos=list.indexOf(i);return pos<=0||starsOf(list[pos-1])>0;} /* Private web build: all lessons open, no paywall/progression lock. */
 function nextUnit(){for(var lv=0;lv<3;lv++){var list=levelUnits(lv);for(var j=0;j<list.length;j++)if(isUnlocked(list[j])&&!starsOf(list[j]))return list[j];}return 0;}
 function writePortalSummary(lastTitle){
  try{

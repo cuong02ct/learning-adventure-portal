@@ -3015,7 +3015,11 @@ function lvGrades(l){return [T("grades1"),T("grades2"),T("grades3")][l-1];}
 function levelIndex(i){var n=0;for(var j=0;j<i;j++)if(EXPS[j].level===EXPS[i].level)n++;return n;}
 function levelCount(l){var n=0;for(var j=0;j<EXPS.length;j++)if(EXPS[j].level===l)n++;return n;}
 function prevInLevel(i){for(var j=i-1;j>=0;j--)if(EXPS[j].level===EXPS[i].level)return j;return -1;}
-function isUnlocked(i){return true;} /* Private web build: all lessons open, no paywall/progression lock. */
+function isUnlocked(i){
+  if(stars[EXPS[i].id])return true; /* already earned: stays open after expansion */
+  var p=prevInLevel(i);
+  return p<0||!!stars[EXPS[p].id];
+} /* Private web build: all lessons open, no paywall/progression lock. */
 function isCurrent(i){
   if(stars[EXPS[i].id]||!isUnlocked(i))return false;
   for(var j=0;j<i;j++)if(EXPS[j].level===EXPS[i].level&&!stars[EXPS[j].id])return false;
