@@ -14,9 +14,16 @@ xong bài trước mới mở bài sau. Mọi đề Test (kể cả random) đ�
 - Tiến độ, đăng nhập Google, đồng bộ, ngôn ngữ và giao diện responsive
   giữ nguyên; các sửa mới nhất (bỏ nút Back riêng của Toán, bỏ button
   Learn, xáo trộn đáp án mỗi lần vào học) vẫn còn.
-- Cache PWA: `learning-adventure-v20-20261214` (tăng từ v19 để máy đã
+- Cache PWA: `learning-adventure-v21-20261214` (tăng từ v20 để máy đã
   cài bản cũ tự cập nhật).
 - Khi muốn quay lại bản web có khóa trả phí, đóng gói lại từ assets
   Android (index.html + subjects/) kèm sw.js/manifest như trước.
 
 Cập nhật: 2026-12-14.
+
+- 2026-12-14 (v21): sửa sheet Settings không cuộn được (sheet chiều cao
+  xác định, chừa chỗ cho thanh điều hướng dưới, thân Settings cuộn cảm
+  ứng/chuột tới mục cuối) và đổi "Delete account & data" thành
+  **Delete data / Xóa dữ liệu**: chỉ xóa dữ liệu học trên máy + đám mây,
+  tài khoản vẫn giữ trạng thái đăng nhập, ngôn ngữ và giao dịch mua
+  không đổi. Bản Android 1.6 cũng đã cập nhật tương tự.
