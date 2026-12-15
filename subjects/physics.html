@@ -85,7 +85,7 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 .lesson-head h2{margin:0;color:#fff;font-size:18px;line-height:1.15;text-shadow:0 2px 4px rgba(0,0,0,.25);flex:1;min-width:0}
 .steps{display:flex;gap:7px;padding:0 16px 10px;flex:0 0 auto}
 .steps span{flex:1;text-align:center;font-size:13px;font-weight:900;color:#fff;background:rgba(255,255,255,.3);border-radius:999px;padding:7px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.steps span.on{background:#fff;color:var(--deep)}
+.steps span.on{background:#fff;color:var(--deep)}.modal{position:absolute;inset:0;background:rgba(23,48,79,.55);z-index:20;display:none;align-items:flex-end;justify-content:center}.modal.on{display:flex}.modal-sheet{background:#fff;border-radius:26px 26px 0 0;max-width:640px;width:100%;max-height:82%;overflow-y:auto;padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px))}.modal-sheet h3{margin:0 0 8px;font-size:20px}.modal-sheet p{font-weight:700;line-height:1.5;color:#2c4a6b;margin:8px 0;overflow-wrap:break-word}
 .panel{flex:1;min-height:0;margin:0 14px 12px;background:#fff;border-radius:28px;box-shadow:0 14px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
 .panel-body{flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .panel-body .big-ico{font-size:64px;line-height:1.1}
@@ -352,7 +352,7 @@ main,#app,.deck,.view{min-height:0}
     </section>
     <section class="view" id="view-card"><div class="deck"><div class="card" id="coverCard"></div></div></section>
     <section class="view" id="view-lesson">
-      <div class="lesson-head"><button class="back-btn" id="lessonBack">←</button><h2 id="lessonTitle"></h2></div>
+      <div class="lesson-head"><button class="back-btn" id="lessonBack">←</button><h2 id="lessonTitle"></h2><button class="back-btn" id="lessonSpeak" aria-label="Listen">🔊</button><button class="back-btn" id="lessonTheory" aria-label="Key idea">?</button></div>
       <div class="steps" id="stepPills"></div>
       <div class="panel"><div class="panel-body" id="panelBody"></div><div class="dots" id="panelDots"></div>
       <div class="panel-foot" id="panelFoot"></div></div>
@@ -363,6 +363,7 @@ main,#app,.deck,.view{min-height:0}
       <div class="panel"><div class="panel-body" id="examBody"></div><div class="panel-foot" id="examFoot"></div></div>
     </section>
   </main>
+  <div class="modal" id="modal"><div class="modal-sheet" id="modalSheet"></div></div>
   <nav class="bottomnav" id="bottomNav"></nav>
 </div>
 <script>
@@ -1178,7 +1179,7 @@ var SHARED_LANG_KEY="learning-adventure-lang";
 var PORTAL_LABEL={"en":"Portal","vi":"Trang chủ","zh":"首页","ja":"ポータル","ko":"포털","es":"Portal","fr":"Portail","ru":"Портал","de":"Portal","pt":"Portal","hi":"पोर्टल","id":"Portal"};
 function validLang(v){return v&&T[v]?v:null}
 function initialLang(){try{return validLang(localStorage.getItem(SHARED_LANG_KEY))||"en"}catch(e){return "en"}}
-var state={lang:initialLang(),level:1,view:"map",sel:null,progress:{},user:null};
+var LS_PROGRESS_KEY="physicsProgressLocal";function loadLocalProgress(){try{var raw=JSON.parse(localStorage.getItem(LS_PROGRESS_KEY)||"{}");if(!raw||typeof raw!=="object"||Array.isArray(raw))return {};var out={};LESSONS.forEach(function(l){var v=Math.round(+raw[l.id]||0);if(v>0)out[l.id]=Math.min(3,v);});return out;}catch(e){return {};}} var state={lang:initialLang(),level:1,view:"map",sel:null,progress:loadLocalProgress(),user:null};
 document.documentElement.lang=state.lang;
 function t(){return T[state.lang]}
 function title(l){return l.titles[LI[state.lang]]||l.titles[0]}
@@ -1188,7 +1189,7 @@ function idea(l){return detail(l)[0]}
 function formulaOf(l){return detail(l)[1]}
 function byLevel(lv){return LESSONS.filter(function(l){return l.lv===lv})}
 function stars(l){return state.progress[l.id]||0}
-function unlocked(l){var a=byLevel(l.lv),i=a.indexOf(l);return i===0||stars(a[i-1])>0} /* Private web build: all lessons open, no paywall/progression lock. */
+function unlocked(l){var a=byLevel(l.lv),i=a.indexOf(l);return i===0||stars(a[i-1])>0} /* Private web build: no paywall; sequential progression lock kept. */
 function totalStars(){return Object.keys(state.progress).reduce(function(s,k){return s+state.progress[k]},0)}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -1214,7 +1215,7 @@ $("examBtn").onclick=function(){renderExamIntro();show("exam")}}
 function alert2(msg){var d=document.createElement("div");d.textContent=msg;d.style.cssText="position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#17304f;color:#fff;font-weight:800;font-size:14px;padding:12px 18px;border-radius:16px;z-index:9;max-width:88%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3)";$("phone").appendChild(d);setTimeout(function(){d.remove()},2200)}
 </script>
 <script>
-function renderCard(){var l=state.sel;renderHeader();
+function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang={vi:"vi-VN",en:"en-US",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",es:"es-ES",fr:"fr-FR",ru:"ru-RU",de:"de-DE",pt:"pt-BR",hi:"hi-IN",id:"id-ID"}[state.lang]||"en-US";u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}} function openTheory(l){var d=detail(l),m=$("modal");$("modalSheet").innerHTML="<h3>"+esc(title(l))+"</h3>"+"<p><b>🔑 "+esc(t().key)+"</b><br>"+esc(d[0])+"</p>"+"<p><b>🧮 "+esc(t().formula)+"</b><br>"+esc(d[1])+"</p>"+"<p><b>💡 "+esc(lab().example)+"</b><br>"+esc(d[2])+"</p>"+"<p><b>⭐ "+esc(t().remember)+"</b><br>"+esc(d[11])+"</p>"+"<p>🔑 "+esc(lab().keywords)+": "+esc(d[6])+"</p>"+"<button class=\"big-btn\" id=\"modalClose\" style=\"width:100%\"><span>"+esc(t().back)+"</span></button>";m.classList.add("on");$("modalClose").onclick=function(){m.classList.remove("on")};m.onclick=function(e){if(e.target===m)m.classList.remove("on")}} function renderCard(){var l=state.sel;renderHeader();
 $("coverCard").innerHTML='<div class="cover-head"><span class="exp-label">'+esc(l.code)+'</span><h1>'+esc(title(l))+'</h1></div>'
 +'<div class="scene"><canvas id="coverCanvas"></canvas><button class="scene-arrow prev" id="cardPrev">‹</button><button class="scene-arrow next" id="cardNext">›</button><div class="mascot">'+mascotSVG()+'</div></div>'
 +'<div class="bubble">💬 '+esc(idea(l))+'</div>'
@@ -1228,7 +1229,7 @@ card.onpointerdown=function(e){sx=e.clientX};card.onpointerup=function(e){if(sx=
 startSim($("coverCanvas"),l.sim,55)}
 var lessonState=null;
 function startLesson(l){lessonState={l:l,step:0,card:0,slider:50,q:0,correct:0,answered:false};show("lesson");renderLesson()}
-function renderLesson(){var ls=lessonState,l=ls.l;$("lessonTitle").textContent=title(l);
+function renderLesson(){var ls=lessonState,l=ls.l;$("lessonTitle").textContent=title(l);$("lessonSpeak").setAttribute("aria-label",title(l));$("lessonSpeak").onclick=function(){speak(title(l)+". "+idea(l))};$("lessonTheory").setAttribute("aria-label",t().key);$("lessonTheory").onclick=function(){openTheory(l)};
 $("stepPills").innerHTML=[t().learn,t().exp,t().quiz].map(function(s,i){return '<span class="'+(i===ls.step?"on":"")+'">'+["📖","🧪","✏️"][i]+" "+esc(s)+'</span>'}).join("");
 if(ls.step===0)renderLearn();else if(ls.step===1)renderExp();else renderQuiz()}
 function foot(btns){$("panelFoot").innerHTML=btns.map(function(b,i){return '<button class="nav-btn '+(b.primary?"primary":"")+'" data-i="'+i+'" '+(b.disabled?"disabled":"")+'>'+esc(b.label)+'</button>'}).join("");
@@ -1450,7 +1451,7 @@ var doneLessons=LESSONS.filter(function(l){return stars(l)>0});
 var lastTitle=lastLesson?title(lastLesson):(prev.lastTitle||(doneLessons.length?title(doneLessons[doneLessons.length-1]):""));
 all.physics={done:doneLessons.length,total:54,stars:totalStars(),lastTitle:lastTitle,updatedAt:Date.now()};
 localStorage.setItem("learning-adventure-progress",JSON.stringify(all))}catch(e){}}
-function saveProgress(lastLesson){writeProgressSummary(lastLesson);
+function saveProgress(lastLesson){try{localStorage.setItem(LS_PROGRESS_KEY,JSON.stringify(state.progress));}catch(e){} writeProgressSummary(lastLesson);
 try{if(state.user&&window.firebase){firebase.firestore().collection("physicsProgress").doc(state.user.uid).set({progress:state.progress,updatedAt:Date.now()},{merge:true}).catch(function(){})}}catch(e){}}
 /* shared language: the Portal writes it, this page follows live */
 function applyLanguage(lang){lang=validLang(lang)||"en";if(lang===state.lang)return;
@@ -1551,6 +1552,6 @@ $("avatarBtn").onclick=function(){renderMap();show("map")};
 $("levelPill").onclick=function(){state.level=state.level%3+1;renderMap();show("map")};
 $("lessonBack").onclick=function(){stopSim();renderMap();show("map")};
 $("examBack").onclick=function(){stopExamTimer();examState=null;renderExamTimer();renderMap();show("map")};
-renderMap();renderNav();initFirebase();
+renderMap();renderNav();writeProgressSummary();initFirebase();
 </script>
 </body></html>

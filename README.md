@@ -12,18 +12,18 @@ xong bài trước mới mở bài sau. Mọi đề Test (kể cả random) đ�
 - Bản Android trong `learning-adventure-google-play.zip` giữ nguyên khóa,
   không liên quan tới gói web này.
 - Tiến độ, đăng nhập Google, đồng bộ, ngôn ngữ và giao diện responsive
-  giữ nguyên; các sửa mới nhất (bỏ nút Back riêng của Toán, bỏ button
-  Learn, xáo trộn đáp án mỗi lần vào học) vẫn còn.
-- Cache PWA: `learning-adventure-v21-20261214` (tăng từ v20 để máy đã
-  cài bản cũ tự cập nhật).
-- Khi muốn quay lại bản web có khóa trả phí, đóng gói lại từ assets
-  Android (index.html + subjects/) kèm sw.js/manifest như trước.
+  giữ nguyên. Bản web chỉ có **Delete data / Xóa dữ liệu** (xóa dữ liệu
+  học, giữ đăng nhập); **Delete account** chỉ có trong bản Android bán
+  trên Google Play.
+- Cache PWA: `learning-adventure-v23-20261215` (tăng từ v21 để máy đã cài bản cũ tự cập nhật).
 
-Cập nhật: 2026-12-14.
+Cập nhật: 2026-12-15.
 
-- 2026-12-14 (v21): sửa sheet Settings không cuộn được (sheet chiều cao
-  xác định, chừa chỗ cho thanh điều hướng dưới, thân Settings cuộn cảm
-  ứng/chuột tới mục cuối) và đổi "Delete account & data" thành
-  **Delete data / Xóa dữ liệu**: chỉ xóa dữ liệu học trên máy + đám mây,
-  tài khoản vẫn giữ trạng thái đăng nhập, ngôn ngữ và giao dịch mua
-  không đổi. Bản Android 1.6 cũng đã cập nhật tương tự.
+- 2026-12-15 (v22, cùng sửa lỗi QA với Android 1.8): Lý + Sử lưu tiến độ
+  bài học vào máy (không mất sao khi tải lại trang chưa đăng nhập);
+  mũi tên Hóa không còn nhảy qua khóa tuần tự; sửa đáp án/giải thích
+  Hóa Test (Boyle, Kc, middle-5/8) và Toán Test (2-3, 2-22); Toán hoàn
+  thành bài tối thiểu 1 sao; Địa hiển thị đúng số sao (⭐/☆); Hóa
+  tagline 46 thí nghiệm; mốc Tư Mã Thiên ~91 TCN; copy khóa/hoàn thành
+  Hóa + Sinh đổi "level" thành bài học; nút loa + ? tới được trong luồng
+  bài học chính ở Sử/Lý/Toán/Địa.

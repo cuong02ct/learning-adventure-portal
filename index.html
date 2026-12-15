@@ -461,7 +461,7 @@ var infoOpen=null,deleteStep=0,deleteStatus=null,deleteBusy=false;
    the shared language choice and the Android purchase cache
    (learning-adventure-unlocked / -unlock-price) — Delete data must keep
    the account signed in, the language and any purchase untouched. */
-var LOCAL_KEYS=["learning-adventure-progress","chem-bear-lab-v1","biology-bony-v1","geographyProgressV1","geographyTestScoresV1","mathProgressLocal","mathExamHistory","mathExamSets","mathSeenBank","history-exam-bank-v1","physics-test-history-v1","physics-test-recent-v1","physics-test-sets-v1"];
+var LOCAL_KEYS=["learning-adventure-progress","chem-bear-lab-v1","biology-bony-v1","geographyProgressV1","geographyTestScoresV1","mathProgressLocal","mathExamHistory","mathExamSets","mathSeenBank","history-exam-bank-v1","historyProgressLocal","physicsProgressLocal","physics-test-history-v1","physics-test-recent-v1","physics-test-sets-v1"];
 var CLOUD_COLLECTIONS=["chemistryProgress","physicsProgress","biologyProgress","geographyProgress","historyProgress","mathProgress"];
 function renderAbout(){var L=legal();$("aboutLabel").textContent="🛡️ "+L.about;
 var items=[["privacy","🔒",L.privacy],["support","💬",L.support],["data","📋",L.data],["delete","🗑️",L.del]];
@@ -506,6 +506,7 @@ if(!failed.length){finishDelete(L,true,null);return;}
 var e0=failed[0];
 finishDelete(L,true,(e0&&(e0.code||e0.message))||"error");
 }).catch(function(err){finishDelete(L,true,(err&&(err.code||err.message))||"error");});}
+
 function openSettings(){renderSettings();$("sheetWrap").classList.add("open");}
 function closeSettings(){$("sheetWrap").classList.remove("open");}
 $("topSettings").addEventListener("click",openSettings);

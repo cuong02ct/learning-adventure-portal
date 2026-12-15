@@ -4362,7 +4362,7 @@ function isUnlocked(i){
  var u=UNITS[i],list=levelUnits(u.lv),pos=list.indexOf(i);
  if(pos<=0)return true;
  return starsOf(list[pos-1])>0;
-} /* Private web build: all lessons open, no paywall/progression lock. */
+} /* Private web build: no paywall; sequential progression lock kept. */
 function nextUnit(){
  for(var lv=0;lv<3;lv++){var list=levelUnits(lv);
   for(var j=0;j<list.length;j++){if(isUnlocked(list[j])&&!starsOf(list[j]))return list[j];}}
@@ -4585,7 +4585,7 @@ function renderTestResult(){
  app.innerHTML=headerHTML()
   +'<div class="backrow"><button class="backbtn" onclick="openTestLevel('+t.lv+')">← '+S().back+'</button><h2>📝 '+esc(TU().result)+'</h2></div>'
   +'<div class="stage teststage"><span class="chip">'+levelName(t.lv)+' · '+esc(testModeLabel(t.lv,t.setNo))+'</span>'
-  +'<div class="resultstars">'+"⭐".repeat(stars)+'<span style="opacity:.25">'+"⭐".repeat(3-stars)+'</span></div>'
+  +'<div class="resultstars">'+"⭐".repeat(stars)+'<span style="opacity:.45">'+"☆".repeat(3-stars)+'</span></div>'
   +'<div class="scorebig">'+t.score+'<small>/'+TEST_PER_RUN+'</small></div>'
   +'<div class="scoremeta"><span>✅ '+t.score+" "+esc(TU().correct)+" · "+pct+'%</span>'
   +'<span>⏱️ '+esc(TU().timeUsed)+": "+fmtTime(t.usedSec)+'</span>'
@@ -4671,7 +4671,7 @@ function phaseLabel(step){
 }
 function renderLesson(){
  var v=state.view,u=UNITS[v.unit],lu=LU(v.unit),step=v.step;
- var h=headerHTML()+'<div class="backrow"><button class="backbtn" onclick="openLevel('+u.lv+')">← '+S().back+'</button><h2>'+esc(unitTitle(v.unit))+'</h2></div>';
+ var h=headerHTML()+'<div class="backrow"><button class="backbtn" onclick="openLevel('+u.lv+')">← '+S().back+'</button><h2>'+esc(unitTitle(v.unit))+'</h2><button class="backbtn" style="margin-left:auto;padding:9px 14px" onclick="openTheoryGeo()" aria-label="'+esc(unitTitle(v.unit))+'">?</button></div>';
  h+='<div class="lesson"><div class="stage step'+step+'">'+stepsHTML(Math.min(step,7))
   +'<div class="chiprow"><span class="chip">'+esc(lu.th)+' · '+phaseLabel(step)+'</span>'+c3ChipHTML(v.unit)+'</div>';
  if(step<4){
@@ -4698,7 +4698,7 @@ function renderLesson(){
    +'<div class="cardfoot"><button class="navbtn" id="qNext" disabled onclick="goStep('+(step+1)+')">'+S().next+' →</button></div>';
  }else{
   var stars=state.quizScore>=3?3:state.quizScore===2?2:1;
-  h+=sceneArt(v.unit,true)+'<div class="resultstars">'+"⭐".repeat(stars)+'<span style="opacity:.25">'+"⭐".repeat(3-stars)+'</span></div>'
+  h+=sceneArt(v.unit,true)+'<div class="resultstars">'+"⭐".repeat(stars)+'<span style="opacity:.45">'+"☆".repeat(3-stars)+'</span></div>'
    +'<h2 style="text-align:center">'+S().done+'</h2>'
    +'<div class="bubble"><div class="who">'+mascotSVG(34)+'<span>'+esc(mascotName())+'</span></div>'
    +esc(loc()?loc().result[state.quizScore===3?0:state.quizScore===2?1:2]:(state.quizScore===3?"Xuất sắc! Bạn trả lời đúng cả 3 câu. Bài tiếp theo đã mở khóa!":state.quizScore===2?"Tốt lắm! Đúng 2/3 câu. Bài tiếp theo đã mở khóa!":"Hoàn thành rồi! Học lại để lấy thêm sao nhé."))+'</div>'
@@ -4715,6 +4715,7 @@ function renderLesson(){
  if(step===4)buildExplore(lu);
 }
 function speakFact(){var v=state.view,lu=LU(v.unit);speak((v.step===0?lu.say+" ":"")+lu.facts[v.step]);}
+function openTheoryGeo(){var v=state.view,lu=LU(v.unit);openSheet('<button class="closebtn" onclick="closeSheet()" aria-label="'+esc(tx("close","Đóng"))+'">✕</button><h2>🧭 '+esc(unitTitle(v.unit))+'</h2><div class="fact">'+lu.facts.map(function(f){return "• "+esc(f);}).join("<br>")+'</div><div class="cardfoot"><button class="speakbtn" onclick="speakAll()">🔊 '+S().listen+'</button></div>');}
 function speakAll(){var lu=LU(state.view.unit);speak(lu.t+". "+lu.facts.join(" "));}
 function goStep(s){
  var v=state.view;
